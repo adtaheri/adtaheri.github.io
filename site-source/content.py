@@ -133,6 +133,16 @@ RESEARCH = [
                      "showed that MAP9 inhibits kinesin-1 and promotes kinesin-3 motility."),
                 ),
             },
+            {
+                "id": "numa-research",
+                "title": "Motor regulation by cargo adaptors",
+                "protein": "NuMA",
+                "detail": "I contributed to two collaborative studies on how NuMA organizes the mitotic spindle. One showed how NuMA activates dynein–dynactin. The other showed that NuMA also reinforces spindle poles independently of dynein.",
+                "image": "research/dynein-dynactin-numa-figure-2b.webp",
+                "alt": "Cryo-EM map showing the NuMA coiled coil running along green dynactin and contacting the tails of two blue dyneins",
+                "credit": ("Dynein–dynactin–NuMA complex · Aslan et al. (Nature Chemical Biology, 2026), Fig. 2b (cropped)", "https://www.nature.com/articles/s41589-026-02156-7/figures/2"),
+                "papers": ["dynein-numa", "numa-spindle"],
+            },
         ],
     },
 ]
