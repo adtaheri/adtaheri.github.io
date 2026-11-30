@@ -136,7 +136,7 @@ def home_paper_carousel():
              aria-roledescription="slide" aria-label="{index + 1} of {total}">
           <a class="paper-slide-link" href="{paper_link(paper)}" aria-labelledby="featured-citation-{index} featured-paper-{index}">
             <div class="paper-slide-image">
-              <img src="/site-assets/{escape(item["image"], quote=True)}" alt="{escape(item["alt"], quote=True)}" {image_loading}>
+              <img src="/site-assets/{escape(item["image"], quote=True)}" alt="{escape(item["alt"], quote=True)}" width="1200" height="850" {image_loading}>
             </div>
             <p class="paper-slide-citation" id="featured-citation-{index}">{escape(item["citation_authors"])} · {escape(paper["venue"])} · {paper["year"]}</p>
             <span class="sr-only" id="featured-paper-{index}" data-paper-title>{escape(paper["title"])}</span>
@@ -144,17 +144,8 @@ def home_paper_carousel():
         </div>''')
     return f'''<section class="paper-carousel" data-paper-carousel aria-label="Featured publications"
              aria-roledescription="carousel">
-        <div class="paper-carousel-bar">
-          <h2>Featured papers</h2>
-          <div class="paper-carousel-controls" data-paper-controls hidden>
-            <button type="button" data-paper-toggle aria-label="Pause rotation">Pause</button>
-            <button type="button" data-paper-prev aria-label="Previous paper">‹</button>
-            <span class="paper-carousel-count" data-paper-count aria-hidden="true">1 / {total}</span>
-            <button type="button" data-paper-next aria-label="Next paper">›</button>
-          </div>
-        </div>
+        <button class="paper-carousel-toggle" type="button" data-paper-toggle hidden>Pause rotation</button>
         <div class="paper-deck" data-paper-deck>{"".join(slides)}</div>
-        <span class="sr-only" role="status" data-paper-status></span>
       </section>'''
 
 

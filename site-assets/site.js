@@ -55,10 +55,7 @@ const paperCarousel = document.querySelector("[data-paper-carousel]");
 if (paperCarousel) {
   const deck = paperCarousel.querySelector("[data-paper-deck]");
   const slides = [...deck.querySelectorAll("[data-paper-slide]")];
-  const controls = paperCarousel.querySelector("[data-paper-controls]");
-  const toggle = controls.querySelector("[data-paper-toggle]");
-  const count = controls.querySelector("[data-paper-count]");
-  const status = paperCarousel.querySelector("[data-paper-status]");
+  const toggle = paperCarousel.querySelector("[data-paper-toggle]");
   let current = 0;
   let rotating = true;
   let slideFocused = false;
@@ -67,33 +64,27 @@ if (paperCarousel) {
   function scheduleRotation() {
     clearTimeout(rotationTimer);
     if (rotating && !slideFocused && !document.hidden) {
-      rotationTimer = setTimeout(() => move(1, false), 6000);
+      rotationTimer = setTimeout(advancePaper, 6000);
     }
   }
 
   function setRotation(active) {
     rotating = active;
-    toggle.textContent = active ? "Pause" : "Play";
-    toggle.setAttribute("aria-label", active ? "Pause rotation" : "Start rotation");
+    toggle.textContent = active ? "Pause rotation" : "Resume rotation";
     scheduleRotation();
   }
 
-  function move(step, manual) {
+  function advancePaper() {
     const previous = slides[current];
     previous.removeAttribute("data-current");
     previous.inert = true;
     previous.setAttribute("aria-hidden", "true");
-    current = (current + step + slides.length) % slides.length;
+    current = (current + 1) % slides.length;
     const next = slides[current];
-    deck.dataset.direction = step < 0 ? "back" : "forward";
+    deck.setAttribute("data-rotated", "");
     next.setAttribute("data-current", "");
     next.inert = false;
     next.removeAttribute("aria-hidden");
-    count.textContent = `${current + 1} / ${slides.length}`;
-    if (manual) {
-      const name = next.querySelector("[data-paper-title]").textContent;
-      status.textContent = `Paper ${current + 1} of ${slides.length}. ${name}`;
-    }
     scheduleRotation();
   }
 
@@ -101,10 +92,8 @@ if (paperCarousel) {
     slide.setAttribute("aria-hidden", "true");
     slide.hidden = false;
   }
-  controls.hidden = false;
+  toggle.hidden = false;
   toggle.addEventListener("click", () => setRotation(!rotating));
-  controls.querySelector("[data-paper-prev]").addEventListener("click", () => move(-1, true));
-  controls.querySelector("[data-paper-next]").addEventListener("click", () => move(1, true));
   deck.addEventListener("focusin", () => {
     slideFocused = true;
     scheduleRotation();

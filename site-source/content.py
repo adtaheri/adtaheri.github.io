@@ -333,32 +333,32 @@ NEWS = [
 FEATURED_PAPERS = (
     {
         "paper": "map9",
-        "image": "research/map9-kif1a.webp",
-        "alt": "Cryo-EM shows kinesin-3 and MAP9 together on the microtubule lattice.",
+        "image": "research/map9-figure-1ef.webp",
+        "alt": "Cryo-EM views of MAP9 spanning adjacent microtubule protofilaments, with a close-up of its tubulin-binding interface.",
         "citation_authors": "Cetin, Taheri et al.",
     },
     {
         "paper": "cycle",
-        "image": "research/cofactor-cycle-slide.webp",
-        "alt": "Tubulin cofactor cycle model showing the state that activates Arl2 GTP hydrolysis.",
+        "image": "research/cofactor-cycle-figure-5.webp",
+        "alt": "Model of the tubulin cofactor cycle showing the steps of αβ-tubulin assembly and disassembly.",
         "citation_authors": "Taheri et al.",
     },
     {
         "paper": "kif21b",
-        "image": "research/kif21b-figure-clean.webp",
-        "alt": "Cryo-EM views of the KIF21B tail and its WD40 domain bound to microtubules.",
+        "image": "research/kif21b-figure-3.webp",
+        "alt": "Cryo-EM views comparing flat and tilted conformations of the KIF21B WD40 domain on microtubules.",
         "citation_authors": "Taheri et al.",
     },
     {
         "paper": "biogenesis",
-        "image": "research/cofactor-figure.webp",
-        "alt": "Cryo-EM models of tubulin cofactors embracing an αβ-tubulin heterodimer.",
+        "image": "research/cofactor-biogenesis-figures-1b-3b.webp",
+        "alt": "Cryo-EM views of tubulin cofactors embracing αβ-tubulin, with the TBCC-bound complex shown below.",
         "citation_authors": "Taheri et al.",
     },
     {
         "paper": "augmin",
-        "image": "research/augmin-composite.webp",
-        "alt": "Composite model of the eight-subunit plant Augmin complex, colored by subunit.",
+        "image": "research/augmin-figure-8a.webp",
+        "alt": "Models comparing how plant Augmin, Augmin–NEDD1, and the kinetochore complex NDC80–Nuf2 engage a microtubule.",
         "citation_authors": "Ashaduzzaman, Taheri et al.",
     },
 )
