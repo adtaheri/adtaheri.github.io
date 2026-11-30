@@ -44,7 +44,7 @@ def figure(project):
 def page(title, route, description, body, *, noindex=False):
     full_title = f"{NAME} | Microtubule Structural Biology" if route == "/" else f"{title} | {NAME}"
     current = ' aria-current="page"'
-    research_version = "?v=numa-related"
+    research_version = "?v=motor-heading-alignment"
     navigation = "\n".join(
         f'<a href="{url + research_version if label == "Research" else url}"{current if url == route else ""}>{label}</a>'
         for label, url in NAV.items() if label != "Home"
@@ -194,9 +194,9 @@ def research():
                 f'{research_links(study)}</div></section>'
                 for study in p["sections"]
             )
-            sections.append(f'<article class="project project-text" id="{p["id"]}"><div>'
+            sections.append(f'<article class="project motor-project" id="{p["id"]}"><header class="motor-intro">'
                             f'<p class="eyebrow">{p["area"]}</p><h2>{p["title"]}</h2>'
-                            f'<p>{p["intro"]}</p>{rows}</div></article>')
+                            f'<p>{p["intro"]}</p></header>{rows}</article>')
             continue
         media = figure(p) if "image" in p else ""
         layout = "project" if media else "project project-text"
