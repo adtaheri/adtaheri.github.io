@@ -21,6 +21,6 @@ The original `/portfolio/`, `/publications/`, `/talks/`, and `/cv/` URLs are the
 
 ## Visual credits
 
-- The homepage microtubule is an illustrative assembly of α- and β-tubulin surfaces from [PDB 6DPU](https://www.rcsb.org/structure/6DPU). It extends the deposited model for display.
-- The microtubule lattice and cofactor images are surface renderings of selected chains from [PDB 6DPU](https://www.rcsb.org/structure/6DPU) and [PDB 9EDT](https://www.rcsb.org/structure/9EDT).
+- The homepage microtubule is an illustrative assembly of α- and β-tubulin surfaces from PDB 6DPU. It extends the deposited model for display.
+- The microtubule lattice and cofactor images are surface renderings of selected chains from PDB 6DPU and PDB 9EDT.
 - The headshot was supplied in the existing repository. DM Sans and Instrument Serif are distributed under the SIL Open Font License. The licenses accompany the typefaces in `site-assets/`.
