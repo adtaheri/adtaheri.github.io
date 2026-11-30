@@ -63,7 +63,7 @@ def page(title, route, description, body, *, noindex=False):
   <meta property="og:url" content="{DOMAIN}{route}">
   <meta property="og:image" content="{DOMAIN}/site-assets/social-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/site-assets/microtubule-peeling.svg" type="image/svg+xml">
+  <link rel="icon" href="/site-assets/microtubule-depolymerizing.png" type="image/png" sizes="96x96">
   <link rel="stylesheet" href="/site-assets/site.css">
   <script src="/site-assets/site.js" defer></script>
 {person_schema}
