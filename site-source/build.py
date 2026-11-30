@@ -23,10 +23,17 @@ def profile_links(names):
 
 def figure(project):
     caption, source = project["credit"]
-    return f'''<figure class="research-figure">
-      <img src="/site-assets/{project["image"]}" alt="{escape(project["alt"])}" loading="lazy" decoding="async">
-      <figcaption>{link(source, caption)} · {link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}</figcaption>
-    </figure>'''
+    credit = link(source, caption)
+    if "license" in project:
+        label, url = project["license"]
+        credit += " · " + link(url, label)
+    image = f'<img src="/site-assets/{project["image"]}" alt="{escape(project["alt"])}" loading="lazy" decoding="async">'
+    if "still" in project:
+        image = f'''<picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{project["still"]}">
+        {image}
+      </picture>'''
+    return f'<figure class="research-figure">{image}<figcaption>{credit}</figcaption></figure>'
 
 
 def page(title, route, description, body, *, noindex=False):
@@ -165,14 +172,15 @@ def research():
         if "talk" in p:
             label, url = p["talk"]
             sources += f'<li>{link(url, label)}</li>'
-        sections.append(f'''<article class="project" id="{p["id"]}">
-          {figure(p)}
+        media = figure(p) if "image" in p else ""
+        layout = "project" if media else "project project-text"
+        if media:
+            media = "\n          " + media
+        sections.append(f'''<article class="{layout}" id="{p["id"]}">{media}
           <div><p class="eyebrow">{p["area"]}</p><h2>{p["title"]}</h2>
           <p>{p["intro"]}</p><p>{p["detail"]}</p>
           <ul class="project-links">{sources}</ul></div>
         </article>''')
-        if p.get("video"):
-            sections.append(cofactor_movie())
     return (
         intro("", "Research", "I combine cryo-electron microscopy, biochemistry, and single-molecule assays to understand microtubules, from the assembly of individual tubulin dimers to the movement of motors along the lattice.")
         + f'<div class="wrap projects">{"".join(sections)}</div>'
@@ -195,21 +203,6 @@ def publications():
           <ol class="pub-list">{"".join(pub_row(key) for key in PUBLICATIONS)}</ol>
         </div>'''
     )
-
-
-def cofactor_movie():
-    return '''<figure class="cofactor-movie" aria-labelledby="movie-title">
-      <h3 id="movie-title">The tubulin cofactor cycle</h3>
-      <video controls playsinline preload="none" poster="/site-assets/research/cofactor-movie-poster.webp"
-             aria-label="Animation of the tubulin cofactor cycle, presented at twice the original speed">
-        <source src="/site-assets/research/tubulin-cofactor-cycle-2x.mp4" type="video/mp4">
-      </video>
-      <figcaption>
-        Taheri et al., <a href="https://doi.org/10.1126/sciadv.aee2303">Science Advances</a>,
-        Movie S1. This version runs at 2× the original speed.
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.
-      </figcaption>
-    </figure>'''
 
 
 def talk_list(heading="h2", compact=False):
@@ -246,8 +239,6 @@ def annotated_byline(key):
         roles = []
         if position in shared:
             roles.append(("†", "Co-first author"))
-        elif not shared and position == 0:
-            roles.append(("1", "First author"))
         if name in corresponding:
             roles.append(("*", "Corresponding author"))
         markers = "".join(f'<span aria-label="{role}" title="{role}">{symbol}</span>' for symbol, role in roles)
@@ -262,8 +253,7 @@ def cv():
         for key, p in PUBLICATIONS.items()
     )
     return intro("", "Curriculum vitae", "Aryan Taheri · PhD candidate in Molecular and Cell Biology, UC Berkeley",
-                 '<div class="cv-actions"><a class="button primary" href="/site-assets/Aryan_Taheri_CV.pdf">Original CV (PDF)</a>'
-                 '<button class="button secondary print-button" type="button" data-print hidden>Print / Save as PDF</button></div>') + f'''
+                 '<div class="cv-actions"><a class="button primary" href="/site-assets/Aryan_Taheri_CV.pdf">Original CV (PDF)</a></div>') + f'''
     <div class="wrap body-width cv section-end">
       <section><h2>Education</h2><dl>
         <dt>University of California, Berkeley</dt><dd>PhD candidate, Molecular and Cell Biology · 2022–present</dd>
@@ -282,11 +272,10 @@ def cv():
       </ul></section>
       <section><h2>Teaching</h2><dl><dt>Graduate Student Instructor, BIO 1A · UC Berkeley</dt><dd>Fall 2023 and Summer 2025</dd></dl></section>
       <section><h2>Selected publications</h2><div>
-        <p class="author-legend">¹ First author · † Co-first author (equal contribution) · * Corresponding author</p>
+        <p class="author-legend">† Co-first author (equal contribution) · * Corresponding author</p>
         <ul class="cv-publications">{selected}</ul>{link("/publications/", "Publication details", "quiet-link")}
       </div></section>
       <section><h2>Presentations</h2><ul class="timeline">{talk_list("h3", compact=True)}</ul></section>
-      <section><h2>Mentorship</h2><p>Mentored student researchers at UC Berkeley and UC Davis.</p></section>
       <section><h2>Technical skills</h2><dl>
         <dt>Structural biology</dt><dd>Single-particle cryo-EM, cryo-ET, microtubule image processing, and atomic model building and refinement.</dd>
         <dt>Biochemistry and microscopy</dt><dd>Protein purification and complex assembly, single-molecule TIRF and wide-field microscopy, and reconstituted microtubule dynamics, motility, binding, and damage assays.</dd>

@@ -204,19 +204,7 @@ ul, ol { padding-left: 1.25rem; }
   padding: .45rem;
   border: 1px solid var(--border);
 }
-.cofactor-movie {
-  width: min(100%, 48rem);
-  padding-bottom: 2.75rem;
-}
-.cofactor-movie video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin-top: .8rem;
-  background: var(--ink);
-  border-radius: .25rem;
-}
-.cofactor-movie figcaption { margin-top: .45rem; font-size: .9rem; color: var(--muted); }
+.project.project-text { grid-template-columns: minmax(0, 1fr); }
 .talk-meta { display: flex; flex-direction: column; align-items: start; gap: .35rem; }
 .talk-event { font-weight: 700; }
 .timeline-item .text-links { margin-top: .65rem; }
