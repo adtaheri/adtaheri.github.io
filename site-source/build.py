@@ -35,14 +35,15 @@ def figure(project):
       </picture>'''
     credit = link(source, caption)
     if project.get("still"):
-        credit += " &amp; " + link(paper_link(PUBLICATIONS["biogenesis"]), "Taheri et al. (Nature Communications, 2026)")
+        paper = PUBLICATIONS["biogenesis"]
+        credit += " &amp; " + link(paper_link(paper), f'Taheri et al. ({paper["venue"]}, {paper["year"]})')
     return f'<figure class="research-figure">{image}<figcaption>{credit}</figcaption></figure>'
 
 
 def page(title, route, description, body, *, noindex=False):
     full_title = f"{NAME} | Microtubule Structural Biology" if route == "/" else f"{title} | {NAME}"
     current = ' aria-current="page"'
-    research_version = "?v=research-citations"
+    research_version = "?v=motor-layout"
     navigation = "\n".join(
         f'<a href="{url + research_version if label == "Research" else url}"{current if url == route else ""}>{label}</a>'
         for label, url in NAV.items() if label != "Home"
@@ -186,8 +187,8 @@ def research():
         if "sections" in p:
             rows = "".join(
                 f'<section class="project project-media motor-study" id="{study["id"]}">'
-                f'<header><h3>{escape(study["title"])}</h3><p class="motor-protein">{escape(study["protein"])}</p></header>'
-                f'{figure(study)}<div>'
+                f'{figure(study)}<div class="motor-copy">'
+                f'<h3>{escape(study["title"])}</h3><p class="motor-protein">{escape(study["protein"])}</p>'
                 f'<p>{escape(study["detail"])}</p>'
                 f'{research_links(study, "h4")}</div></section>'
                 for study in p["sections"]
