@@ -221,9 +221,7 @@ ul, ol { padding-left: 1.25rem; }
 .author-marks { vertical-align: super; margin-left: .08em; font-size: .78em; line-height: 0; }
 .author-marks span + span { margin-left: .08em; }
 
-.motor-project { row-gap: 0; }
-.motor-intro { grid-column: -2 / -1; }
-.motor-study { grid-column: 1 / -1; align-items: start; margin-top: 2rem; padding-block: 1.5rem 0; row-gap: 1rem; }
+.motor-study { align-items: start; margin-top: 2rem; padding-block: 1.5rem 0; row-gap: 1rem; }
 .motor-copy h3 { font-size: clamp(1.85rem, 2.7vw, 2.35rem); margin-bottom: .45rem; text-wrap: pretty; }
 .motor-study .motor-protein { font: italic 400 2rem/1.1 var(--serif); color: var(--accent); }
 
