@@ -42,7 +42,7 @@ def figure(project):
 def page(title, route, description, body, *, noindex=False):
     full_title = f"{NAME} | Microtubule Structural Biology" if route == "/" else f"{title} | {NAME}"
     current = ' aria-current="page"'
-    research_version = "?v=related-research"
+    research_version = "?v=motor-subheadings"
     navigation = "\n".join(
         f'<a href="{url + research_version if label == "Research" else url}"{current if url == route else ""}>{label}</a>'
         for label, url in NAV.items() if label != "Home"
@@ -168,27 +168,40 @@ def home():
     </section>'''
 
 
+def research_links(p, related_level="h3"):
+    sources = "".join(f'<li>{link("/publications/#" + key, PUBLICATIONS[key]["title"])}</li>' for key in p["papers"])
+    if "talk" in p:
+        label, url = p["talk"]
+        sources += f'<li>{link(url, label)}</li>'
+    related_research = ""
+    if "related_research" in p:
+        entries = "".join(f'<li>{link(url, label)} {escape(summary)}</li>' for label, url, summary in p["related_research"])
+        related_research = f'<section class="project-follow-up"><{related_level}>{escape(p["related_heading"])}</{related_level}><ul class="project-links">{entries}</ul></section>'
+    return f'<ul class="project-links">{sources}</ul>{related_research}'
+
+
 def research():
     sections = []
     for p in RESEARCH:
-        sources = "".join(f'<li>{link("/publications/#" + key, PUBLICATIONS[key]["title"])}</li>' for key in p["papers"])
-        if "talk" in p:
-            label, url = p["talk"]
-            sources += f'<li>{link(url, label)}</li>'
-        related_research = ""
-        if "related_research" in p:
-            entries = "".join(f'<li>{link(url, label)} {escape(summary)}</li>' for label, url, summary in p["related_research"])
-            related_research = f'<section class="project-follow-up"><h3>{escape(p["related_heading"])}</h3><ul class="project-links">{entries}</ul></section>'
+        if "sections" in p:
+            rows = "".join(
+                f'<section class="project project-media motor-study" id="{study["id"]}">{figure(study)}'
+                f'<div><h3>{escape(study["title"])}</h3><p>{escape(study["detail"])}</p>'
+                f'{research_links(study, "h4")}</div></section>'
+                for study in p["sections"]
+            )
+            sections.append(f'<article class="project project-text" id="{p["id"]}"><div>'
+                            f'<p class="eyebrow">{p["area"]}</p><h2>{p["title"]}</h2>'
+                            f'<p>{p["intro"]}</p>{rows}</div></article>')
+            continue
         media = figure(p) if "image" in p else ""
-        if "companion" in p:
-            media = f'<div class="project-media">{media}{figure(p["companion"])}</div>'
         layout = "project" if media else "project project-text"
         if media:
             media = "\n          " + media
         sections.append(f'''<article class="{layout}" id="{p["id"]}">{media}
           <div><p class="eyebrow">{p["area"]}</p><h2>{p["title"]}</h2>
           <p>{p["intro"]}</p><p>{p["detail"]}</p>
-          <ul class="project-links">{sources}</ul>{related_research}</div>
+          {research_links(p)}</div>
         </article>''')
     return (
         intro("", "Research", "I combine cryo-electron microscopy, biochemistry, and single-molecule assays to understand microtubules, from the assembly of individual tubulin dimers to the movement of motors along the lattice.")

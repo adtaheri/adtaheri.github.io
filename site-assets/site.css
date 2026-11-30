@@ -221,9 +221,9 @@ ul, ol { padding-left: 1.25rem; }
 .author-marks { vertical-align: super; margin-left: .08em; font-size: .78em; line-height: 0; }
 .author-marks span + span { margin-left: .08em; }
 
-.project-media .research-figure + .research-figure {
-  margin-top: 1.1rem;
-}
+.motor-study { margin-top: 1.5rem; padding-block: 1.5rem 0; }
+.motor-study h3 { margin-bottom: .5rem; }
+.motor-study h4 { margin: 0; font: 400 1.65rem var(--serif); }
 
 .project-media .research-figure img[src*="/research/"] {
   aspect-ratio: 998 / 430;
