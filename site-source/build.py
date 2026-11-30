@@ -1,6 +1,7 @@
 """Build the versioned static pages served by GitHub Pages."""
 import json
 import re
+from datetime import date
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -10,6 +11,7 @@ from content import CO_FIRST_AUTHORS, CORRESPONDING_AUTHORS, EMAIL, NEWS, PROFIL
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLE_VERSION = sha256((ROOT / "site-assets/site.css").read_bytes()).hexdigest()[:12]
+SCRIPT_VERSION = sha256((ROOT / "site-assets/site.js").read_bytes()).hexdigest()[:12]
 DOMAIN = "https://aryan-taheri.com"
 NAV = {"Home": "/", "Research": "/portfolio/", "Publications": "/publications/", "Talks": "/talks/", "News": "/news/", "CV": "/cv/"}
 NAME = "Aryan Taheri"
@@ -71,7 +73,7 @@ def page(title, route, description, body, *, noindex=False):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/site-assets/microtubule-full-rim-curls.png" type="image/png" sizes="360x360">
   <link rel="stylesheet" href="/site-assets/site.css?v={STYLE_VERSION}">
-  <script src="/site-assets/site.js" defer></script>
+  <script src="/site-assets/site.js?v={SCRIPT_VERSION}" defer></script>
 {person_schema}
 </head>
 <body>
@@ -209,21 +211,55 @@ def publications():
 
 
 
+def news_entry(item):
+    published = item["date"]
+    full_date = len(published) == 10
+    calendar_date = date.fromisoformat(published if full_date else published + "-01")
+    label = f"{calendar_date:%B} {calendar_date.day}" if full_date else f"{calendar_date:%B}"
+    more = ""
+    if item.get("more"):
+        links = "".join(f'<li>{link(url, label)}</li>' for label, url in item["more"])
+        more = f'<details class="news-sources"><summary>More sources</summary><ul>{links}</ul></details>'
+    research = " · ".join(link("/publications/#" + key, PUBLICATIONS[key]["venue"]) for key in item["papers"])
+    return f'''<li id="{item["id"]}" class="news-item" data-news-topic="{escape(item["topic"], quote=True)}">
+      <time datetime="{published}">{label}</time>
+      <article>
+        <p class="news-meta"><strong>{escape(item["outlet"])}</strong> · {escape(item["kind"])} · {escape(item["topic"])}</p>
+        <h3>{link(item["url"], item["title"])}</h3>
+        <p>{escape(item["summary"])}</p>
+        <p class="news-related">Related work · {research}</p>{more}
+      </article>
+    </li>'''
+
+
 def news():
+    years = {}
+    for item in sorted(NEWS, key=lambda item: item["date"], reverse=True):
+        years.setdefault(item["date"][:4], []).append(item)
     sections = []
-    for group in NEWS:
-        items = []
-        for title, outlet, url, summary, reprints in group["items"]:
-            more = ""
-            if reprints:
-                links = " · ".join(link(target, label) for label, target in reprints)
-                more = f'<p class="news-reprints">Also available at {links}</p>'
-            items.append(f'<li class="news-item"><p class="pub-venue">{escape(outlet)}</p>'
-                         f'<h3>{link(url, title)}</h3><p>{escape(summary)}</p>{more}</li>')
-        sections.append(f'<section class="news-topic"><h2>{escape(group["topic"])}</h2>'
-                        f'<ul class="pub-list">{"".join(items)}</ul></section>')
-    return (intro("", "News", "Research coverage, commentary, and lab announcements.")
-            + f'<div class="wrap body-width section-end">{"".join(sections)}</div>')
+    year_links = []
+    for year, items in years.items():
+        year_links.append(f'<li>{link("#year-" + year, year)}</li>')
+        sections.append(f'''<section id="year-{year}" class="news-year" aria-labelledby="heading-{year}" data-news-year>
+          <h2 id="heading-{year}">{year}</h2>
+          <ol class="news-entries" role="list">{"".join(map(news_entry, items))}</ol>
+        </section>''')
+
+    topics = "".join(f'<option>{escape(topic)}</option>' for topic in sorted({item["topic"] for item in NEWS}))
+    return (intro("", "News &amp; coverage", "Press, journal commentary, and follow-up research on microtubules.")
+            + f'''<div class="wrap body-width section-end">
+          <div class="news-toolbar">
+            <nav class="news-jump" aria-label="Jump to a year">
+              <span>Jump to year</span><ul role="list">{"".join(year_links)}</ul>
+            </nav>
+            <div class="news-filter" data-news-filter hidden>
+              <label for="news-topic">Filter by topic</label>
+              <select id="news-topic"><option value="">All topics</option>{topics}</select>
+              <span class="news-result-count" role="status" data-news-count></span>
+            </div>
+          </div>
+          {"".join(sections)}
+        </div>''')
 
 
 def talk_list(heading="h2", compact=False):
