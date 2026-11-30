@@ -21,6 +21,3 @@ if (filter) {
     count.textContent = shown === 1 ? "1 publication" : shown + " publications";
   });
 }
-
-document.querySelector("[data-print]")?.removeAttribute("hidden");
-document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
