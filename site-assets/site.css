@@ -281,3 +281,5 @@ ul, ol { padding-left: 1.25rem; }
   .news-item { grid-template-columns: 1fr; }
   .news-year { margin-top: 1.55rem; }
 }
+
+.project-follow-up { margin-top: 1.5rem; }
