@@ -75,8 +75,7 @@ RESEARCH = [
         "detail": "Our structures capture αβ-tubulin inside a complex of TBCD, TBCE, and the GTPase Arl2. Structures along the cofactor cycle show how additional factors act on the interface between the two tubulin subunits.",
         "image": "research/tubulin-cofactor-cycle.gif", "alt": "Animation of tubulin assembly and disassembly by tubulin cofactors",
         "still": "research/cofactor-movie-poster.webp",
-        "credit": ("Tubulin cofactor cycle · Taheri et al., Science Advances, Movie S1 (2× speed)", "https://doi.org/10.1126/sciadv.aee2303"),
-        "license": ("CC BY-NC 4.0", "https://creativecommons.org/licenses/by-nc/4.0/"),
+        "credit": ("Tubulin cofactor cycle · Taheri et al., Science Advances", "https://doi.org/10.1126/sciadv.aee2303"),
         "papers": ["biogenesis", "cycle"],
     },
     {
@@ -89,8 +88,14 @@ RESEARCH = [
         "id": "intracellular-transport", "area": "Intracellular transport", "title": "How microtubules regulate their motors",
         "intro": "Microtubules are tracks for kinesin and dynein. I study how proteins on the lattice shape motor movement and how kinesin tails engage the track.",
         "detail": "Our MAP9 work connects a binding mode that spans adjacent protofilaments to selective regulation of kinesin motility. Our KIF21B work uses cryo-EM and cryo-ET to visualize how a kinesin tail anchors to tubulin and how the full-length motor can engage neighboring microtubules.",
-        "image": "research/map9-kif1a.webp", "alt": "Cryo-EM reconstruction of kinesin-3 (purple) and MAP9 (blue) bound together on the microtubule lattice",
-        "credit": ("MAP9 and kinesin-3 on the microtubule · Cetin and Taheri et al., Nature Chemical Biology, Fig. 6a (cropped)", "https://www.nature.com/articles/s41589-026-02403-x/figures/6"),
+        "image": "research/kif21b-figure.webp",
+        "alt": "Cryo-EM views of the KIF21B tail bound along a microtubule protofilament",
+        "credit": ("KIF21B tail on the microtubule · Taheri et al., bioRxiv", "https://doi.org/10.64898/2026.07.29.741364"),
+        "companion": {
+            "image": "research/map9-repeat-architecture.webp",
+            "alt": "Five MAP9 repeats bridge neighboring microtubule protofilaments",
+            "credit": ("MAP9 on the microtubule · Cetin and Taheri et al., Nature Chemical Biology", "https://doi.org/10.1038/s41589-026-02403-x"),
+        },
         "papers": ["map9", "kif21b"],
     },
 ]

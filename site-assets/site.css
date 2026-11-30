@@ -220,3 +220,8 @@ ul, ol { padding-left: 1.25rem; }
 .cv-byline { margin-top: .15rem; }
 .author-marks { vertical-align: super; margin-left: .08em; font-size: .78em; line-height: 0; }
 .author-marks span + span { margin-left: .08em; }
+
+.project-media .research-figure + .research-figure {
+  max-width: 82%;
+  margin: 1.1rem auto 0;
+}
