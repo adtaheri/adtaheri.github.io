@@ -21,3 +21,31 @@ if (filter) {
     count.textContent = shown === 1 ? "1 publication" : shown + " publications";
   });
 }
+
+const newsFilter = document.querySelector("[data-news-filter]");
+
+if (newsFilter) {
+  const topic = newsFilter.querySelector("select");
+  const years = [...document.querySelectorAll("[data-news-year]")];
+  const count = newsFilter.querySelector("[data-news-count]");
+
+  function filterNews() {
+    let total = 0;
+    for (const year of years) {
+      let visible = 0;
+      for (const entry of year.querySelectorAll("[data-news-topic]")) {
+        entry.hidden = topic.value !== "" && entry.dataset.newsTopic !== topic.value;
+        if (!entry.hidden) visible++;
+      }
+      year.hidden = visible === 0;
+      const jump = document.querySelector(`.news-jump a[href="#${year.id}"]`);
+      jump.closest("li").hidden = year.hidden;
+      total += visible;
+    }
+    count.textContent = total === 1 ? "1 entry" : `${total} entries`;
+  }
+
+  newsFilter.hidden = false;
+  filterNews();
+  topic.addEventListener("change", filterNews);
+}
