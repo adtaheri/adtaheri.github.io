@@ -1,6 +1,7 @@
 """Build the versioned static pages served by GitHub Pages."""
 import json
 import re
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
@@ -8,6 +9,7 @@ from xml.sax.saxutils import escape as xml_escape
 from content import CO_FIRST_AUTHORS, CORRESPONDING_AUTHORS, EMAIL, PROFILES, PUBLICATIONS, RESEARCH, TALKS
 
 ROOT = Path(__file__).resolve().parents[1]
+STYLE_VERSION = sha256((ROOT / "site-assets/site.css").read_bytes()).hexdigest()[:12]
 DOMAIN = "https://aryan-taheri.com"
 NAV = {"Home": "/", "Research": "/portfolio/", "Publications": "/publications/", "Talks": "/talks/", "CV": "/cv/"}
 NAME = "Aryan Taheri"
@@ -64,7 +66,7 @@ def page(title, route, description, body, *, noindex=False):
   <meta property="og:image" content="{DOMAIN}/site-assets/social-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/site-assets/microtubule-full-rim-curls.png" type="image/png" sizes="360x360">
-  <link rel="stylesheet" href="/site-assets/site.css">
+  <link rel="stylesheet" href="/site-assets/site.css?v={STYLE_VERSION}">
   <script src="/site-assets/site.js" defer></script>
 {person_schema}
 </head>
@@ -72,7 +74,7 @@ def page(title, route, description, body, *, noindex=False):
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/"{brand_current}><span class="brand-mark" aria-hidden="true">AT</span><span>{NAME}</span></a>
+      <a class="brand" href="/"{brand_current}><img class="brand-mark" src="/site-assets/microtubule-full-rim-curls.png" alt="" width="35" height="35"><span>{NAME}</span></a>
       <nav aria-label="Main navigation">{navigation}</nav>
       <a class="header-contact" href="mailto:{EMAIL}">Email</a>
     </div>
