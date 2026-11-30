@@ -345,7 +345,7 @@ FEATURED_PAPERS = (
     },
     {
         "paper": "kif21b",
-        "image": "research/kif21b-figure-3-conformations.webp",
+        "image": "research/kif21b-tail-flat-tilted.webp",
         "alt": "Side-by-side cryo-EM views of the flat and tilted KIF21B WD40 conformations, with the tubulin contact surfaces below.",
         "citation_authors": "Taheri et al.",
     },
