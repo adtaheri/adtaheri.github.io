@@ -42,7 +42,7 @@ def figure(project):
 def page(title, route, description, body, *, noindex=False):
     full_title = f"{NAME} | Microtubule Structural Biology" if route == "/" else f"{title} | {NAME}"
     current = ' aria-current="page"'
-    research_version = "?v=motor-subheadings"
+    research_version = "?v=motor-mechanisms"
     navigation = "\n".join(
         f'<a href="{url + research_version if label == "Research" else url}"{current if url == route else ""}>{label}</a>'
         for label, url in NAV.items() if label != "Home"
@@ -186,7 +186,8 @@ def research():
         if "sections" in p:
             rows = "".join(
                 f'<section class="project project-media motor-study" id="{study["id"]}">{figure(study)}'
-                f'<div><h3>{escape(study["title"])}</h3><p>{escape(study["detail"])}</p>'
+                f'<div><h3>{escape(study["title"])}</h3><p><strong>{escape(study["protein"])}</strong></p>'
+                f'<p>{escape(study["detail"])}</p>'
                 f'{research_links(study, "h4")}</div></section>'
                 for study in p["sections"]
             )
