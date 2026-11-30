@@ -23,17 +23,13 @@ def profile_links(names):
 
 def figure(project):
     caption, source = project["credit"]
-    credit = link(source, caption)
-    if "license" in project:
-        label, url = project["license"]
-        credit += " · " + link(url, label)
     image = f'<img src="/site-assets/{project["image"]}" alt="{escape(project["alt"])}" loading="lazy" decoding="async">'
     if "still" in project:
         image = f'''<picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{project["still"]}">
         {image}
       </picture>'''
-    return f'<figure class="research-figure">{image}<figcaption>{credit}</figcaption></figure>'
+    return f'<figure class="research-figure">{image}<figcaption>{link(source, caption)}</figcaption></figure>'
 
 
 def page(title, route, description, body, *, noindex=False):
@@ -67,7 +63,7 @@ def page(title, route, description, body, *, noindex=False):
   <meta property="og:url" content="{DOMAIN}{route}">
   <meta property="og:image" content="{DOMAIN}/site-assets/social-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/site-assets/favicon.png" type="image/png">
+  <link rel="icon" href="/site-assets/microtubule-favicon.png" type="image/png">
   <link rel="stylesheet" href="/site-assets/site.css">
   <script src="/site-assets/site.js" defer></script>
 {person_schema}
@@ -173,6 +169,8 @@ def research():
             label, url = p["talk"]
             sources += f'<li>{link(url, label)}</li>'
         media = figure(p) if "image" in p else ""
+        if "companion" in p:
+            media = f'<div class="project-media">{media}{figure(p["companion"])}</div>'
         layout = "project" if media else "project project-text"
         if media:
             media = "\n          " + media
