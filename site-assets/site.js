@@ -59,15 +59,14 @@ if (paperCarousel) {
   const toggle = controls.querySelector("[data-paper-toggle]");
   const count = controls.querySelector("[data-paper-count]");
   const status = paperCarousel.querySelector("[data-paper-status]");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let current = 0;
-  let rotating = !motion.matches;
-  let hovering = false;
+  let rotating = true;
+  let slideFocused = false;
   let rotationTimer;
 
   function scheduleRotation() {
     clearTimeout(rotationTimer);
-    if (rotating && !hovering && !document.hidden) {
+    if (rotating && !slideFocused && !document.hidden) {
       rotationTimer = setTimeout(() => move(1, false), 6000);
     }
   }
@@ -92,12 +91,10 @@ if (paperCarousel) {
     next.removeAttribute("aria-hidden");
     count.textContent = `${current + 1} / ${slides.length}`;
     if (manual) {
-      const name = next.querySelector(".paper-slide-caption p:last-child").textContent;
+      const name = next.querySelector("[data-paper-title]").textContent;
       status.textContent = `Paper ${current + 1} of ${slides.length}. ${name}`;
-      setRotation(false);
-    } else {
-      scheduleRotation();
     }
+    scheduleRotation();
   }
 
   for (const slide of slides.slice(1)) {
@@ -108,17 +105,13 @@ if (paperCarousel) {
   toggle.addEventListener("click", () => setRotation(!rotating));
   controls.querySelector("[data-paper-prev]").addEventListener("click", () => move(-1, true));
   controls.querySelector("[data-paper-next]").addEventListener("click", () => move(1, true));
-  deck.addEventListener("mouseenter", () => {
-    hovering = true;
+  deck.addEventListener("focusin", () => {
+    slideFocused = true;
     scheduleRotation();
   });
-  deck.addEventListener("mouseleave", () => {
-    hovering = false;
+  deck.addEventListener("focusout", (event) => {
+    slideFocused = deck.contains(event.relatedTarget);
     scheduleRotation();
-  });
-  deck.addEventListener("focusin", () => setRotation(false));
-  motion.addEventListener("change", () => {
-    if (motion.matches) setRotation(false);
   });
   document.addEventListener("visibilitychange", scheduleRotation);
   setRotation(rotating);
