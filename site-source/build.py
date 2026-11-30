@@ -175,6 +175,10 @@ def research():
         if "talk" in p:
             label, url = p["talk"]
             sources += f'<li>{link(url, label)}</li>'
+        follow_up = ""
+        if "follow_up" in p:
+            entries = "".join(f'<li>{link(url, label)} {escape(summary)}</li>' for label, url, summary in p["follow_up"])
+            follow_up = f'<section><h3>MAP9 follow-up research</h3><ul class="project-links">{entries}</ul></section>'
         media = figure(p) if "image" in p else ""
         if "companion" in p:
             media = f'<div class="project-media">{media}{figure(p["companion"])}</div>'
@@ -184,7 +188,7 @@ def research():
         sections.append(f'''<article class="{layout}" id="{p["id"]}">{media}
           <div><p class="eyebrow">{p["area"]}</p><h2>{p["title"]}</h2>
           <p>{p["intro"]}</p><p>{p["detail"]}</p>
-          <ul class="project-links">{sources}</ul></div>
+          <ul class="project-links">{sources}</ul>{follow_up}</div>
         </article>''')
     return (
         intro("", "Research", "I combine cryo-electron microscopy, biochemistry, and single-molecule assays to understand microtubules, from the assembly of individual tubulin dimers to the movement of motors along the lattice.")
@@ -246,7 +250,7 @@ def news():
         </section>''')
 
     topics = "".join(f'<option>{escape(topic)}</option>' for topic in sorted({item["topic"] for item in NEWS}))
-    return (intro("", "News &amp; coverage", "Press, journal commentary, and follow-up research on microtubules.")
+    return (intro("", "News &amp; coverage", "Press coverage, journal commentary, and research announcements.")
             + f'''<div class="wrap body-width section-end">
           <div class="news-toolbar">
             <nav class="news-jump" aria-label="Jump to a year">

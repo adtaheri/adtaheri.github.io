@@ -97,6 +97,12 @@ RESEARCH = [
             "credit": ("MAP9 on the microtubule · Cetin and Taheri et al., Nature Chemical Biology", "https://doi.org/10.1038/s41589-026-02403-x"),
         },
         "papers": ["map9", "kif21b"],
+        "follow_up": (
+            ("Haixia Zhou and colleagues (Science)", "https://doi.org/10.1126/science.aei5957",
+             "used our MAP9 structure to help identify MAP9 on the B-tubule at the transition zone of human airway cilia."),
+            ("Bin Cai and colleagues (bioRxiv preprint)", "https://www.biorxiv.org/content/10.64898/2026.06.11.731632v1",
+             "identified MAP9 in bovine tracheal cilia and proposed that it could help regulate transport through the transition zone."),
+        ),
     },
 ]
 
@@ -174,20 +180,6 @@ NEWS = [
         ],
     },
     {
-        "id": "map9-human-cilia",
-        "date": "2026-10-15",
-        "topic": "MAP9",
-        "kind": "Follow-up research",
-        "outlet": "Science",
-        "title": "In situ structure of the human ciliary transition zone links linker defects to primary ciliary dyskinesia",
-        "url": "https://doi.org/10.1126/science.aei5957",
-        "summary": "Haixia Zhou and colleagues compared their structure of the human airway ciliary transition zone with our MAP9 structure to help assign MAP9 to the B-tubule.",
-        "papers": ["map9"],
-        "more": [
-            ("PubMed Central · Full text", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13650764/"),
-        ],
-    },
-    {
         "id": "kif21b-roundup",
         "date": "2026-07",
         "topic": "KIF21B",
@@ -200,17 +192,6 @@ NEWS = [
         "more": [
             ("JoVE Visualize · KIF21B visual summary", "https://visualize.jove.com/42619876-microtubule-engagement-by-the-wd40-containing-tail-of-kinesin-4-kif21b"),
         ],
-    },
-    {
-        "id": "map9-bovine-cilia",
-        "date": "2026-06-11",
-        "topic": "MAP9",
-        "kind": "Follow-up research · Preprint",
-        "outlet": "bioRxiv",
-        "title": "Structure of the mammalian ciliary transition zone microtubule doublet",
-        "url": "https://www.biorxiv.org/content/10.64898/2026.06.11.731632v1",
-        "summary": "Bin Cai and colleagues examine the transition zone in bovine tracheal cilia and propose that MAP9 could regulate transport along the B-tubule.",
-        "papers": ["map9"],
     },
     {
         "id": "tubulin-cofactor-coverage",
