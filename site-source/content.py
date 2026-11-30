@@ -77,6 +77,11 @@ RESEARCH = [
         "still": "research/cofactor-movie-poster.webp",
         "credit": ("Tubulin cofactor cycle · Taheri et al., Science Advances", "https://doi.org/10.1126/sciadv.aee2303"),
         "papers": ["biogenesis", "cycle"],
+        "related_heading": "Tubulin cofactor related research",
+        "related_research": (
+            ("Seong et al. (Science, 2025)", "https://doi.org/10.1126/science.ady2708",
+             "used cryo-EM to examine how human tubulin-specific chaperones assemble and disassemble αβ-tubulin heterodimers."),
+        ),
     },
     {
         "id": "tubulin-code", "area": "Microtubule regulation", "title": "How proteins read the tubulin code",
@@ -97,7 +102,8 @@ RESEARCH = [
             "credit": ("MAP9 on the microtubule · Cetin and Taheri et al., Nature Chemical Biology", "https://doi.org/10.1038/s41589-026-02403-x"),
         },
         "papers": ["map9", "kif21b"],
-        "follow_up": (
+        "related_heading": "MAP9 related research",
+        "related_research": (
             ("Haixia Zhou and colleagues (Science)", "https://doi.org/10.1126/science.aei5957",
              "used our MAP9 structure to help identify MAP9 on the B-tubule at the transition zone of human airway cilia."),
             ("Bin Cai and colleagues (bioRxiv preprint)", "https://www.biorxiv.org/content/10.64898/2026.06.11.731632v1",
