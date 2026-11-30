@@ -30,7 +30,7 @@ The original `/portfolio/`, `/publications/`, `/talks/`, and `/cv/` URLs are the
 ### Featured paper images
 
 - MAP9: cropped [Figure 1E and 1F](https://www.nature.com/articles/s41589-026-02403-x/figures/1) from Cetin, Taheri et al., *Nature Chemical Biology* (2026), with panel letters removed.
-- Tubulin cofactor cycle: [Figure 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC13155304/figure/F5/) from Taheri et al., *Science Advances* (2026), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
-- KIF21B: [Figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC13484071/figure/F3/) from Taheri et al., bioRxiv (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Tubulin cofactor cycle: selected cryo-EM maps from [Figure 1C and 1D](https://pmc.ncbi.nlm.nih.gov/articles/PMC13155304/figure/F1/) of Taheri et al., *Science Advances* (2026), cropped and reassembled, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+- KIF21B: selected views from [Figure 3A, 3E, and 3F](https://pmc.ncbi.nlm.nih.gov/articles/PMC13484071/figure/F3/) of Taheri et al., bioRxiv (2026), cropped and reassembled, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Tubulin biogenesis: cropped [Figure 1B](https://www.nature.com/articles/s41467-025-68142-0/figures/1) and [Figure 3B](https://www.nature.com/articles/s41467-025-68142-0/figures/3) from Taheri et al., *Nature Communications* (2025), stacked with panel letters removed, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Plant Augmin: cropped [Figure 8A](https://www.nature.com/articles/s41467-025-66332-4/figures/8) from Ashaduzzaman, Taheri et al., *Nature Communications* (2025), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

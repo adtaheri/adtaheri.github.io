@@ -339,14 +339,14 @@ FEATURED_PAPERS = (
     },
     {
         "paper": "cycle",
-        "image": "research/cofactor-cycle-figure-5.webp",
-        "alt": "Model of the tubulin cofactor cycle showing the steps of αβ-tubulin assembly and disassembly.",
+        "image": "research/cofactor-cycle-figures-1c-1d.webp",
+        "alt": "Two views each of human TBC-DEG and TBC-DE with bound β-tubulin, showing the complexes with and without Arl2.",
         "citation_authors": "Taheri et al.",
     },
     {
         "paper": "kif21b",
-        "image": "research/kif21b-figure-3.webp",
-        "alt": "Cryo-EM views comparing flat and tilted conformations of the KIF21B WD40 domain on microtubules.",
+        "image": "research/kif21b-figure-3-conformations.webp",
+        "alt": "Side-by-side cryo-EM views of the flat and tilted KIF21B WD40 conformations, with the tubulin contact surfaces below.",
         "citation_authors": "Taheri et al.",
     },
     {
