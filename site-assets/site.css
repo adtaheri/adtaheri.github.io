@@ -222,7 +222,10 @@ ul, ol { padding-left: 1.25rem; }
 .author-marks span + span { margin-left: .08em; }
 
 .motor-study { margin-top: 1.5rem; padding-block: 1.5rem 0; }
-.motor-study h3 { margin-bottom: .5rem; }
+.motor-study { row-gap: 1rem; }
+.motor-study header { grid-column: 1 / -1; }
+.motor-study h3 { margin-bottom: .35rem; }
+.motor-study .motor-protein { font: 600 1.65rem/1.2 var(--sans); color: var(--ink); }
 .motor-study h4 { margin: 0; font: 400 1.65rem var(--serif); }
 
 .project-media .research-figure img[src*="/research/"] {
