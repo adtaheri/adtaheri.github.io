@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-from content import CO_FIRST_AUTHORS, CORRESPONDING_AUTHORS, EMAIL, NEWS, PROFILES, PUBLICATIONS, RESEARCH, TALKS
+from content import CO_FIRST_AUTHORS, CORRESPONDING_AUTHORS, EMAIL, FEATURED_PAPERS, NEWS, PROFILES, PUBLICATIONS, RESEARCH, TALKS
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLE_VERSION = sha256((ROOT / "site-assets/site.css").read_bytes()).hexdigest()[:12]
@@ -125,6 +125,46 @@ def pub_row(key, compact=False):
     </li>'''
 
 
+def home_paper_carousel():
+    slides = []
+    total = len(FEATURED_PAPERS)
+    for index, item in enumerate(FEATURED_PAPERS):
+        paper = PUBLICATIONS[item["paper"]]
+        state = ' data-current' if index == 0 else ' hidden inert'
+        image_loading = 'fetchpriority="high"' if index == 0 else 'loading="lazy"'
+        credit = escape(item["credit"])
+        if "license" in item:
+            label, url = item["license"]
+            credit += " · " + link(url, label)
+        slides.append(f'''<div class="paper-slide" data-paper-slide{state} role="group"
+             aria-roledescription="slide" aria-label="{index + 1} of {total}">
+          <a class="paper-slide-link" href="{paper_link(paper)}" aria-labelledby="featured-paper-{index}">
+            <div class="paper-slide-image">
+              <img src="/site-assets/{escape(item["image"], quote=True)}" alt="{escape(item["alt"], quote=True)}" {image_loading}>
+            </div>
+            <div class="paper-slide-caption">
+              <p class="pub-venue">{escape(paper["venue"])} · {paper["year"]}</p>
+              <p id="featured-paper-{index}">{escape(paper["title"])}</p>
+            </div>
+          </a>
+          <p class="paper-slide-credit">{credit}</p>
+        </div>''')
+    return f'''<section class="paper-carousel" data-paper-carousel aria-label="Featured publications"
+             aria-roledescription="carousel">
+        <div class="paper-carousel-bar">
+          <h2>Featured papers</h2>
+          <div class="paper-carousel-controls" data-paper-controls hidden>
+            <button type="button" data-paper-toggle aria-label="Pause rotation">Pause</button>
+            <button type="button" data-paper-prev aria-label="Previous paper">‹</button>
+            <span class="paper-carousel-count" data-paper-count aria-hidden="true">1 / {total}</span>
+            <button type="button" data-paper-next aria-label="Next paper">›</button>
+          </div>
+        </div>
+        <div class="paper-deck" data-paper-deck>{"".join(slides)}</div>
+        <span class="sr-only" role="status" data-paper-status></span>
+      </section>'''
+
+
 def home():
     cards = "".join(f'''<article class="theme">
       <p class="eyebrow">{p["area"]}</p>
@@ -143,11 +183,7 @@ def home():
           {link("/publications/", "View publications", "button secondary")}
         </div>
       </div>
-      <figure class="hero-visual">
-        <img src="/site-assets/microtubule.webp" width="1220" height="1300"
-             alt="Oblique view into a hollow microtubule built from alternating α- and β-tubulin subunits" fetchpriority="high">
-        <figcaption><span>αβ-tubulin lattice</span><span>Structural illustration</span></figcaption>
-      </figure>
+      {home_paper_carousel()}
     </section>
     <section class="theme-band">
       <div class="wrap">

@@ -49,3 +49,77 @@ if (newsFilter) {
   filterNews();
   topic.addEventListener("change", filterNews);
 }
+
+const paperCarousel = document.querySelector("[data-paper-carousel]");
+
+if (paperCarousel) {
+  const deck = paperCarousel.querySelector("[data-paper-deck]");
+  const slides = [...deck.querySelectorAll("[data-paper-slide]")];
+  const controls = paperCarousel.querySelector("[data-paper-controls]");
+  const toggle = controls.querySelector("[data-paper-toggle]");
+  const count = controls.querySelector("[data-paper-count]");
+  const status = paperCarousel.querySelector("[data-paper-status]");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  let rotating = !motion.matches;
+  let hovering = false;
+  let rotationTimer;
+
+  function scheduleRotation() {
+    clearTimeout(rotationTimer);
+    if (rotating && !hovering && !document.hidden) {
+      rotationTimer = setTimeout(() => move(1, false), 6000);
+    }
+  }
+
+  function setRotation(active) {
+    rotating = active;
+    toggle.textContent = active ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", active ? "Pause rotation" : "Start rotation");
+    scheduleRotation();
+  }
+
+  function move(step, manual) {
+    const previous = slides[current];
+    previous.removeAttribute("data-current");
+    previous.inert = true;
+    previous.setAttribute("aria-hidden", "true");
+    current = (current + step + slides.length) % slides.length;
+    const next = slides[current];
+    deck.dataset.direction = step < 0 ? "back" : "forward";
+    next.setAttribute("data-current", "");
+    next.inert = false;
+    next.removeAttribute("aria-hidden");
+    count.textContent = `${current + 1} / ${slides.length}`;
+    if (manual) {
+      const name = next.querySelector(".paper-slide-caption p:last-child").textContent;
+      status.textContent = `Paper ${current + 1} of ${slides.length}. ${name}`;
+      setRotation(false);
+    } else {
+      scheduleRotation();
+    }
+  }
+
+  for (const slide of slides.slice(1)) {
+    slide.setAttribute("aria-hidden", "true");
+    slide.hidden = false;
+  }
+  controls.hidden = false;
+  toggle.addEventListener("click", () => setRotation(!rotating));
+  controls.querySelector("[data-paper-prev]").addEventListener("click", () => move(-1, true));
+  controls.querySelector("[data-paper-next]").addEventListener("click", () => move(1, true));
+  deck.addEventListener("mouseenter", () => {
+    hovering = true;
+    scheduleRotation();
+  });
+  deck.addEventListener("mouseleave", () => {
+    hovering = false;
+    scheduleRotation();
+  });
+  deck.addEventListener("focusin", () => setRotation(false));
+  motion.addEventListener("change", () => {
+    if (motion.matches) setRotation(false);
+  });
+  document.addEventListener("visibilitychange", scheduleRotation);
+  setRotation(rotating);
+}
