@@ -35,14 +35,14 @@ def figure(project):
       </picture>'''
     credit = link(source, caption)
     if project.get("still"):
-        credit += " · Related study: " + link(paper_link(PUBLICATIONS["biogenesis"]), "Taheri et al., Nature Communications")
+        credit += " &amp; " + link(paper_link(PUBLICATIONS["biogenesis"]), "Taheri et al., Nature Communications")
     return f'<figure class="research-figure">{image}<figcaption>{credit}</figcaption></figure>'
 
 
 def page(title, route, description, body, *, noindex=False):
     full_title = f"{NAME} | Microtubule Structural Biology" if route == "/" else f"{title} | {NAME}"
     current = ' aria-current="page"'
-    research_version = "?v=ecosystem"
+    research_version = "?v=research-spacing"
     navigation = "\n".join(
         f'<a href="{url + research_version if label == "Research" else url}"{current if url == route else ""}>{label}</a>'
         for label, url in NAV.items() if label != "Home"
@@ -178,7 +178,7 @@ def research():
         follow_up = ""
         if "follow_up" in p:
             entries = "".join(f'<li>{link(url, label)} {escape(summary)}</li>' for label, url, summary in p["follow_up"])
-            follow_up = f'<section><h3>MAP9 follow-up research</h3><ul class="project-links">{entries}</ul></section>'
+            follow_up = f'<section class="project-follow-up"><h3>MAP9 follow-up research</h3><ul class="project-links">{entries}</ul></section>'
         media = figure(p) if "image" in p else ""
         if "companion" in p:
             media = f'<div class="project-media">{media}{figure(p["companion"])}</div>'
