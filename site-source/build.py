@@ -1,10 +1,11 @@
 """Build the versioned static pages served by GitHub Pages."""
 import json
+import re
 from html import escape
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-from content import EMAIL, PROFILES, PUBLICATIONS, RESEARCH, SCHOLAR, TALKS
+from content import CO_FIRST_AUTHORS, CORRESPONDING_AUTHORS, EMAIL, PROFILES, PUBLICATIONS, RESEARCH, TALKS
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://aryan-taheri.com"
@@ -24,7 +25,7 @@ def figure(project):
     caption, source = project["credit"]
     return f'''<figure class="research-figure">
       <img src="/site-assets/{project["image"]}" alt="{escape(project["alt"])}" loading="lazy" decoding="async">
-      <figcaption>{link(source, caption)}</figcaption>
+      <figcaption>{link(source, caption)} · {link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}</figcaption>
     </figure>'''
 
 
@@ -104,13 +105,12 @@ def pub_row(key, compact=False):
     if compact:
         return f'''<li class="pub-brief"><span class="pub-venue">{venue}</span>
           <h3>{link(paper_link(p), p["title"])}</h3>{category}</li>'''
-    data = "".join(link(url, label) for label, url in p["data"].items())
     authors = escape(p["authors"]).replace(NAME, f"<strong>{NAME}</strong>")
     return f'''<li class="publication" id="{key}" data-publication-type="{p["type"]}">
       <div class="pub-meta"><span class="pub-venue">{venue}</span>{category}</div>
       <div><h2>{link(paper_link(p), p["title"])}</h2>
       <p class="authors">{authors}</p><p>{escape(p["summary"])}</p>
-      <div class="text-links">{link(paper_link(p), "Preprint" if p["type"] == "Preprint" else "DOI")}{data}</div></div>
+      <div class="text-links">{link(paper_link(p), "Preprint" if p["type"] == "Preprint" else "DOI")}</div></div>
     </li>'''
 
 
@@ -135,7 +135,7 @@ def home():
       <figure class="hero-visual">
         <img src="/site-assets/microtubule.webp" width="1220" height="1300"
              alt="Oblique view into a hollow microtubule built from alternating α- and β-tubulin subunits" fetchpriority="high">
-        <figcaption><span>αβ-tubulin lattice</span>{link("https://www.rcsb.org/structure/6DPU", "Based on PDB 6DPU")}</figcaption>
+        <figcaption><span>αβ-tubulin lattice</span><span>Structural illustration</span></figcaption>
       </figure>
     </section>
     <section class="theme-band">
@@ -171,6 +171,8 @@ def research():
           <p>{p["intro"]}</p><p>{p["detail"]}</p>
           <ul class="project-links">{sources}</ul></div>
         </article>''')
+        if p.get("video"):
+            sections.append(cofactor_movie())
     return (
         intro("", "Research", "I combine cryo-electron microscopy, biochemistry, and single-molecule assays to understand microtubules, from the assembly of individual tubulin dimers to the movement of motors along the lattice.")
         + f'<div class="wrap projects">{"".join(sections)}</div>'
@@ -195,44 +197,101 @@ def publications():
     )
 
 
-def talk_list(heading="h2"):
-    return "".join(
-        f'''<li class="timeline-item">
-        <time datetime="{date}">{readable}</time><div><{heading}>{title}</{heading}><p>{venue}</p>
-        {link(url, "Event program", "quiet-link") if url else ""}</div>
-        </li>'''
-        for readable, date, title, venue, url in TALKS
-    )
+def cofactor_movie():
+    return '''<figure class="cofactor-movie" aria-labelledby="movie-title">
+      <h3 id="movie-title">The tubulin cofactor cycle</h3>
+      <video controls playsinline preload="none" poster="/site-assets/research/cofactor-movie-poster.webp"
+             aria-label="Animation of the tubulin cofactor cycle, presented at twice the original speed">
+        <source src="/site-assets/research/tubulin-cofactor-cycle-2x.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        Taheri et al., <a href="https://doi.org/10.1126/sciadv.aee2303">Science Advances</a>,
+        Movie S1. This version runs at 2× the original speed.
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.
+      </figcaption>
+    </figure>'''
+
+
+def talk_list(heading="h2", compact=False):
+    items = []
+    for talk in TALKS:
+        anchor = talk["id"]
+        title = escape(talk["title"])
+        if compact:
+            title = link("/talks/#" + anchor, talk["title"])
+        links = "".join(link(url, label) for label, url in talk["links"])
+        detail = "" if compact else f'<p>{escape(talk["summary"])}</p><div class="text-links">{links}</div>'
+        items.append(f'''<li class="timeline-item" id="{anchor}">
+        <div class="talk-meta"><time datetime="{talk["date"]}">{talk["display_date"]}</time>
+        <span class="category">{talk["type"]}</span></div>
+        <div><{heading}>{title}</{heading}><p class="talk-event">{escape(talk["event"])}</p>{detail}</div>
+        </li>''')
+    return "".join(items)
 
 
 def talks():
-    return intro("", "Talks", "Selected seminars and conference presentations.") + (
+    return intro("", "Talks &amp; posters", "Presentations on tubulin assembly, microtubule regulation, and motor transport.") + (
         f'<ul class="wrap body-width timeline section-end">{talk_list()}</ul>'
     )
 
 
+def annotated_byline(key):
+    names = re.split(r", (?:and )?| and ", PUBLICATIONS[key]["authors"])
+    shared = CO_FIRST_AUTHORS.get(key, ())
+    corresponding = CORRESPONDING_AUTHORS[key]
+    assert set(corresponding) <= set(names), key
+    assert all(0 <= position < len(names) for position in shared), key
+    authors = []
+    for position, name in enumerate(names):
+        roles = []
+        if position in shared:
+            roles.append(("†", "Co-first author"))
+        elif not shared and position == 0:
+            roles.append(("1", "First author"))
+        if name in corresponding:
+            roles.append(("*", "Corresponding author"))
+        markers = "".join(f'<span aria-label="{role}" title="{role}">{symbol}</span>' for symbol, role in roles)
+        label = f"<strong>{escape(name)}</strong>" if name == NAME else escape(name)
+        authors.append(label + (f'<span class="author-marks">{markers}</span>' if markers else ""))
+    return ", ".join(authors)
+
+
 def cv():
     selected = "".join(
-        f'<li>{link(paper_link(p), p["title"])} <span class="muted">· {p["venue"]}, {p["year"]}</span></li>'
-        for p in PUBLICATIONS.values()
+        f'<li>{link(paper_link(p), p["title"])} <span class="muted">· {p["venue"]}, {p["year"]}</span><p class="cv-byline">{annotated_byline(key)}</p></li>'
+        for key, p in PUBLICATIONS.items()
     )
     return intro("", "Curriculum vitae", "Aryan Taheri · PhD candidate in Molecular and Cell Biology, UC Berkeley",
-                 '<button class="button secondary print-button" type="button" data-print hidden>Print / Save as PDF</button>') + f'''
+                 '<div class="cv-actions"><a class="button primary" href="/site-assets/Aryan_Taheri_CV.pdf">Original CV (PDF)</a>'
+                 '<button class="button secondary print-button" type="button" data-print hidden>Print / Save as PDF</button></div>') + f'''
     <div class="wrap body-width cv section-end">
       <section><h2>Education</h2><dl>
         <dt>University of California, Berkeley</dt><dd>PhD candidate, Molecular and Cell Biology · 2022–present</dd>
         <dd>Graduate research with Eva Nogales and Ahmet Yildiz</dd>
-        <dt>University of California, Davis</dt><dd>BSc, Biochemistry and Molecular Biology · 2020</dd>
+        <dt>University of California, Davis</dt><dd>BSc, Molecular and Cellular Biology · 2017–2020</dd>
       </dl></section>
       <section><h2>Research experience</h2><dl>
-        <dt>Graduate researcher · UC Berkeley</dt><dd>Microtubule regulation, tubulin modifications, and kinesin–microtubule interactions</dd>
-        <dt>Junior Specialist · Al-Bassam Lab, UC Davis</dt><dd>Tubulin biogenesis and structural biochemistry</dd>
+        <dt>Graduate Student Researcher · UC Berkeley · 2022–present</dt><dd>Structural and biochemical studies of how microtubule-associated proteins read tubulin modifications, regulate motors, and affect microtubule dynamics.</dd>
+        <dt>Undergraduate Researcher and Junior Specialist · Al-Bassam Lab, UC Davis · 2019–2022</dt><dd>Cryo-EM and biochemical reconstitution of tubulin biogenesis, the plant Augmin complex, and kinesin-2 activation.</dd>
       </dl></section>
-      <section><h2>Fellowship</h2><p>National Science Foundation Graduate Research Fellowship</p></section>
-      <section><h2>Teaching</h2><dl><dt>BIO 1A discussion instructor · UC Berkeley</dt><dd>Fall 2023 and Summer 2025</dd></dl></section>
-      <section><h2>Selected publications</h2><ul>{selected}</ul>{link("/publications/", "Publication details", "quiet-link")}</section>
-      <section><h2>Presentations</h2><ul class="timeline">{talk_list("h3")}</ul></section>
-      <section><h2>Methods</h2><p>Single-particle cryo-EM, cryo-electron tomography, protein purification, reconstituted microtubule dynamics, and single-molecule TIRF microscopy.</p></section>
+      <section><h2>Honors and awards</h2><ul>
+        <li>NSF Graduate Research Fellowship · 2022</li>
+        <li>Department Citation, Molecular and Cellular Biology · 2020</li>
+        <li>College of Biological Sciences Distinguished Scholar Award · 2020</li>
+        <li>Ronald and Lydia Baskin Research Award · 2020</li>
+      </ul></section>
+      <section><h2>Teaching</h2><dl><dt>Graduate Student Instructor, BIO 1A · UC Berkeley</dt><dd>Fall 2023 and Summer 2025</dd></dl></section>
+      <section><h2>Selected publications</h2><div>
+        <p class="author-legend">¹ First author · † Co-first author (equal contribution) · * Corresponding author</p>
+        <ul class="cv-publications">{selected}</ul>{link("/publications/", "Publication details", "quiet-link")}
+      </div></section>
+      <section><h2>Presentations</h2><ul class="timeline">{talk_list("h3", compact=True)}</ul></section>
+      <section><h2>Mentorship</h2><p>Mentored student researchers at UC Berkeley and UC Davis.</p></section>
+      <section><h2>Technical skills</h2><dl>
+        <dt>Structural biology</dt><dd>Single-particle cryo-EM, cryo-ET, microtubule image processing, and atomic model building and refinement.</dd>
+        <dt>Biochemistry and microscopy</dt><dd>Protein purification and complex assembly, single-molecule TIRF and wide-field microscopy, and reconstituted microtubule dynamics, motility, binding, and damage assays.</dd>
+        <dt>Software</dt><dd>RELION, cryoSPARC, ImageJ/Fiji, Coot, ISOLDE, and Phenix.</dd>
+      </dl></section>
     </div>'''
 
 
