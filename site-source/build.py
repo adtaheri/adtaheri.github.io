@@ -133,7 +133,7 @@ def home():
     <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow hero-role"><span></span> Structural biologist · UC Berkeley</p>
-        <h1 id="home-title">The molecular<br class="hero-break"> <em>microtubule ecosystem</em></h1>
+        <h1 id="home-title">The molecular<br class="hero-break"> <em>microtubule</em> ecosystem</h1>
         <p class="lede">I’m Aryan Taheri, a PhD candidate studying how cells build, remodel, and use their microtubule networks.</p>
         <div class="hero-actions">
           {link("/portfolio/", "Explore research", "button primary")}
