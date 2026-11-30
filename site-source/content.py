@@ -48,7 +48,7 @@ PUBLICATIONS = {
     "biogenesis": {
         "title": "Cryo-EM structures of the tubulin cofactors reveal the molecular basis of alpha/beta-tubulin biogenesis",
         "authors": "Aryan Taheri, Zhaoqian Wang, Bharti Singal, Fei Guo, and Jawdat Al-Bassam",
-        "venue": "Nature Communications", "year": 2026, "type": "Article",
+        "venue": "Nature Communications", "year": 2025, "type": "Article",
         "doi": "10.1038/s41467-025-68142-0",
         "summary": "A series of cryo-EM structures shows how tubulin cofactors and Arl2 engage the αβ-tubulin heterodimer.",
     },
