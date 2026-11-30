@@ -43,7 +43,7 @@ def figure(project):
 def page(title, route, description, body, *, noindex=False):
     full_title = f"{NAME} | Microtubule Structural Biology" if route == "/" else f"{title} | {NAME}"
     current = ' aria-current="page"'
-    research_version = "?v=motor-type"
+    research_version = "?v=research-dropdowns"
     navigation = "\n".join(
         f'<a href="{url + research_version if label == "Research" else url}"{current if url == route else ""}>{label}</a>'
         for label, url in NAV.items() if label != "Home"
@@ -169,7 +169,7 @@ def home():
     </section>'''
 
 
-def research_links(p, related_level="h3"):
+def research_links(p):
     sources = "".join(f'<li>{link("/publications/#" + key, PUBLICATIONS[key]["title"])}</li>' for key in p["papers"])
     if "talk" in p:
         label, url = p["talk"]
@@ -177,7 +177,7 @@ def research_links(p, related_level="h3"):
     related_research = ""
     if "related_research" in p:
         entries = "".join(f'<li>{link(url, label)} {escape(summary)}</li>' for label, url, summary in p["related_research"])
-        related_research = f'<section class="project-follow-up"><{related_level}>{escape(p["related_heading"])}</{related_level}><ul class="project-links">{entries}</ul></section>'
+        related_research = f'<details class="project-follow-up"><summary>{escape(p["related_heading"])}</summary><ul class="project-links">{entries}</ul></details>'
     return f'<ul class="project-links">{sources}</ul>{related_research}'
 
 
@@ -190,7 +190,7 @@ def research():
                 f'{figure(study)}<div class="motor-copy">'
                 f'<h3>{escape(study["title"])}</h3><p class="motor-protein">{escape(study["protein"])}</p>'
                 f'<p>{escape(study["detail"])}</p>'
-                f'{research_links(study, "h4")}</div></section>'
+                f'{research_links(study)}</div></section>'
                 for study in p["sections"]
             )
             sections.append(f'<article class="project project-text" id="{p["id"]}"><div>'

@@ -224,7 +224,6 @@ ul, ol { padding-left: 1.25rem; }
 .motor-study { align-items: start; margin-top: 2rem; padding-block: 1.5rem 0; row-gap: 1rem; }
 .motor-copy h3 { font-size: clamp(1.85rem, 2.7vw, 2.35rem); margin-bottom: .45rem; text-wrap: pretty; }
 .motor-study .motor-protein { font: italic 400 2rem/1.1 var(--serif); color: var(--accent); }
-.motor-study h4 { margin: 0; font: 400 1.65rem var(--serif); }
 
 .project-media .research-figure img[src*="/research/"] {
   aspect-ratio: 998 / 430;
@@ -284,3 +283,10 @@ ul, ol { padding-left: 1.25rem; }
 }
 
 .project-follow-up { margin-top: 1.5rem; }
+.project-follow-up summary {
+  width: fit-content;
+  padding-block: .25rem;
+  cursor: pointer;
+  font: 400 1.65rem/1.2 var(--serif);
+}
+.project-follow-up summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
