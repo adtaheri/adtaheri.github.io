@@ -17,6 +17,13 @@ PUBLICATIONS = {
         "doi": "10.1038/s41589-026-02403-x",
         "summary": "MAP9 bridges neighboring protofilaments and changes which motors can move along the microtubule lattice.",
     },
+    "lattice-spacing": {
+        "title": "Microtubule Lattice Spacing Governs MAP-Motor Regulation",
+        "authors": "Jonathan Fernandes, Joseph Slivka, Aryan Taheri, Qikai Zhang, Viola Zhao, Chuzida Chen, Parnika Kant, and Ahmet Yildiz",
+        "venue": "bioRxiv", "year": 2026, "type": "Preprint",
+        "doi": "10.64898/2026.08.03.742653",
+        "summary": "Biochemical reconstitution shows how microtubule lattice spacing changes MAP binding and regulates kinesin-1 motility.",
+    },
     "kif21b": {
         "title": "Microtubule Engagement by the WD40-Containing Tail of Kinesin-4 KIF21B",
         "authors": "Aryan Taheri, Benjamin LaFrance, Julia Peukes, Ankit Rai, Anna Akhmanova, and Eva Nogales",
@@ -201,6 +208,7 @@ CO_FIRST_AUTHORS = {
 
 CORRESPONDING_AUTHORS = {
     "map9": ("Eva Nogales", "Ahmet Yildiz"),
+    "lattice-spacing": (),
     "kif21b": ("Eva Nogales",),
     "cycle": ("Jawdat Al-Bassam",),
     "dynein-numa": ("Andrew P. Carter", "Sophie Dumont", "Ahmet Yildiz"),
