@@ -6,12 +6,12 @@ from html import escape
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-from content import CO_FIRST_AUTHORS, CORRESPONDING_AUTHORS, EMAIL, PROFILES, PUBLICATIONS, RESEARCH, TALKS
+from content import CO_FIRST_AUTHORS, CORRESPONDING_AUTHORS, EMAIL, NEWS, PROFILES, PUBLICATIONS, RESEARCH, TALKS
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLE_VERSION = sha256((ROOT / "site-assets/site.css").read_bytes()).hexdigest()[:12]
 DOMAIN = "https://aryan-taheri.com"
-NAV = {"Home": "/", "Research": "/portfolio/", "Publications": "/publications/", "Talks": "/talks/", "CV": "/cv/"}
+NAV = {"Home": "/", "Research": "/portfolio/", "Publications": "/publications/", "Talks": "/talks/", "News": "/news/", "CV": "/cv/"}
 NAME = "Aryan Taheri"
 
 
@@ -31,14 +31,18 @@ def figure(project):
         <source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{project["still"]}">
         {image}
       </picture>'''
-    return f'<figure class="research-figure">{image}<figcaption>{link(source, caption)}</figcaption></figure>'
+    credit = link(source, caption)
+    if project.get("still"):
+        credit += " · Related study: " + link(paper_link(PUBLICATIONS["biogenesis"]), "Taheri et al., Nature Communications")
+    return f'<figure class="research-figure">{image}<figcaption>{credit}</figcaption></figure>'
 
 
 def page(title, route, description, body, *, noindex=False):
     full_title = f"{NAME} | Microtubule Structural Biology" if route == "/" else f"{title} | {NAME}"
     current = ' aria-current="page"'
+    research_version = "?v=ecosystem"
     navigation = "\n".join(
-        f'<a href="{url}"{current if url == route else ""}>{label}</a>'
+        f'<a href="{url + research_version if label == "Research" else url}"{current if url == route else ""}>{label}</a>'
         for label, url in NAV.items() if label != "Home"
     )
     brand_current = ' aria-current="page"' if route == "/" else ""
@@ -114,8 +118,7 @@ def pub_row(key, compact=False):
     return f'''<li class="publication" id="{key}" data-publication-type="{p["type"]}">
       <div class="pub-meta"><span class="pub-venue">{venue}</span>{category}</div>
       <div><h2>{link(paper_link(p), p["title"])}</h2>
-      <p class="authors">{authors}</p><p>{escape(p["summary"])}</p>
-      <div class="text-links">{link(paper_link(p), "Preprint" if p["type"] == "Preprint" else "DOI")}</div></div>
+      <p class="authors">{authors}</p><p>{escape(p["summary"])}</p></div>
     </li>'''
 
 
@@ -130,7 +133,7 @@ def home():
     <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow hero-role"><span></span> Structural biologist · UC Berkeley</p>
-        <h1 id="home-title">The molecular life<br class="hero-break"> of <em>microtubules.</em></h1>
+        <h1 id="home-title">The molecular<br class="hero-break"> <em>microtubule ecosystem</em></h1>
         <p class="lede">I’m Aryan Taheri, a PhD candidate studying how cells build, remodel, and use their microtubule networks.</p>
         <div class="hero-actions">
           {link("/portfolio/", "Explore research", "button primary")}
@@ -203,6 +206,24 @@ def publications():
           <ol class="pub-list">{"".join(pub_row(key) for key in PUBLICATIONS)}</ol>
         </div>'''
     )
+
+
+
+def news():
+    sections = []
+    for group in NEWS:
+        items = []
+        for title, outlet, url, summary, reprints in group["items"]:
+            more = ""
+            if reprints:
+                links = " · ".join(link(target, label) for label, target in reprints)
+                more = f'<p class="news-reprints">Also available at {links}</p>'
+            items.append(f'<li class="news-item"><p class="pub-venue">{escape(outlet)}</p>'
+                         f'<h3>{link(url, title)}</h3><p>{escape(summary)}</p>{more}</li>')
+        sections.append(f'<section class="news-topic"><h2>{escape(group["topic"])}</h2>'
+                        f'<ul class="pub-list">{"".join(items)}</ul></section>')
+    return (intro("", "News", "Research coverage, commentary, and lab announcements.")
+            + f'<div class="wrap body-width section-end">{"".join(sections)}</div>')
 
 
 def talk_list(heading="h2", compact=False):
@@ -306,6 +327,7 @@ if __name__ == "__main__":
         ("Research", "portfolio/index.html", "Research on tubulin biogenesis, the tubulin code, and how microtubules regulate molecular motors.", research),
         ("Publications", "publications/index.html", "Selected peer-reviewed articles, preprints, and commentary by Aryan Taheri.", publications),
         ("Talks", "talks/index.html", "Selected invited seminars and conference talks by Aryan Taheri.", talks),
+        ("News", "news/index.html", "Coverage and commentary on research by Aryan Taheri and collaborators.", news),
         ("CV", "cv/index.html", "Academic CV for Aryan Taheri, PhD candidate and NSF Graduate Research Fellow at UC Berkeley.", cv),
     ]
     for title, path, description, render in renderers:

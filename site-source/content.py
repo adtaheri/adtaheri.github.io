@@ -88,11 +88,11 @@ RESEARCH = [
         "id": "intracellular-transport", "area": "Intracellular transport", "title": "How microtubules regulate their motors",
         "intro": "Microtubules are tracks for kinesin and dynein. I study how proteins on the lattice shape motor movement and how kinesin tails engage the track.",
         "detail": "Our MAP9 work connects a binding mode that spans adjacent protofilaments to selective regulation of kinesin motility. Our KIF21B work uses cryo-EM and cryo-ET to visualize how a kinesin tail anchors to tubulin and how the full-length motor can engage neighboring microtubules.",
-        "image": "research/kif21b-figure.webp",
+        "image": "research/kif21b-figure-clean.webp",
         "alt": "Cryo-EM views of the KIF21B tail bound along a microtubule protofilament",
         "credit": ("KIF21B tail on the microtubule · Taheri et al., bioRxiv", "https://doi.org/10.64898/2026.07.29.741364"),
         "companion": {
-            "image": "research/map9-repeat-architecture.webp",
+            "image": "research/map9-repeat-architecture-clean.webp",
             "alt": "Five MAP9 repeats bridge neighboring microtubule protofilaments",
             "credit": ("MAP9 on the microtubule · Cetin and Taheri et al., Nature Chemical Biology", "https://doi.org/10.1038/s41589-026-02403-x"),
         },
@@ -157,3 +157,50 @@ CORRESPONDING_AUTHORS = {
     "numa-spindle": ("Nathan H. Cho", "Sophie Dumont"),
     "augmin": ("Md Ashaduzzaman", "Jawdat Al-Bassam"),
 }
+
+NEWS = [
+    {
+        "topic": "MAP9 and motor regulation",
+        "items": [
+            ("MAPing the motor track", "Nature Chemical Biology · News & Views",
+             "https://www.nature.com/articles/s41589-026-02392-x",
+             "Jingyi Luo and Shih-Chieh Ti discuss how MAP9 stabilizes microtubules and selectively regulates motor traffic.", []),
+        ],
+    },
+    {
+        "topic": "Tubulin cofactors",
+        "items": [
+            ("Children with Rare, Debilitating Brain Diseases Suffer From Mutations in a Little-Known Protein Complex", "UC Davis",
+             "https://www.ucdavis.edu/news/children-rare-debilitating-brain-diseases-suffer-mutations-little-known-protein-complex",
+             "Douglas Fox covers both cofactor studies and explains how the structures help researchers investigate chaperone tubulinopathies.",
+             [
+                 ("UC Davis College of Biological Sciences", "https://biology.ucdavis.edu/news/children-rare-debilitating-brain-diseases-suffer-mutations-little-known-protein-complex"),
+                 ("UC Davis Health", "https://health.ucdavis.edu/awards/about/uncovering-the-root-cause-of-some-severe-brain-diseases-in-children/2026/05"),
+                 ("EurekAlert!", "https://www.eurekalert.org/news-releases/1127119"),
+                 ("Medical Xpress", "https://medicalxpress.com/news/2026-05-children-rare-debilitating-brain-diseases.html"),
+             ]),
+            ("How tubulin cofactors assemble and disassemble αβ-tubulin", "Al-Bassam Lab · Research announcement",
+             "https://microtubule.ucdavis.edu/news/unified-mechanism-tubulin-cofactors-catalyzing-ab-tubulin-biogenesis-and-degradation",
+             "The lab explains the assembly and disassembly mechanism reported in Science Advances.", []),
+            ("Cryo-EM structures of the tubulin cofactors", "Al-Bassam Lab · Research announcement",
+             "https://microtubule.ucdavis.edu/news/cryo-em-structures-tubulin-cofactors-reveal-molecular-basis-alphabeta-tubulin-biogenesis",
+             "The lab describes the cofactor cage and its role in αβ-tubulin assembly, reported in Nature Communications.", []),
+        ],
+    },
+    {
+        "topic": "Plant Augmin",
+        "items": [
+            ("Plant Cell Structure Could Hold Key to Cancer Therapies and Improved Crops", "UC Davis",
+             "https://www.ucdavis.edu/news/plant-cell-structure-could-hold-key-cancer-therapies-and-improved-crops",
+             "Andy Fell covers the cryo-EM structure of plant Augmin and its role in branching microtubule nucleation.",
+             [
+                 ("UC Davis College of Biological Sciences", "https://biology.ucdavis.edu/news/plant-cell-structure-could-hold-key-cancer-therapies-and-improved-crops"),
+                 ("EurekAlert!", "https://www.eurekalert.org/news-releases/1118998"),
+                 ("Phys.org", "https://phys.org/news/2026-03-cell-key-cancer-therapies-crops.html"),
+             ]),
+            ("Cryo-EM structures of plant Augmin", "Al-Bassam Lab · Research announcement",
+             "https://microtubule.ucdavis.edu/news/cryo-em-structures-plant-augmin-reveal-coiled-coil-assembly-antiparallel-dimerization-and",
+             "The lab introduces the plant Augmin structure and its interaction with NEDD1.", []),
+        ],
+    },
+]
