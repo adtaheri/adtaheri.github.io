@@ -43,7 +43,7 @@ def figure(project):
 def page(title, route, description, body, *, noindex=False):
     full_title = f"{NAME} | Microtubule Structural Biology" if route == "/" else f"{title} | {NAME}"
     current = ' aria-current="page"'
-    research_version = "?v=motor-layout"
+    research_version = "?v=motor-type"
     navigation = "\n".join(
         f'<a href="{url + research_version if label == "Research" else url}"{current if url == route else ""}>{label}</a>'
         for label, url in NAV.items() if label != "Home"

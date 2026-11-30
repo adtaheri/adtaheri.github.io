@@ -114,7 +114,7 @@ RESEARCH = [
             },
             {
                 "id": "map9-research",
-                "title": "Motor regulation by microtubule-associated proteins",
+                "title": "Motor regulation by MAPs",
                 "protein": "MAP9",
                 "detail": "Our MAP9 work connects its binding across adjacent protofilaments to selective regulation of kinesin motility.",
                 "image": "research/map9-repeat-architecture-clean.webp",
