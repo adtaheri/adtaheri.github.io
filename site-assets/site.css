@@ -228,3 +228,9 @@ ul, ol { padding-left: 1.25rem; }
 .project-media .research-figure img[src*="/research/"] {
   aspect-ratio: 998 / 430;
 }
+
+.news-topic + .news-topic { margin-top: 2.5rem; }
+.news-topic h2 { margin-bottom: .75rem; }
+.news-item { border-top: 1px solid var(--border); padding-block: 1.1rem; }
+.news-item h3 { font-size: 1.65rem; margin-block: .25rem .5rem; }
+.news-reprints { color: var(--muted); font-size: .9rem; }
