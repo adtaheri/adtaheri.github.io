@@ -89,7 +89,7 @@ def page(title, route, description, body, *, noindex=False):
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div><p class="footer-name">{NAME}</p><p>Structural biology · UC Berkeley</p></div>
-      <div class="footer-links">{profile_links(("Google Scholar", "ORCID", "GitHub", "LinkedIn", "Bluesky", "X"))}</div>
+      <div class="footer-links">{profile_links(("Google Scholar", "ORCID", "LinkedIn", "Bluesky", "X"))}</div>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
     </div>
   </footer>
