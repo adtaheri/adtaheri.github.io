@@ -15,6 +15,7 @@ SCRIPT_VERSION = sha256((ROOT / "site-assets/site.js").read_bytes()).hexdigest()
 DOMAIN = "https://aryan-taheri.com"
 NAV = {"Home": "/", "Research": "/portfolio/", "Publications": "/publications/", "Talks": "/talks/", "News": "/news/", "CV": "/cv/"}
 NAME = "Aryan Taheri"
+AUTHOR_LEGEND = '<p class="author-legend">† Co-first author (equal contribution) · * Corresponding author</p>'
 
 
 def link(url, label, css=""):
@@ -117,7 +118,7 @@ def pub_row(key, compact=False):
     if compact:
         return f'''<li class="pub-brief"><span class="pub-venue">{venue}</span>
           <h3>{link(paper_link(p), p["title"])}</h3>{category}</li>'''
-    authors = escape(p["authors"]).replace(NAME, f"<strong>{NAME}</strong>")
+    authors = annotated_byline(key)
     return f'''<li class="publication" id="{key}" data-publication-type="{p["type"]}">
       <div class="pub-meta"><span class="pub-venue">{venue}</span>{category}</div>
       <div><h2>{link(paper_link(p), p["title"])}</h2>
@@ -225,6 +226,7 @@ def publications():
             <div class="filters" role="group" aria-label="Filter by publication type">{filters}</div>
             <p class="result-count" data-publication-count role="status">{len(PUBLICATIONS)} publications</p>
           </div>
+          {AUTHOR_LEGEND}
           <ol class="pub-list">{"".join(pub_row(key) for key in PUBLICATIONS)}</ol>
         </div>'''
     )
@@ -349,7 +351,7 @@ def cv():
       </ul></section>
       <section><h2>Teaching</h2><dl><dt>Graduate Student Instructor, BIO 1A · UC Berkeley</dt><dd>Fall 2023 and Summer 2025</dd></dl></section>
       <section><h2>Selected publications</h2><div>
-        <p class="author-legend">† Co-first author (equal contribution) · * Corresponding author</p>
+        {AUTHOR_LEGEND}
         <ul class="cv-publications">{selected}</ul>{link("/publications/", "Publication details", "quiet-link")}
       </div></section>
       <section><h2>Presentations</h2><ul class="timeline">{talk_list("h3", compact=True)}</ul></section>
