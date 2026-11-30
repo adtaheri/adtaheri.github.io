@@ -92,23 +92,33 @@ RESEARCH = [
     {
         "id": "intracellular-transport", "area": "Intracellular transport", "title": "How microtubules regulate their motors",
         "intro": "Microtubules are tracks for kinesin and dynein. I study how proteins on the lattice shape motor movement and how kinesin tails engage the track.",
-        "detail": "Our MAP9 work connects a binding mode that spans adjacent protofilaments to selective regulation of kinesin motility. Our KIF21B work uses cryo-EM and cryo-ET to visualize how a kinesin tail anchors to tubulin and how the full-length motor can engage neighboring microtubules.",
-        "image": "research/kif21b-figure-clean.webp",
-        "alt": "Cryo-EM views of the KIF21B tail bound along a microtubule protofilament",
-        "credit": ("KIF21B tail on the microtubule · Taheri et al., bioRxiv", "https://doi.org/10.64898/2026.07.29.741364"),
-        "companion": {
-            "image": "research/map9-repeat-architecture-clean.webp",
-            "alt": "Five MAP9 repeats bridge neighboring microtubule protofilaments",
-            "credit": ("MAP9 on the microtubule · Cetin and Taheri et al., Nature Chemical Biology", "https://doi.org/10.1038/s41589-026-02403-x"),
-        },
-        "papers": ["map9", "kif21b"],
-        "related_heading": "MAP9 related research",
-        "related_research": (
-            ("Haixia Zhou and colleagues (Science)", "https://doi.org/10.1126/science.aei5957",
-             "used our MAP9 structure to help identify MAP9 on the B-tubule at the transition zone of human airway cilia."),
-            ("Bin Cai and colleagues (bioRxiv preprint)", "https://www.biorxiv.org/content/10.64898/2026.06.11.731632v1",
-             "identified MAP9 in bovine tracheal cilia and proposed that it could help regulate transport through the transition zone."),
-        ),
+        "sections": [
+            {
+                "id": "kif21b-research",
+                "title": "KIF21B",
+                "detail": "Our cryo-EM and cryo-ET studies show how the KIF21B tail anchors to tubulin and how the full-length motor can engage neighboring microtubules.",
+                "image": "research/kif21b-figure-clean.webp",
+                "alt": "Cryo-EM views of the KIF21B tail bound along a microtubule protofilament",
+                "credit": ("KIF21B tail on the microtubule · Taheri et al., bioRxiv", "https://doi.org/10.64898/2026.07.29.741364"),
+                "papers": ["kif21b"],
+            },
+            {
+                "id": "map9-research",
+                "title": "MAP9",
+                "detail": "Our MAP9 work connects its binding across adjacent protofilaments to selective regulation of kinesin motility.",
+                "image": "research/map9-repeat-architecture-clean.webp",
+                "alt": "Five MAP9 repeats bridge neighboring microtubule protofilaments",
+                "credit": ("MAP9 on the microtubule · Cetin and Taheri et al., Nature Chemical Biology", "https://doi.org/10.1038/s41589-026-02403-x"),
+                "papers": ["map9"],
+                "related_heading": "MAP9 related research",
+                "related_research": (
+                    ("Haixia Zhou and colleagues (Science)", "https://doi.org/10.1126/science.aei5957",
+                     "used our MAP9 structure to help identify MAP9 on the B-tubule at the transition zone of human airway cilia."),
+                    ("Bin Cai and colleagues (bioRxiv preprint)", "https://www.biorxiv.org/content/10.64898/2026.06.11.731632v1",
+                     "identified MAP9 in bovine tracheal cilia and proposed that it could help regulate transport through the transition zone."),
+                ),
+            },
+        ],
     },
 ]
 
