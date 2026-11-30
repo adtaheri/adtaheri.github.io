@@ -132,22 +132,15 @@ def home_paper_carousel():
         paper = PUBLICATIONS[item["paper"]]
         state = ' data-current' if index == 0 else ' hidden inert'
         image_loading = 'fetchpriority="high"' if index == 0 else 'loading="lazy"'
-        credit = escape(item["credit"])
-        if "license" in item:
-            label, url = item["license"]
-            credit += " · " + link(url, label)
         slides.append(f'''<div class="paper-slide" data-paper-slide{state} role="group"
              aria-roledescription="slide" aria-label="{index + 1} of {total}">
-          <a class="paper-slide-link" href="{paper_link(paper)}" aria-labelledby="featured-paper-{index}">
+          <a class="paper-slide-link" href="{paper_link(paper)}" aria-labelledby="featured-citation-{index} featured-paper-{index}">
             <div class="paper-slide-image">
               <img src="/site-assets/{escape(item["image"], quote=True)}" alt="{escape(item["alt"], quote=True)}" {image_loading}>
             </div>
-            <div class="paper-slide-caption">
-              <p class="pub-venue">{escape(paper["venue"])} · {paper["year"]}</p>
-              <p id="featured-paper-{index}">{escape(paper["title"])}</p>
-            </div>
+            <p class="paper-slide-citation" id="featured-citation-{index}">{escape(item["citation_authors"])} · {escape(paper["venue"])} · {paper["year"]}</p>
+            <span class="sr-only" id="featured-paper-{index}" data-paper-title>{escape(paper["title"])}</span>
           </a>
-          <p class="paper-slide-credit">{credit}</p>
         </div>''')
     return f'''<section class="paper-carousel" data-paper-carousel aria-label="Featured publications"
              aria-roledescription="carousel">
