@@ -64,7 +64,7 @@ if (paperCarousel) {
   function scheduleRotation() {
     clearTimeout(rotationTimer);
     if (rotating && !slideFocused && !document.hidden) {
-      rotationTimer = setTimeout(advancePaper, 6000);
+      rotationTimer = setTimeout(advancePaper, 3000);
     }
   }
 
