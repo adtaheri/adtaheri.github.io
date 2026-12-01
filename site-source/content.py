@@ -93,6 +93,15 @@ RESEARCH = [
         ),
     },
     {
+        "id": "microtubule-branching", "area": "Microtubule nucleation", "title": "How microtubules branch",
+        "intro": "New microtubules can grow as branches from existing ones. Augmin helps organize this process by recruiting the machinery that starts new microtubules.",
+        "detail": "Our cryo-EM structures reveal how eight plant augmin subunits form a fork-shaped complex and how NEDD1 binds inside that fork. The structures suggest how augmin and NEDD1 help anchor the nucleation machinery to an existing microtubule.",
+        "image": "research/augmin-figure-8a-clean.webp",
+        "alt": "Structural models comparing how plant augmin, with and without NEDD1, and kinetochore proteins NDC80–Nuf2 engage the microtubule lattice.",
+        "credit": ("Plant augmin on the microtubule · Ashaduzzaman, Taheri et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-66332-4"),
+        "papers": ["augmin"], "show_on_home": False,
+    },
+    {
         "id": "tubulin-code", "area": "Microtubule regulation", "title": "How proteins read the tubulin code",
         "intro": "Chemical modifications change the surface of a microtubule. I study how EML proteins recognize these changes and how that recognition affects microtubule dynamics.",
         "detail": "My doctoral work combines cryo-EM and reconstituted microtubule dynamics to ask how EML proteins recognize the α-tubulin tail and distinguish between lattice states.",
@@ -127,7 +136,7 @@ RESEARCH = [
                 "image": "research/map9-repeat-architecture-clean.webp",
                 "alt": "Five MAP9 repeats bridge neighboring microtubule protofilaments",
                 "credit": ("MAP9 on the microtubule · Cetin and Taheri et al. (Nature Chemical Biology, 2026)", "https://doi.org/10.1038/s41589-026-02403-x"),
-                "papers": ["map9"],
+                "papers": ["map9", "lattice-spacing"],
                 "related_heading": "MAP9 related research",
                 "related_research": (
                     ("Zhou et al. (Science, 2026)", "https://doi.org/10.1126/science.aei5957",
@@ -333,30 +342,35 @@ NEWS = [
 FEATURED_PAPERS = (
     {
         "paper": "map9",
+        "finding": "MAP9 bridges neighboring protofilaments and selectively regulates kinesin traffic.",
         "image": "research/map9-figure-1ef.webp",
         "alt": "Cryo-EM views of MAP9 spanning adjacent microtubule protofilaments, with a close-up of its tubulin-binding interface.",
         "citation_authors": "Cetin, Taheri et al.",
     },
     {
         "paper": "cycle",
+        "finding": "Tubulin cofactors bind β-tubulin with or without the GTPase Arl2.",
         "image": "research/cofactor-cycle-figures-1c-1d.webp",
         "alt": "Two views each of human TBC-DEG and TBC-DE with bound β-tubulin, showing the complexes with and without Arl2.",
         "citation_authors": "Taheri et al.",
     },
     {
         "paper": "kif21b",
+        "finding": "The KIF21B tail binds the microtubule in flat and tilted conformations.",
         "image": "research/kif21b-tail-flat-tilted.webp",
         "alt": "Side-by-side cryo-EM views of the flat and tilted KIF21B WD40 conformations, with the tubulin contact surfaces below.",
         "citation_authors": "Taheri et al.",
     },
     {
         "paper": "biogenesis",
+        "finding": "Tubulin cofactors cradle the αβ-tubulin dimer during its assembly.",
         "image": "research/cofactor-biogenesis-figures-1b-3b-no-angles.webp",
         "alt": "Cryo-EM views of tubulin cofactors embracing αβ-tubulin, with the TBCC-bound complex shown below.",
         "citation_authors": "Taheri et al.",
     },
     {
         "paper": "augmin",
+        "finding": "Plant augmin binds NEDD1 inside its fork-shaped junction.",
         "image": "research/augmin-figure-8a-clean.webp",
         "alt": "Models comparing how plant Augmin, Augmin–NEDD1, and the kinetochore complex NDC80–Nuf2 engage a microtubule.",
         "citation_authors": "Ashaduzzaman, Taheri et al.",

@@ -134,11 +134,15 @@ def home_paper_carousel():
         image_loading = 'fetchpriority="high"' if index == 0 else 'loading="lazy"'
         slides.append(f'''<div class="paper-slide" data-paper-slide{state} role="group"
              aria-roledescription="slide" aria-label="{index + 1} of {total}">
-          <a class="paper-slide-link" href="{paper_link(paper)}" aria-labelledby="featured-citation-{index} featured-paper-{index}">
+          <a class="paper-slide-link" href="{paper_link(paper)}" aria-labelledby="featured-paper-{index} featured-citation-{index}"
+             aria-describedby="featured-finding-{index}">
             <div class="paper-slide-image">
               <img src="/site-assets/{escape(item["image"], quote=True)}" alt="{escape(item["alt"], quote=True)}" width="1200" height="850" {image_loading}>
             </div>
-            <p class="paper-slide-citation" id="featured-citation-{index}">{escape(item["citation_authors"])} · {escape(paper["venue"])} · {paper["year"]}</p>
+            <div class="paper-slide-caption">
+              <p class="paper-slide-finding" id="featured-finding-{index}">{escape(item["finding"])}</p>
+              <p class="paper-slide-citation" id="featured-citation-{index}">{escape(item["citation_authors"])} · {escape(paper["venue"])} · {paper["year"]}</p>
+            </div>
             <span class="sr-only" id="featured-paper-{index}" data-paper-title>{escape(paper["title"])}</span>
           </a>
         </div>''')
@@ -154,14 +158,14 @@ def home():
       <p class="eyebrow">{p["area"]}</p>
       <h3>{link("/portfolio/#" + p["id"], p["title"])}</h3>
       <p>{p["intro"]}</p>
-    </article>''' for p in RESEARCH)
+    </article>''' for p in RESEARCH if p.get("show_on_home", True))
     recent = "".join(pub_row(key, compact=True) for key in ("map9", "kif21b", "cycle"))
     return f'''
     <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow hero-role"><span></span> Structural biologist · UC Berkeley</p>
         <h1 id="home-title">The molecular<br class="hero-break"> <em>microtubule</em> ecosystem</h1>
-        <p class="lede">I’m Aryan Taheri, a PhD candidate studying how cells build, remodel, and use their microtubule networks.</p>
+        <p class="lede">I use cryo-EM, biochemistry, and single-molecule assays to understand how cells build microtubules, how proteins recognize different states of the lattice, and how those states shape intracellular transport.</p>
         <div class="hero-actions">
           {link("/portfolio/", "Explore research", "button primary")}
           {link("/publications/", "View publications", "button secondary")}
@@ -227,7 +231,7 @@ def research():
           {research_links(p)}</div>
         </article>''')
     return (
-        intro("", "Research", "I combine cryo-electron microscopy, biochemistry, and single-molecule assays to understand microtubules, from the assembly of individual tubulin dimers to the movement of motors along the lattice.")
+        intro("", "Research", "I combine cryo-electron microscopy, biochemistry, and single-molecule assays to study how cells assemble tubulin, build microtubule networks, and regulate transport along them.")
         + f'<div class="wrap projects">{"".join(sections)}</div>'
     )
 
@@ -401,7 +405,7 @@ def redirect(path, target):
 if __name__ == "__main__":
     renderers = [
         ("Home", "index.html", "Aryan Taheri is a structural biologist at UC Berkeley studying tubulin, microtubule regulation, and intracellular transport.", home),
-        ("Research", "portfolio/index.html", "Research on tubulin biogenesis, the tubulin code, and how microtubules regulate molecular motors.", research),
+        ("Research", "portfolio/index.html", "Research on tubulin biogenesis, microtubule branching, the tubulin code, and molecular motor regulation.", research),
         ("Publications", "publications/index.html", "Selected peer-reviewed articles, preprints, and commentary by Aryan Taheri.", publications),
         ("Talks", "talks/index.html", "Selected invited seminars and conference talks by Aryan Taheri.", talks),
         ("News", "news/index.html", "Coverage and commentary on research by Aryan Taheri and collaborators.", news),
