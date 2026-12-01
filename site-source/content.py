@@ -351,7 +351,7 @@ FEATURED_PAPERS = (
     },
     {
         "paper": "biogenesis",
-        "image": "research/cofactor-biogenesis-figures-1b-3b-clean.webp",
+        "image": "research/cofactor-biogenesis-figures-1b-3b-no-angles.webp",
         "alt": "Cryo-EM views of tubulin cofactors embracing αβ-tubulin, with the TBCC-bound complex shown below.",
         "citation_authors": "Taheri et al.",
     },
