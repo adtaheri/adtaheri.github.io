@@ -100,6 +100,17 @@ RESEARCH = [
         "alt": "Structural models comparing how plant augmin, with and without NEDD1, and kinetochore proteins NDC80–Nuf2 engage the microtubule lattice.",
         "credit": ("Plant augmin on the microtubule · Ashaduzzaman, Taheri et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-66332-4"),
         "papers": ["augmin"], "show_on_home": False,
+        "related_heading": "Augmin related research",
+        "related_research": (
+            ("Travis et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-64650-1",
+             "showed how two microtubule-binding regions in augmin help set the angle of new branches."),
+            ("Travis et al. (Nature Communications, 2023)", "https://doi.org/10.1038/s41467-023-37519-4",
+             "assigned all eight subunits in a structural model of vertebrate augmin and identified another microtubule-binding site."),
+            ("Gabel et al. (Nature Communications, 2022)", "https://doi.org/10.1038/s41467-022-33227-7",
+             "mapped the V-shaped head and elongated tail of human augmin in a collaboration with David Barford."),
+            ("Petry et al. (Cell, 2013)", "https://doi.org/10.1016/j.cell.2012.12.044",
+             "directly visualized augmin-dependent microtubule branching in Xenopus egg extracts."),
+        ),
     },
     {
         "id": "tubulin-code", "area": "Microtubule regulation", "title": "How proteins read the tubulin code",
