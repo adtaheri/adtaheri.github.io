@@ -99,7 +99,7 @@ RESEARCH = [
         "papers": [], "talk": ("Cell Bio 2025 talk summary", "/talks/#ascb-2025"),
     },
     {
-        "id": "intracellular-transport", "area": "Intracellular transport", "title": "How microtubules regulate their motors",
+        "id": "intracellular-transport", "area": "Intracellular transport", "title": "How microtubule motors are regulated",
         "intro": "Microtubules are tracks for kinesin and dynein. I study how proteins on the lattice shape motor movement and how kinesin tails engage the track.",
         "sections": [
             {
