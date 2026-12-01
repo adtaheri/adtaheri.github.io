@@ -351,13 +351,13 @@ FEATURED_PAPERS = (
     },
     {
         "paper": "biogenesis",
-        "image": "research/cofactor-biogenesis-figures-1b-3b.webp",
+        "image": "research/cofactor-biogenesis-figures-1b-3b-clean.webp",
         "alt": "Cryo-EM views of tubulin cofactors embracing αβ-tubulin, with the TBCC-bound complex shown below.",
         "citation_authors": "Taheri et al.",
     },
     {
         "paper": "augmin",
-        "image": "research/augmin-figure-8a.webp",
+        "image": "research/augmin-figure-8a-clean.webp",
         "alt": "Models comparing how plant Augmin, Augmin–NEDD1, and the kinetochore complex NDC80–Nuf2 engage a microtubule.",
         "citation_authors": "Ashaduzzaman, Taheri et al.",
     },
