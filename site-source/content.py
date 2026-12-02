@@ -271,9 +271,6 @@ NEWS = [
         "url": "https://sbgrid.org/about/publications/2026/07/",
         "summary": "SBGrid’s member publication roundup lists our preprint on how the KIF21B tail attaches to the microtubule lattice.",
         "papers": ["kif21b"],
-        "more": [
-            ("JoVE Visualize · KIF21B visual summary", "https://visualize.jove.com/42619876-microtubule-engagement-by-the-wd40-containing-tail-of-kinesin-4-kif21b"),
-        ],
     },
     {
         "id": "tubulin-cofactor-coverage",
@@ -308,9 +305,6 @@ NEWS = [
         "url": "https://microtubule.ucdavis.edu/news/unified-mechanism-tubulin-cofactors-catalyzing-ab-tubulin-biogenesis-and-degradation",
         "summary": "The lab explains the assembly and disassembly mechanism reported in Science Advances.",
         "papers": ["cycle"],
-        "more": [
-            ("JoVE Visualize · Cofactor cycle visual summary", "https://visualize.jove.com/42102195-a-unified-mechanism-for-tubulin-cofactors-catalyzing-%CE%B1%CE%B2-tubulin-biogenesis-and-degradation"),
-        ],
     },
     {
         "id": "plant-augmin-coverage",
@@ -341,9 +335,6 @@ NEWS = [
         "url": "https://microtubule.ucdavis.edu/news/cryo-em-structures-tubulin-cofactors-reveal-molecular-basis-alphabeta-tubulin-biogenesis",
         "summary": "The lab describes the cofactor cage and its role in αβ-tubulin assembly, reported in Nature Communications.",
         "papers": ["biogenesis"],
-        "more": [
-            ("JoVE Visualize · Tubulin biogenesis visual summary", "https://visualize.jove.com/41461644-cryo-em-structures-of-the-tubulin-cofactors-reveal-the-molecular-basis-of-alphabeta-tubulin-biogenesis"),
-        ],
     },
     {
         "id": "plant-augmin-structures",
@@ -355,9 +346,6 @@ NEWS = [
         "url": "https://microtubule.ucdavis.edu/news/cryo-em-structures-plant-augmin-reveal-coiled-coil-assembly-antiparallel-dimerization-and",
         "summary": "The lab introduces the plant Augmin structure and explains how it engages NEDD1.",
         "papers": ["augmin"],
-        "more": [
-            ("JoVE Visualize · Plant Augmin preprint visual summary", "https://visualize.jove.com/40034650-cryo-em-structures-of-the-plant-augmin-reveal-its-intertwined-coiled-coil-assembly-antiparallel-dimerization-and-nedd1-binding-mechanisms"),
-        ],
     },
 ]
 
