@@ -249,9 +249,6 @@ NEWS = [
         "url": "https://www.nature.com/articles/s41589-026-02392-x",
         "summary": "Jingyi Luo and Shih-Chieh Ti discuss how MAP9 stabilizes microtubules and allows some motors to travel along the lattice while restricting others.",
         "papers": ["map9"],
-        "more": [
-            ("JoVE Visualize · MAP9 visual summary", "https://visualize.jove.com/43104117-structure-and-mechanism-of-microtubule-stabilization-and-motor-regulation-by-map9"),
-        ],
     },
     {
         "id": "cryosparc-tubulin-assembly",
