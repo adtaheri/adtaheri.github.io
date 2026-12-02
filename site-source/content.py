@@ -254,6 +254,17 @@ NEWS = [
         ],
     },
     {
+        "id": "cryosparc-tubulin-assembly",
+        "date": "2026-07-30",
+        "topic": "Tubulin cofactors",
+        "kind": "Research feature",
+        "outlet": "CryoSPARC",
+        "title": "Cryo-EM Reveals the Molecular Machinery of Tubulin Assembly",
+        "url": "https://cryosparc.com/blog/tubulin",
+        "summary": "The CryoSPARC team walks through how we resolved distinct β-tubulin-bound intermediates and used them to work out how tubulin cofactors assemble and disassemble αβ-tubulin.",
+        "papers": ["cycle"],
+    },
+    {
         "id": "kif21b-roundup",
         "date": "2026-07",
         "topic": "KIF21B",
