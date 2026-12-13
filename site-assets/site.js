@@ -133,3 +133,13 @@ if (viewer) {
     };
   }
 }
+const ring = document.querySelector('.focus-ring');
+if (ring) for (const a of document.querySelectorAll('.molecule-view a')) {
+  const select = () => {
+    ring.style.left = a.style.getPropertyValue('--x');
+    ring.style.top = a.style.getPropertyValue('--y');
+    ring.style.width = parseFloat(a.style.getPropertyValue('--r')) * 2 + '%';
+  };
+  a.addEventListener('mouseenter', select);
+  a.addEventListener('focus', select);
+}
