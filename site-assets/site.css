@@ -379,9 +379,9 @@ ul, ol { padding-left: 1.25rem; }
 .hero-art figcaption{text-align:center;color:var(--muted);font-size:.88rem;letter-spacing:.04em;margin-top:1.3rem}
 .hero-art i{display:inline-block;background:#71998c;width:4px;height:4px;border-radius:50%;vertical-align:middle;margin:0 .7rem}
 .profile-card{background:transparent;margin:0 auto;padding-block:2rem}
-.theme-band{background:#eff1e9;border:0;padding:5rem 0}
+.theme-band{background:#eff1e9;border:0;padding:2.5rem 0 1rem}
 .theme-grid{display:block}
-.theme-grid .theme{display:flex;align-items:center;gap:8%;border:0;border-bottom:1px solid var(--border);padding:3.5rem 0}
+.theme-grid .theme{display:flex;align-items:center;gap:8%;border:0;border-bottom:1px solid var(--border);padding:1rem 0}
 .theme:nth-child(odd){flex-direction:row-reverse}
 .theme>div{flex:1}
 .theme h3{font-size:clamp(2.35rem,4vw,4.25rem);margin:.65rem 0 1.4rem}
@@ -397,8 +397,8 @@ ul, ol { padding-left: 1.25rem; }
 @media(max-width:760px){
 .hero,.discoveries>.wrap{display:block}
 .hero-art img{height:43vh;margin-top:2rem}
-.theme-grid .theme{flex-direction:column;align-items:start;padding:2rem 0}
-.theme img{margin:1.5rem auto 0;width:88%}
+.theme-grid .theme{flex-direction:column;align-items:start;padding:1.15rem 0}
+.theme img{margin:.65rem auto 0;width:88%}
 .paper-carousel{margin-top:2rem}
 }
 .zoom {border:none;cursor:zoom-in;background:none;min-width:0;padding:0;width:46%}

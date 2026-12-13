@@ -209,8 +209,8 @@ def home():
     def research_image(topic):
         still, alt = images[topic]
         animations = {
-            "tubulin-biogenesis": ("tbc-motion.webp", "Comparison of human and yeast tubulin cofactor complexes, with interpolated yeast conformations"),
-            "intracellular-transport": ("kif-motion.webp", "KIF21B tail moving between flat and tilted conformations on tubulin"),
+            "tubulin-biogenesis": ("tbc-morph.webp", "Illustrative morph between human and yeast tubulin cofactor complexes with distinct caps"),
+            "intracellular-transport": ("kif-morph.webp", "KIF21B tail moving between flat and tilted conformations on tubulin"),
         }
         src, description = animations.get(topic, (still, alt))
         image = f'<img loading="lazy" src="/site-assets/{src}" alt="{description}">'
