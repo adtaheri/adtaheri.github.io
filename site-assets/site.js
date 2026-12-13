@@ -127,7 +127,7 @@ if (viewer) {
   for (const button of document.querySelectorAll('.zoom')) {
     button.onclick = () => {
       const source = button.querySelector('img');
-      viewer.querySelector('img').src = source.src;
+      viewer.querySelector('img').src = source.currentSrc || source.src;
       viewer.querySelector('p').textContent = source.alt;
       viewer.showModal();
     };

@@ -426,6 +426,7 @@ dialog img{max-height:80vh}
 .lab-stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem;padding-bottom:5rem}
 .lab-stories :is(img,iframe){display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:.5rem}
 .lab-stories figcaption{margin-top:1rem;color:var(--muted)}
-.research-figure video{display:block;width:100%;height:auto;margin-top:1rem;border-radius:.3rem}
+.map9-loop{display:block;margin-top:1rem}
+.research-figure .map9-loop img{max-height:none;object-fit:contain}
 #kif1a{scroll-margin-top:10rem}
 dialog{margin:auto}

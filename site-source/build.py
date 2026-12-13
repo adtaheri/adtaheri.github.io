@@ -35,8 +35,10 @@ def figure(project):
         {image}
       </picture>'''
     if project["id"] == "map9-research":
-        image += """<video controls muted loop playsinline preload="metadata" width="800" height="600" aria-label="Rotating microtubule with five MAP9 repeats in blue" src="/site-assets/map9.mp4"></video>"""
-        caption += " · Movie shows five repeats across neighboring protofilaments. Repeats 3–5 are modeled."
+        image += """<picture class="map9-loop">
+          <source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/map9-still.webp">
+          <img loading="lazy" width="384" height="288" alt="Rotating microtubule with five MAP9 repeats in blue" src="/site-assets/map9.gif">
+        </picture>"""
     credit = link(source, caption)
     if project.get("still"):
         paper = PUBLICATIONS["biogenesis"]
@@ -204,11 +206,23 @@ def home():
         "tubulin-code": ("GDP-lattice.webp", "GDP microtubule lattice"),
         "intracellular-transport": ("KIF21B-flat.webp", "Flat KIF21B tail on tubulin"),
     }
+    def research_image(topic):
+        still, alt = images[topic]
+        animations = {
+            "tubulin-biogenesis": ("tbc-motion.webp", "Comparison of human and yeast tubulin cofactor complexes, with interpolated yeast conformations"),
+            "intracellular-transport": ("kif-motion.webp", "KIF21B tail moving between flat and tilted conformations on tubulin"),
+        }
+        src, description = animations.get(topic, (still, alt))
+        image = f'<img loading="lazy" src="/site-assets/{src}" alt="{description}">'
+        if topic in animations:
+            image = f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{still}">{image}</picture>'
+        return f'<button class="zoom" aria-label="Enlarge {alt}">{image}</button>'
+
     cards = "".join(f'''<article class="theme"><div>
       <p class="eyebrow">{p["area"]}</p>
       <h3>{link("/portfolio/#" + p["id"], p["question"])}</h3>
       <p>{p["intro"]}</p>
-    </div><button class="zoom" aria-label="Enlarge {images[p['id']][1]}"><img loading="lazy" src="/site-assets/{images[p['id']][0]}" alt="{images[p['id']][1]}"></button>
+    </div>{research_image(p["id"])}
     </article>''' for p in RESEARCH)
     return f'''
     <section class="hero wrap" aria-labelledby="home-title">
@@ -216,7 +230,7 @@ def home():
         <p class="eyebrow hero-role"><span></span> Aryan Taheri · Structural biologist · UC Berkeley</p>
         <h1 id="home-title">The molecular logic&nbsp;of <em>microtubule</em> regulation</h1>
         <p class="lede">I study how cells build and remodel microtubules, and how molecular motors navigate the tracks they form.</p>
-        <p class="approach">I combine cryo-EM, biochemical reconstitution, and single-molecule imaging to connect molecular structure with movement.</p>
+        <p class="approach">I combine cryo-EM, biochemical reconstitution, and single-molecule imaging to connect molecular structure with mechanism.</p>
         <div class="hero-actions">
           {link("/portfolio/", "Explore research", "button primary")}
           {link("/publications/", "View publications", "button secondary")}
@@ -227,7 +241,7 @@ def home():
           <button class="zoom" aria-label="Enlarge molecular illustration"><img fetchpriority="high" width="1850" height="1573" src="/site-assets/hero.webp" alt="Two MAP9 molecules, flat and tilted KIF21B tails and KIF1A motors on a microtubule beside soluble tubulin and its cofactors"></button>
           {hotspots}
         </div>
-        <figcaption>Select a protein label to explore the research or the image to enlarge it.<br>Composite of cryo-EM and crystallographic structures. The 13-protofilament lattice and MAP9 repeats 3–5 are modeled.</figcaption>
+        <figcaption>Select a protein label to explore the research or the image to enlarge it.</figcaption>
       </figure>
     </section>
       <aside class="profile-card wrap">
