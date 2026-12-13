@@ -245,7 +245,7 @@ CORRESPONDING_AUTHORS = {
 NEWS = [
     {
         "id": "map9-news-and-views",
-        "feature_image": "research/map9-figure-1ef.webp",
+        "feature_image": "map9-still.webp",
         "date": "2026-11-27",
         "topic": "MAP9",
         "kind": "News & Views",
@@ -257,7 +257,7 @@ NEWS = [
     },
     {
         "id": "cryosparc-tubulin-assembly",
-        "feature_image": "research/cofactor-cycle-figures-1c-1d.webp",
+        "feature_image": "TBC-TBCC.webp",
         "date": "2026-07-30",
         "topic": "Tubulin cofactors",
         "kind": "Research feature",
@@ -280,7 +280,7 @@ NEWS = [
     },
     {
         "id": "tubulin-cofactor-coverage",
-        "feature_image": "research/cofactor-biogenesis-figures-1b-3b-no-angles.webp",
+        "feature_image": "davis-lab.webp",
         "date": "2026-05-08",
         "topic": "Tubulin cofactors",
         "kind": "University feature",

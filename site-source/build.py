@@ -106,7 +106,18 @@ def page(title, route, description, body, *, noindex=False):
 
 def intro(label, heading, description, actions=""):
     kicker = f'<p class="eyebrow">{label}</p>' if label else ""
-    return f'''<header class="page-intro wrap">
+    art = {
+        "Research": ("kif-morph.webp", "KIF21B-tilted.webp"),
+        "Publications": ("tbc-morph.webp", "TBC-dimer.webp"),
+        "Research highlights &amp; coverage": ("MAP9.webp", "MAP9.webp"),
+        "Talks &amp; posters": ("lattice.webp", "lattice-still.webp"),
+        "Curriculum vitae": ("augmin.webp", "augmin-still.webp"),
+    }.get(heading)
+    illustration = ""
+    if art:
+        motion, still = art
+        illustration = f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{still}"><img class="chapter" src="/site-assets/{motion}" alt=""></picture>'
+    return f'''<header class="page-intro wrap">{illustration}
       {kicker}<h1>{heading}</h1><p class="lede">{description}</p>{actions}
     </header>'''
 
@@ -196,34 +207,11 @@ def home():
         ("MAP9", "map9-research", 881, 292, 115),
         ("KIF1A", "kif1a", 861, 157, 130),
     ]
+    centers = [(12.6,14,5),(33.6,79.8,9.1),(37.8,26,6),(56.2,9,6),(74.5,38.5,10),(77.4,29.3,7)]
     hotspots = "".join(
-        f'<a href="/portfolio/#{target}" aria-label="{name}" style="left:{x/10}%;top:{y/8.5:.2f}%;width:{w/10}%"></a>'
-        for name, target, x, y, w in labels
+        f'<a href="/portfolio/#{target}" aria-label="{name}" style="--x:{cx}%;--y:{cy}%;--r:{radius}%;left:{x/10}%;top:{y/8.5:.2f}%;width:{w/10}%"></a>'
+        for (name, target, x, y, w), (cx,cy,radius) in zip(labels,centers)
     )
-    images = {
-        "tubulin-biogenesis": ("TBC-TBCC.webp", "Tubulin dimer surrounded by cofactors"),
-        "microtubule-branching": ("research/augmin-figure-8a-clean.webp", "Augmin binding models"),
-        "tubulin-code": ("GDP-lattice.webp", "GDP microtubule lattice"),
-        "intracellular-transport": ("KIF21B-flat.webp", "Flat KIF21B tail on tubulin"),
-    }
-    def research_image(topic):
-        still, alt = images[topic]
-        animations = {
-            "tubulin-biogenesis": ("tbc-morph.webp", "Illustrative morph between human and yeast tubulin cofactor complexes with distinct caps"),
-            "intracellular-transport": ("kif-morph.webp", "KIF21B tail moving between flat and tilted conformations on tubulin"),
-        }
-        src, description = animations.get(topic, (still, alt))
-        image = f'<img loading="lazy" src="/site-assets/{src}" alt="{description}">'
-        if topic in animations:
-            image = f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{still}">{image}</picture>'
-        return f'<button class="zoom" aria-label="Enlarge {alt}">{image}</button>'
-
-    cards = "".join(f'''<article class="theme"><div>
-      <p class="eyebrow">{p["area"]}</p>
-      <h3>{link("/portfolio/#" + p["id"], p["question"])}</h3>
-      <p>{p["intro"]}</p>
-    </div>{research_image(p["id"])}
-    </article>''' for p in RESEARCH)
     return f'''
     <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
@@ -239,7 +227,7 @@ def home():
       <figure class="hero-art">
         <div class="molecule-view">
           <button class="zoom" aria-label="Enlarge molecular illustration"><img fetchpriority="high" width="1850" height="1573" src="/site-assets/hero.webp" alt="Two MAP9 molecules, flat and tilted KIF21B tails and KIF1A motors on a microtubule beside soluble tubulin and its cofactors"></button>
-          {hotspots}
+          {hotspots}<span class="focus-ring" aria-hidden="true"></span>
         </div>
         <figcaption>Select a protein label to explore the research or the image to enlarge it.</figcaption>
       </figure>
@@ -250,16 +238,6 @@ def home():
           <div class="text-links">{link("/about/", "About me")}{link("/cv/", "CV")}{link("mailto:" + EMAIL, "Get in touch")}</div>
         </div>
       </aside>
-    <section class="theme-band">
-      <div class="wrap">
-        <div class="section-heading"><h2>Research</h2>{link("/portfolio/", "All research", "quiet-link")}</div>
-        <div class="theme-grid">{cards}</div>
-      </div>
-    </section>
-    <section class="discoveries"><div class="wrap">
-      <div><p class="eyebrow">Selected discoveries</p><h2>From tubulin assembly to motor traffic</h2><a href="/publications/">Explore all publications →</a></div>
-      {home_paper_carousel()}
-    </div></section>
     <dialog aria-label="Enlarged structure"><button type="button">Close ×</button><img alt=""><p></p></dialog>'''
 
 
@@ -283,7 +261,7 @@ def motor_detail(study):
 
 def research():
     sections = []
-    for p in RESEARCH:
+    for number,p in enumerate(RESEARCH,1):
         if "sections" in p:
             rows = "".join(
                 f'<section class="project project-media motor-study" id="{study["id"]}">'
@@ -294,21 +272,23 @@ def research():
                 for study in p["sections"]
             )
             sections.append(f'<article class="project project-text" id="{p["id"]}"><div>'
-                            f'<p class="eyebrow">{p["area"]}</p><h2>{p["title"]}</h2>'
+                            f'<p class="eyebrow">0{number} &nbsp; / &nbsp; {p["area"]}</p><h2>{p["title"]}</h2>'
                             f'<p>{p["intro"]}</p>{rows}</div></article>')
             continue
         media = figure(p) if "image" in p else ""
+        if p["id"]=="tubulin-code":
+            media = '<figure class="research-figure lattice-study"><img loading="lazy" src="/site-assets/GDP-lattice.webp" alt="GDP microtubule lattice"><figcaption>GDP microtubule lattice</figcaption></figure>'
         layout = "project" if media else "project project-text"
         if media:
             media = "\n          " + media
         sections.append(f'''<article class="{layout}" id="{p["id"]}">{media}
-          <div><p class="eyebrow">{p["area"]}</p><h2>{p["title"]}</h2>
+          <div><p class="eyebrow">0{number} &nbsp; / &nbsp; {p["area"]}</p><h2>{p["title"]}</h2>
           <p>{p["intro"]}</p><p>{p["detail"]}</p>
           {research_links(p)}</div>
         </article>''')
     return (
         intro("", "Research", "Microtubules share a remarkably conserved building block, yet they form networks with distinct architectures, dynamics, and functions. How do cells generate this diversity?")
-        + '<p class="wrap research-scope">I study microtubules throughout their life cycle, from the assembly of individual tubulin dimers to the movement of motors along the lattice.</p>'
+
         + '<nav class="wrap research-nav" aria-label="Research topics">'
         + "".join(link("#" + p["id"], p["area"]) for p in RESEARCH)
         + "</nav>"
@@ -358,7 +338,7 @@ def about():
     <section class="wrap lab-stories" aria-label="In the lab">
       <figure><img loading="lazy" width="1280" height="720" src="/site-assets/davis-lab.webp" alt="Jawdat Al-Bassam and Aryan Taheri pipetting together at UC Davis">
         <figcaption><a href="{next(n['url'] for n in NEWS if n['id']=='tubulin-cofactor-coverage')}">Studying tubulin assembly with Jawdat Al-Bassam at UC Davis</a><br>Photo by Joaquin Benitez, UC Davis</figcaption></figure>
-      <figure><iframe loading="lazy" title="Aryan Taheri introduces Cal-Cryo" src="https://www.youtube-nocookie.com/embed/tw_7I6tPRuM?start=5" allowfullscreen></iframe>
+      <figure><h2>Inside Cal-Cryo</h2><iframe loading="lazy" title="Aryan Taheri introduces Cal-Cryo" src="https://www.youtube-nocookie.com/embed/tw_7I6tPRuM?start=5" allowfullscreen></iframe>
         <figcaption><a href="https://www.youtube.com/watch?v=tw_7I6tPRuM&amp;t=5s">My introduction to Cal-Cryo at UC Berkeley</a></figcaption></figure>
     </section>'''
 
