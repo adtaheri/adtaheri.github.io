@@ -370,3 +370,62 @@ ul, ol { padding-left: 1.25rem; }
   .pub-image { width: 7rem; margin: 0; }
   .hero h1 { font-size: clamp(2.85rem, 11.8vw, 4.6rem); }
 }
+:root{--paper:#f7f6f1;--ink:#192421;--accent:#245650;--muted:#485952;--border:#d4dad2}
+.site-header{border:0}
+.hero{min-height: min(82vh,850px);padding-block:3rem;gap:3vw;grid-template-columns: 1fr 1.12fr}
+.hero h1{font-size:clamp(3.5rem,6.5vw,6.6rem);line-height:.94}
+.hero-art{position:relative;min-width:0}
+.hero-art img{width:100%;height:min(62vh,620px);object-fit:contain;filter:drop-shadow(0 22px 16px #19242114)}
+.hero-art figcaption{text-align:center;color:var(--muted);font-size:.88rem;letter-spacing:.04em;margin-top:1.3rem}
+.hero-art i{display:inline-block;background:#71998c;width:4px;height:4px;border-radius:50%;vertical-align:middle;margin:0 .7rem}
+.profile-card{background:transparent;margin:0 auto;padding-block:2rem}
+.theme-band{background:#eff1e9;border:0;padding:5rem 0}
+.theme-grid{display:block}
+.theme-grid .theme{display:flex;align-items:center;gap:8%;border:0;border-bottom:1px solid var(--border);padding:3.5rem 0}
+.theme:nth-child(odd){flex-direction:row-reverse}
+.theme>div{flex:1}
+.theme h3{font-size:clamp(2.35rem,4vw,4.25rem);margin:.65rem 0 1.4rem}
+.theme img{width:46%;height:clamp(240px,30vw,410px);object-fit:contain;mix-blend-mode:multiply}
+.theme p:last-child{color:var(--muted);font-size:1.1rem}
+.discoveries{background:#142821;color:#fffdf7;padding:5rem 0;--accent:#a3cfc4;--ink:#fffdf7}
+.discoveries>.wrap{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:6%}
+.discoveries h2{font-size:clamp(3rem,5vw,5rem);margin:1rem 0 2rem}
+.paper-slide-image{background:transparent}
+.paper-slide-caption{font-size:1.1rem}
+.paper-carousel-toggle{color:#192421}
+.site-footer{background:var(--paper)}
+@media(max-width:760px){
+.hero,.discoveries>.wrap{display:block}
+.hero-art img{height:43vh;margin-top:2rem}
+.theme-grid .theme{flex-direction:column;align-items:start;padding:2rem 0}
+.theme img{margin:1.5rem auto 0;width:88%}
+.paper-carousel{margin-top:2rem}
+}
+.zoom {border:none;cursor:zoom-in;background:none;min-width:0;padding:0;width:46%}
+.zoom:focus-visible{outline:2px solid var(--accent)}
+.theme .zoom img,.hero-art .zoom{width:100%}
+dialog{border:0;background:#f7f6f1;padding:1.5rem;max-width:95vw;max-height:95vh;color:var(--ink);border-radius:.6rem}
+dialog::backdrop{background:#10241ecc}
+dialog img{max-height:73vh;max-width:80vw;object-fit:contain;margin:auto}
+dialog button{float:right;cursor:pointer;border:none;background:transparent;font:600 1rem var(--sans);color:var(--accent)}
+dialog p{text-align:center;padding-top:1rem}
+@media(max-width:760px){.theme .zoom{width:100%}}
+.hero.wrap{width:min(94%,94rem);grid-template-columns:minmax(0, .65fr) minmax(0, 1.24fr);gap:2vw;padding-block:clamp(1.5rem,4vw,4rem)}
+.hero h1{font-size:clamp(3rem,5.45vw,5.35rem);text-wrap:balance;line-height:1}
+.hero-art img{height:auto;width:100%;filter:none}
+.hero-role{letter-spacing:.065em;line-height:1.7}
+.hero-role span{display:none}
+.hero-art figcaption{max-width:52rem;margin:.5rem auto 0;font-size:.83rem;line-height:1.55;letter-spacing:0}
+.hero-art .zoom{display:block}
+dialog img{max-height:80vh}
+@media(max-width:920px){.hero.wrap{display:flex;flex-direction:column;align-items:stretch;width:90%}.hero h1{font-size:clamp(2.8rem,10vw,5rem)}.hero-copy{max-width:42rem}.hero-art img{margin-top:1.2rem}.hero .lede,.approach{max-width:100%}}
+.molecule-view{position:relative}
+.molecule-view img{display:block;margin:0}
+.molecule-view a{position:absolute;height:7%;min-height:24px;border-radius:.3rem}
+.molecule-view a:is(:hover,:focus-visible){background:#24565013;outline:2px solid var(--accent)}
+.lab-stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem;padding-bottom:5rem}
+.lab-stories :is(img,iframe){display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:.5rem}
+.lab-stories figcaption{margin-top:1rem;color:var(--muted)}
+.research-figure video{display:block;width:100%;height:auto;margin-top:1rem;border-radius:.3rem}
+#kif1a{scroll-margin-top:10rem}
+dialog{margin:auto}

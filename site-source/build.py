@@ -34,6 +34,9 @@ def figure(project):
         <source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{project["still"]}">
         {image}
       </picture>'''
+    if project["id"] == "map9-research":
+        image += """<video controls muted loop playsinline preload="metadata" width="800" height="600" aria-label="Rotating microtubule with five MAP9 repeats in blue" src="/site-assets/map9.mp4"></video>"""
+        caption += " · Movie shows five repeats across neighboring protofilaments. Repeats 3–5 are modeled."
     credit = link(source, caption)
     if project.get("still"):
         paper = PUBLICATIONS["biogenesis"]
@@ -142,9 +145,18 @@ def pub_row(key, compact=False):
 
 def home_paper_carousel():
     slides = []
+    renders = {
+        "map9": ("MAP9", "MAP9 on tubulin"),
+        "cycle": ("TBC-beta", "Cofactors bound to beta tubulin"),
+        "kif21b": ("KIF21B-tilted", "Tilted KIF21B tail on tubulin"),
+        "biogenesis": ("TBC-dimer", "Cofactors around a tubulin dimer"),
+    }
     total = len(FEATURED_PAPERS)
     for index, item in enumerate(FEATURED_PAPERS):
         paper = PUBLICATIONS[item["paper"]]
+        if item["paper"] in renders:
+            name, alt = renders[item["paper"]]
+            item = dict(item, image=name + ".webp", alt=alt)
         state = ' data-current' if index == 0 else ' hidden inert'
         image_loading = 'fetchpriority="high"' if index == 0 else 'loading="lazy"'
         slides.append(f'''<div class="paper-slide" data-paper-slide{state} role="group"
@@ -174,25 +186,49 @@ def home_paper_carousel():
 
 
 def home():
-    cards = "".join(f'''<article class="theme">
+    labels = [
+        ("Soluble αβ-tubulin", "tubulin-biogenesis", 7, 16, 245),
+        ("Tubulin cofactors", "tubulin-biogenesis", 7, 758, 240),
+        ("KIF21B · flat", "kif21b-research", 180, 275, 158),
+        ("KIF21B · tilted", "kif21b-research", 756, 12, 190),
+        ("MAP9", "map9-research", 881, 292, 115),
+        ("KIF1A", "kif1a", 861, 157, 130),
+    ]
+    hotspots = "".join(
+        f'<a href="/portfolio/#{target}" aria-label="{name}" style="left:{x/10}%;top:{y/8.5:.2f}%;width:{w/10}%"></a>'
+        for name, target, x, y, w in labels
+    )
+    images = {
+        "tubulin-biogenesis": ("TBC-TBCC.webp", "Tubulin dimer surrounded by cofactors"),
+        "microtubule-branching": ("research/augmin-figure-8a-clean.webp", "Augmin binding models"),
+        "tubulin-code": ("GDP-lattice.webp", "GDP microtubule lattice"),
+        "intracellular-transport": ("KIF21B-flat.webp", "Flat KIF21B tail on tubulin"),
+    }
+    cards = "".join(f'''<article class="theme"><div>
       <p class="eyebrow">{p["area"]}</p>
       <h3>{link("/portfolio/#" + p["id"], p["question"])}</h3>
       <p>{p["intro"]}</p>
+    </div><button class="zoom" aria-label="Enlarge {images[p['id']][1]}"><img loading="lazy" src="/site-assets/{images[p['id']][0]}" alt="{images[p['id']][1]}"></button>
     </article>''' for p in RESEARCH)
-    recent = "".join(pub_row(key, compact=True) for key in ("map9", "kif21b", "cycle"))
     return f'''
     <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow hero-role"><span></span> Aryan Taheri · Structural biologist · UC Berkeley</p>
         <h1 id="home-title">The molecular logic&nbsp;of <em>microtubule</em> regulation</h1>
-        <p class="lede">Microtubules organize cells, support intracellular transport, and guide cell division. I study how cells build these dynamic polymers, tune their properties, and regulate the motors that travel along them.</p>
-        <p class="approach">I combine cryo-electron microscopy, biochemical reconstitution, and single-molecule imaging to see how these processes work at the molecular level.</p>
+        <p class="lede">I study how cells build and remodel microtubules, and how molecular motors navigate the tracks they form.</p>
+        <p class="approach">I combine cryo-EM, biochemical reconstitution, and single-molecule imaging to connect molecular structure with movement.</p>
         <div class="hero-actions">
           {link("/portfolio/", "Explore research", "button primary")}
           {link("/publications/", "View publications", "button secondary")}
         </div>
       </div>
-      {home_paper_carousel()}
+      <figure class="hero-art">
+        <div class="molecule-view">
+          <button class="zoom" aria-label="Enlarge molecular illustration"><img fetchpriority="high" width="1850" height="1573" src="/site-assets/hero.webp" alt="Two MAP9 molecules, flat and tilted KIF21B tails and KIF1A motors on a microtubule beside soluble tubulin and its cofactors"></button>
+          {hotspots}
+        </div>
+        <figcaption>Select a protein label to explore the research or the image to enlarge it.<br>Composite of cryo-EM and crystallographic structures. The 13-protofilament lattice and MAP9 repeats 3–5 are modeled.</figcaption>
+      </figure>
     </section>
       <aside class="profile-card wrap">
         <img src="/site-assets/aryan-taheri.webp" width="700" height="875" loading="lazy" decoding="async" alt="Portrait of Aryan Taheri">
@@ -206,13 +242,11 @@ def home():
         <div class="theme-grid">{cards}</div>
       </div>
     </section>
-    <section class="wrap home-work">
-      <div class="selected-work">
-        <div class="section-heading"><h2>Selected publications</h2>{link("/publications/", "All publications", "quiet-link")}</div>
-        <ul class="pub-list">{recent}</ul>
-      </div>
-
-    </section>'''
+    <section class="discoveries"><div class="wrap">
+      <div><p class="eyebrow">Selected discoveries</p><h2>From tubulin assembly to motor traffic</h2><a href="/publications/">Explore all publications →</a></div>
+      {home_paper_carousel()}
+    </div></section>
+    <dialog aria-label="Enlarged structure"><button type="button">Close ×</button><img alt=""><p></p></dialog>'''
 
 
 def research_links(p):
@@ -227,6 +261,12 @@ def research_links(p):
     return f'<ul class="project-links">{sources}</ul>{related_research}'
 
 
+def motor_detail(study):
+    if study["id"] == "map9-research":
+        return '<p id="kif1a">Five MAP9 repeats span neighboring protofilaments. This arrangement allows the kinesin-3 motor KIF1A to travel along the decorated microtubule while restricting kinesin-1.</p>'
+    return f'<p>{escape(study["detail"])}</p>'
+
+
 def research():
     sections = []
     for p in RESEARCH:
@@ -235,7 +275,7 @@ def research():
                 f'<section class="project project-media motor-study" id="{study["id"]}">'
                 f'{figure(study)}<div class="motor-copy">'
                 f'<h3>{escape(study["title"])}</h3><p class="motor-protein">{escape(study["protein"])}</p>'
-                f'<p>{escape(study["detail"])}</p>'
+                f'{motor_detail(study)}'
                 f'{research_links(study)}</div></section>'
                 for study in p["sections"]
             )
@@ -300,6 +340,12 @@ def about():
         <p>At Berkeley, I began asking how proteins change the way microtubules grow and shrink, and how they control the motors that travel along them. I’m particularly interested in how molecular interactions give rise to the organization of the cytoskeleton inside cells.</p>
         <div class="text-links">{link("/portfolio/", "Research")}{link("/cv/", "CV")}{link("mailto:" + EMAIL, "Get in touch")}</div>
       </div>
+    </section>
+    <section class="wrap lab-stories" aria-label="In the lab">
+      <figure><img loading="lazy" width="1280" height="720" src="/site-assets/davis-lab.webp" alt="Jawdat Al-Bassam and Aryan Taheri pipetting together at UC Davis">
+        <figcaption><a href="{next(n['url'] for n in NEWS if n['id']=='tubulin-cofactor-coverage')}">Studying tubulin assembly with Jawdat Al-Bassam at UC Davis</a><br>Photo by Joaquin Benitez, UC Davis</figcaption></figure>
+      <figure><iframe loading="lazy" title="Aryan Taheri introduces Cal-Cryo" src="https://www.youtube-nocookie.com/embed/tw_7I6tPRuM?start=5" allowfullscreen></iframe>
+        <figcaption><a href="https://www.youtube.com/watch?v=tw_7I6tPRuM&amp;t=5s">My introduction to Cal-Cryo at UC Berkeley</a></figcaption></figure>
     </section>'''
 
 
