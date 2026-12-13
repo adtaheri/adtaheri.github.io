@@ -578,14 +578,13 @@ body:has(dialog[open]){overflow:hidden}
 .paper:hover{text-decoration:underline}
 .paper i{font-weight:500}
 .more{margin-top:.6rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.94rem}
-.more summary,.more h4{cursor:pointer;font-size:.98rem;font-weight:600;margin:0}
-.more h4{cursor:auto}
+.more h4{font-size:.98rem;font-weight:600;margin:0}
 .more ul{list-style:none;padding:0;margin:1rem 0 0;color:var(--muted)}
 .more li+li{margin-top:.65rem}
 .more a{color:var(--tone);font-weight:600}
-.p2 aside.more{margin:2.2rem 0 0}
-.p2 aside.more ul{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem}
-.p2 aside.more li{margin:0}
+.part aside.more{margin:2.2rem 0 0}
+.part aside.more ul{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem}
+.part aside.more li{margin:0}
 .p2 .more{margin-top:2rem}
 .exhibit{min-width:0;text-align:center;position:relative}
 .canvas{background:radial-gradient(ellipse at 50% 46%,#ffffff66,var(--wash));border-radius:.6rem;overflow:hidden}
@@ -621,7 +620,7 @@ body:has(dialog[open]){overflow:hidden}
  .part h2,.part h3{font-size:clamp(2.75rem,8vw,4rem)}
  .index a{gap:.4rem;font-size:.92rem}
  .switch button{font-size:.88rem}
- .p2 aside.more ul{grid-template-columns:1fr}
+ .part aside.more ul{grid-template-columns:1fr}
 }
 @media(max-width:590px){
  .overture .wrap{display:block}
