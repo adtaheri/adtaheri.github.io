@@ -59,7 +59,7 @@ ul, ol { padding-left: 1.25rem; }
 .eyebrow { font: 700 .86rem/1.4 var(--sans); letter-spacing: .115em; text-transform: uppercase; color: var(--accent); }
 .hero-role { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.45rem; }
 .hero-role span { width: 1.65rem; height: 1px; background: currentColor; }
-.hero h1 { font-size: clamp(3.1rem, 5.6vw, 5.15rem); line-height: .98; letter-spacing: -.035em; text-wrap: initial; }
+.hero h1 { font-size: clamp(3.1rem, 5.6vw, 5.15rem); line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
 .hero h1 em { font-weight: 400; color: var(--accent); }
 .lede { max-width: 36rem; font-size: clamp(1.08rem, 1.45vw, 1.24rem); color: var(--muted); }
 .hero .lede { margin-top: 1.65rem; max-width: 29rem; }
@@ -197,7 +197,6 @@ ul, ol { padding-left: 1.25rem; }
 @media (max-width: 59rem) {
   .wrap { width: min(100% - 3.5rem, 77.5rem); }
   .hero { gap: 1.5rem; }
-  .hero-break { display: none; }
 
 
 
