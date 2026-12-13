@@ -270,9 +270,9 @@ def legend(data):
  return '<div class="legend">'+''.join(f'<button data-hue="{h}" aria-pressed="false"><i style="background:#{color}"></i>{name}</button>' for name,h,color in data)+'</div>'
 def research():
     tub=legend([('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])
-    tbc=stage('tbc',[('Morph','tbc-morph.webp','Human and yeast cofactor complexes · illustrative morph','TBC-TBCC.webp'),('β capture','TBC-beta.webp','Human TBC-DEG bound to β-tubulin'),('Dimer','TBC-dimer.webp','Yeast TBC-DEG holding an αβ-tubulin dimer'),('TBCC','TBC-TBCC.webp','TBCC engages the yeast cofactor complex')],legend([('TBCD','red','a54c5d'),('TBCE','gold','dfaa41'),('Arl2','teal','399c98')]))
+    tbc=stage('tbc',[('Morph','tbc-morph.webp','Human and yeast cofactor complexes · illustrative morph','aligned-tbcc.webp'),('β capture','aligned-beta.webp','Human TBC-DEG bound to β-tubulin'),('Dimer','aligned-dimer.webp','Yeast TBC-DEG holding an αβ-tubulin dimer'),('TBCC','aligned-tbcc.webp','TBCC engages the yeast cofactor complex')],legend([('TBCD','red','a54c5d'),('TBCE','gold','dfaa41'),('Arl2','teal','399c98'),('TBCC','coral','df806b')]))
     eml=stage('code',[('Lattice','lattice.webp','A section of the GDP microtubule lattice','lattice-still.webp'),('Tyrosinated','tyr.svg','Schematic · tyrosine at the end of the α-tubulin tail'),('Detyrosinated','detyr.svg','Schematic · removing tyrosine exposes glutamate')],tub)
-    branch=stage('branch',[('Branch site','branch.svg','Schematic of branching nucleation · not to scale'),('Augmin','augmin.webp','Dimer of the lower region of plant augmin','augmin-still.webp'),('Binding models','research/augmin-figure-8a-clean.webp','Plant augmin binding models · Ashaduzzaman, Taheri et al., 2025')])
+    branch=stage('branch',[('Augmin','augmin.webp','Dimer of the lower region of plant augmin','augmin-still.webp'),('Branch site','branch.svg','Schematic of branching nucleation · not to scale'),('Binding models','research/augmin-figure-8a-clean.webp','Plant augmin binding models · Ashaduzzaman, Taheri et al., 2025')])
     motors=[
      stage('kinesin',[('Morph','kif-morph.webp','KIF21B tail · interpolated between two cryo-EM structures','KIF21B-flat.webp'),('Flat','KIF21B-flat.webp','Flat conformation of the KIF21B tail'),('Tilted','KIF21B-tilted.webp','Tilted conformation of the KIF21B tail')],legend([('KIF21B','violet','9673b7'),('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])),
      stage('map',[('Track','transport.webp','MAP9 and KIF1A · composite model with five repeats per MAP9 molecule'),('Interface','interface.webp','KIF1A at the MAP9–microtubule interface'),('Rotation','map9.gif','Five MAP9 repeats span neighboring protofilaments','map9-still.webp')],legend([('MAP9','navy','284799'),('KIF1A','gold','db9925')])),
@@ -281,10 +281,12 @@ def research():
      p=RESEARCH[i]
      return f'''<article class="part p{i}" id="{p['id']}"><div class="wrap spread"><div class="words"><div class="tag">0{i+1} &nbsp; / &nbsp; {p['area']}</div><h2>{title}</h2><div class="story">{text}</div>{cites(p)}{related(p)}</div>{media}</div></article>'''
     tabs='';panels=''
-    for i,(s,view,topic,title,text) in enumerate(zip(RESEARCH[2]['sections'],motors,['Kinesin tails','MAPs','Cargo adaptors'],['One tail, two binding poses','A selective track for motors','Activating dynein at spindle poles'],[
+    studies=list(zip(RESEARCH[2]['sections'],motors,['Kinesin tails','MAPs','Cargo adaptors'],['One tail, two binding poses','A selective track for motors','Activating dynein at spindle poles'],[
     'The KIF21B tail grips the microtubule through a short linker and a WD40 β-propeller. The propeller can lie flat or tilt away while the linker stays anchored.</p><p>Our cryo-electron tomography shows how full-length KIF21B can engage neighboring microtubules.',
     'Five MAP9 repeats bridge adjacent protofilaments. The resulting track supports movement by the kinesin-3 motor KIF1A while restricting kinesin-1.</p><p>We combined structural work with motility measurements to understand how motors respond differently to the same protein on their track.',
-    'I contributed to two studies of how NuMA organizes the mitotic spindle. One showed how NuMA activates dynein–dynactin. The other revealed a separate way that NuMA reinforces spindle poles independently of dynein.'])):
+    'I contributed to two studies of how NuMA organizes the mitotic spindle. One showed how NuMA activates dynein–dynactin. The other revealed a separate way that NuMA reinforces spindle poles independently of dynein.']))
+    studies.sort(key=lambda study: study[0]['id']!='map9-research')
+    for i,(s,view,topic,title,text) in enumerate(studies):
      key=s['id']
      tabs+=f'''<button role="tab" aria-controls="{key}" id="tab{i}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}">{topic}<span>{s['protein']}</span></button>'''
      panels+=f'''<section role="tabpanel" id="{key}" aria-labelledby="tab{i}" {'' if i==0 else 'hidden'}><div class="spread"><div class="words"><div class="tag">{s['protein']}</div><h3>{title}</h3><div class="story"><p>{text}</p></div>{cites(s)}</div>{view}</div>{related(s)}</section>'''

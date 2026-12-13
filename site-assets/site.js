@@ -176,7 +176,7 @@ if (document.querySelector('.atlas')) {
  }
  function route(){
   const hash=location.hash.slice(1);
-  const i=hash==='kif1a'?1:tabs.findIndex(b=>panel(b).id===hash);
+  const i=tabs.findIndex(b=>panel(b).id===(hash==='kif1a'?'map9-research':hash));
   if(i>=0){
    select(i);
    requestAnimationFrame(()=>chapters[2].scrollIntoView({behavior:'instant'}));
@@ -221,7 +221,7 @@ if (document.querySelector('.atlas')) {
     clearTimeout(timeout);
     if(!ready || !visible)return;
     if(!clip && channel<0){canvas.remove();img.style.opacity='';return}
-    const pos=Math.min(step,2*last-step);
+    const pos=channel===3?last:Math.min(step,2*last-step);
     const args=clip?[(pos%cols)*canvas.width,Math.floor(pos/cols)*canvas.height,canvas.width,canvas.height,0,0,canvas.width,canvas.height]:[0,0];
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(frames,...args);
@@ -235,7 +235,8 @@ if (document.querySelector('.atlas')) {
      const rgba=data.data;
      for(let i=0;i<labels.length;i+=4){
       if(!rgba[i+3])continue;
-      if(!labels[i+channel]){rgba[i+3]*=.17;continue}
+      const isTBCC=labels[i]===255 && labels[i+1]===255;
+      if(channel===3?!isTBCC:(isTBCC||!labels[i+channel])){rgba[i+3]*=.17;continue}
       const fill=Math.max(0,.54-Math.max(rgba[i],rgba[i+1],rgba[i+2])/255);
       for(let j=0;j<3;j++)rgba[i+j]+=fill*tint[j];
      }
@@ -271,7 +272,7 @@ if (document.querySelector('.atlas')) {
     visible=records[records.length-1].isIntersecting;
     if(visible&&!started){
      started=true;
-     ids.src=root+'-ids.webp';
+     ids.src=root.endsWith('/tbc-morph')?root.replace(/tbc-morph$/, 'tbc-four-ids.webp'):root+'-ids.webp';
      if(clip)frames.src=root+'-frames.webp';
      Promise.all([frames.decode(),ids.decode()]).then(()=>{
       canvas.width=matte.width=frames.naturalWidth/(clip?cols:1);
@@ -301,6 +302,7 @@ if (document.querySelector('.atlas')) {
   });
   controls.forEach((button,i)=>button.onclick=()=>{
    locked=null;highlight(null);current=i;
+   if(keys.length===4)keys[3].hidden=i===1||i===2;
    keys.forEach(b=>b.setAttribute('aria-pressed',false));
    controls.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
    figures.forEach((f,n)=>f.hidden=n!==i);
