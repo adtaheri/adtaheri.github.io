@@ -15,7 +15,12 @@ if (filter) {
       button.setAttribute("aria-pressed", String(button === selected));
     }
     for (const paper of papers) {
-      paper.hidden = type !== "All" && type !== paper.dataset.publicationType;
+      paper.hidden = type === "Lead"
+        ? paper.dataset.lead !== "true"
+        : type !== "All" && type !== paper.dataset.publicationType;
+    }
+    for (const year of document.querySelectorAll(".pub-year")) {
+      year.hidden = !year.querySelector(".publication:not([hidden])");
     }
     const shown = papers.filter((paper) => !paper.hidden).length;
     count.textContent = shown === 1 ? "1 publication" : shown + " publications";
@@ -38,10 +43,14 @@ if (newsFilter) {
         if (!entry.hidden) visible++;
       }
       year.hidden = visible === 0;
+      total += visible;
+      if (!year.id) continue;
       const jump = document.querySelector(`.news-jump a[href="#${year.id}"]`);
       jump.closest("li").hidden = year.hidden;
-      total += visible;
     }
+    const hasAdditional = years.some(year => year.id && !year.hidden);
+    document.querySelector("#additional-news").hidden = !hasAdditional;
+    document.querySelector(".news-jump").hidden = !hasAdditional;
     count.textContent = total === 1 ? "1 entry" : `${total} entries`;
   }
 
@@ -57,14 +66,14 @@ if (paperCarousel) {
   const slides = [...deck.querySelectorAll("[data-paper-slide]")];
   const toggle = paperCarousel.querySelector("[data-paper-toggle]");
   let current = 0;
-  let rotating = true;
+  let rotating = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let slideFocused = false;
   let rotationTimer;
 
   function scheduleRotation() {
     clearTimeout(rotationTimer);
     if (rotating && !slideFocused && !document.hidden) {
-      rotationTimer = setTimeout(advancePaper, 3000);
+      rotationTimer = setTimeout(() => showPaper((current + 1) % slides.length), 5000);
     }
   }
 
@@ -74,12 +83,14 @@ if (paperCarousel) {
     scheduleRotation();
   }
 
-  function advancePaper() {
+  function showPaper(index) {
     const previous = slides[current];
     previous.removeAttribute("data-current");
     previous.inert = true;
     previous.setAttribute("aria-hidden", "true");
-    current = (current + 1) % slides.length;
+    dots[current].setAttribute("aria-pressed", "false");
+    current = index;
+    dots[current].setAttribute("aria-pressed", "true");
     const next = slides[current];
     deck.setAttribute("data-rotated", "");
     next.setAttribute("data-current", "");
@@ -92,6 +103,10 @@ if (paperCarousel) {
     slide.setAttribute("aria-hidden", "true");
     slide.hidden = false;
   }
+  const controls = paperCarousel.querySelector(".paper-dots");
+  const dots = controls.querySelectorAll("button");
+  dots.forEach((dot, index) => dot.addEventListener("click", () => showPaper(index)));
+  controls.hidden = false;
   toggle.hidden = false;
   toggle.addEventListener("click", () => setRotation(!rotating));
   deck.addEventListener("focusin", () => {
