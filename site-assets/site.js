@@ -120,3 +120,16 @@ if (paperCarousel) {
   document.addEventListener("visibilitychange", scheduleRotation);
   setRotation(rotating);
 }
+
+const viewer = document.querySelector('dialog');
+if (viewer) {
+  viewer.querySelector('button').onclick = () => viewer.close();
+  for (const button of document.querySelectorAll('.zoom')) {
+    button.onclick = () => {
+      const source = button.querySelector('img');
+      viewer.querySelector('img').src = source.src;
+      viewer.querySelector('p').textContent = source.alt;
+      viewer.showModal();
+    };
+  }
+}
