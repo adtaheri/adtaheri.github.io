@@ -208,7 +208,7 @@ def home():
         ("MAP9", "map9-research", 881, 292, 115),
         ("KIF1A", "kif1a", 861, 157, 130),
     ]
-    layers = ["soluble", "tbc", "flat", "tilted", "map9", "kif1a"]
+    layers = ["free", "tbc", "flat", "tilted", "map9", "kif1a"]
     hotspots = "".join(
         f'<a href="/portfolio/#{target}" data-protein="{target}" aria-label="{name}" style="left:{x/10}%;top:{y/8.5:.2f}%;width:{w/10}%"></a>'
         f'<img class="surface" src="/site-assets/mask-{layer}.png" alt="">'
@@ -243,61 +243,61 @@ def home():
 '''
 
 
-def research_links(p):
-    sources = "".join(f'<li>{link("/publications/#" + key, PUBLICATIONS[key]["title"])}</li>' for key in p["papers"])
-    if "talk" in p:
-        label, url = p["talk"]
-        sources += f'<li>{link(url, label)}</li>'
-    related_research = ""
-    if "related_research" in p:
-        entries = "".join(f'<li>{link(url, label)} {escape(summary)}</li>' for label, url, summary in p["related_research"])
-        related_research = f'<details class="project-follow-up"><summary>{escape(p["related_heading"])}</summary><ul class="project-links">{entries}</ul></details>'
-    if p["id"] == "map9-research":
-        related_research = f'<section class="project-follow-up"><h4>{escape(p["related_heading"])}</h4><ul class="project-links">{entries}</ul></section>'
-    return f'<ul class="project-links">{sources}</ul>{related_research}'
-
-
-def motor_detail(study):
-    if study["id"] == "map9-research":
-        return '<p id="kif1a">Five MAP9 repeats span neighboring protofilaments. This arrangement allows the kinesin-3 motor KIF1A to travel along the decorated microtubule while restricting kinesin-1.</p>'
-    return f'<p>{escape(study["detail"])}</p>'
-
-
+def cites(p):
+ names={'cycle':'Taheri','biogenesis':'Taheri','kif21b':'Taheri','map9':'Cetin & Taheri','lattice-spacing':'Fernandes','dynein-numa':'Aslan, d’Amico, Cho','numa-spindle':'Cho','augmin':'Ashaduzzaman & Taheri'}
+ out=''
+ for k in p['papers']:
+  s=PUBLICATIONS[k]
+  out+=f"""<a class="paper" href="{paper_link(s)}" title="{escape(s['title'])}" aria-label="{escape(s['title'])}"><span>{names[k]} et al. · <i>{s['venue']}</i> · {s['year']}</span><b>↗</b></a>"""
+ if not out:return '<a class="paper" href="/talks/#ascb-2025">EML recognition of tubulin modifications · Cell Bio 2025 <b>↗</b></a>'
+ return '<div class="citations">'+out+'</div>'
+def related(p):
+ if not p.get('related_research'):return ''
+ items=''.join(f'<li><a href="{url}">{name}</a> {desc}</li>' for name,url,desc in p['related_research'])
+ if p['id']=='map9-research':return f'<aside class="more"><h4>MAP9 related research</h4><ul>{items}</ul></aside>'
+ return f'<details class="more"><summary>{p["related_heading"]}</summary><ul>{items}</ul></details>'
+def stage(key,views,legend=''):
+ controls='';panels=''
+ for i,(title,file,caption,*still) in enumerate(views):
+  on=i==0
+  controls+=f'<button type="button" aria-pressed="{str(on).lower()}" data-choice="{i}">{title}</button>'
+  image=f'<img src="/site-assets/{file}" alt="{escape(caption)}">'
+  if still:image=f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{still[0]}">{image}</picture>'
+  panels+=f'''<figure data-slide="{i}" {'' if on else 'hidden'}><button class="zoom" aria-label="Enlarge {escape(title)}">{image}<span aria-hidden="true">⤢</span></button><figcaption>{caption}</figcaption></figure>'''
+ if len(views)<2:controls=''
+ return f'''<div class="exhibit {key}"><div class="canvas">{panels}</div><div class="chooser">{controls}</div>{legend}</div>'''
+def legend(data):
+ return '<div class="legend">'+''.join(f'<button data-hue="{h}" aria-pressed="false"><i style="background:#{color}"></i>{name}</button>' for name,h,color in data)+'</div>'
 def research():
-    sections = []
-    for number,p in enumerate(RESEARCH,1):
-        if "sections" in p:
-            rows = "".join(
-                f'<section class="project project-media motor-study" id="{study["id"]}">'
-                f'{figure(study)}<div class="motor-copy">'
-                f'<h3>{escape(study["title"])}</h3><p class="motor-protein">{escape(study["protein"])}</p>'
-                f'{motor_detail(study)}'
-                f'{research_links(study)}</div></section>'
-                for study in p["sections"]
-            )
-            sections.append(f'<article class="project project-text" id="{p["id"]}"><div>'
-                            f'<p class="eyebrow">0{number} &nbsp; / &nbsp; {p["area"]}</p><h2>{p["title"]}</h2>'
-                            f'<p>{p["intro"]}</p>{rows}</div></article>')
-            continue
-        media = figure(p) if "image" in p else ""
-        if p["id"]=="tubulin-code":
-            media = '<figure class="research-figure lattice-study"><img loading="lazy" src="/site-assets/GDP-lattice.webp" alt="GDP microtubule lattice"><figcaption>GDP microtubule lattice</figcaption></figure>'
-        layout = "project" if media else "project project-text"
-        if media:
-            media = "\n          " + media
-        sections.append(f'''<article class="{layout}" id="{p["id"]}">{media}
-          <div><p class="eyebrow">0{number} &nbsp; / &nbsp; {p["area"]}</p><h2>{p["title"]}</h2>
-          <p>{p["intro"]}</p><p>{p["detail"]}</p>
-          {research_links(p)}</div>
-        </article>''')
-    return (
-        intro("", "Research", "Microtubules share a remarkably conserved building block, yet they form networks with distinct architectures, dynamics, and functions. How do cells generate this diversity?")
-
-        + '<nav class="wrap research-nav" aria-label="Research topics">'
-        + "".join(link("#" + p["id"], p["area"]) for p in RESEARCH)
-        + "</nav>"
-        + f'<div class="wrap projects">{"".join(sections)}</div>'
-    )
+    tub=legend([('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])
+    tbc=stage('tbc',[('Morph','tbc-morph.webp','Human and yeast cofactor complexes · illustrative morph','TBC-TBCC.webp'),('β capture','TBC-beta.webp','Human TBC-DEG bound to β-tubulin'),('Dimer','TBC-dimer.webp','Yeast TBC-DEG holding an αβ-tubulin dimer'),('TBCC','TBC-TBCC.webp','TBCC engages the yeast cofactor complex')],legend([('TBCD','red','a54c5d'),('TBCE','gold','dfaa41'),('Arl2','teal','399c98')]))
+    eml=stage('code',[('Lattice','lattice.webp','A section of the GDP microtubule lattice','lattice-still.webp'),('Tyrosinated','tyr.svg','Schematic · tyrosine at the end of the α-tubulin tail'),('Detyrosinated','detyr.svg','Schematic · removing tyrosine exposes glutamate')],tub)
+    branch=stage('branch',[('Branch site','branch.svg','Schematic of branching nucleation · not to scale'),('Augmin','augmin.webp','Dimer of the lower region of plant augmin','augmin-still.webp'),('Binding models','research/augmin-figure-8a-clean.webp','Plant augmin binding models · Ashaduzzaman, Taheri et al., 2025')])
+    motors=[
+     stage('kinesin',[('Morph','kif-morph.webp','KIF21B tail · interpolated between two cryo-EM structures','KIF21B-flat.webp'),('Flat','KIF21B-flat.webp','Flat conformation of the KIF21B tail'),('Tilted','KIF21B-tilted.webp','Tilted conformation of the KIF21B tail')],legend([('KIF21B','violet','9673b7'),('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])),
+     stage('map',[('Track','transport.webp','MAP9 and KIF1A · composite model with five repeats per MAP9 molecule'),('Interface','interface.webp','KIF1A at the MAP9–microtubule interface'),('Rotation','map9.gif','Five MAP9 repeats span neighboring protofilaments','map9-still.webp')],legend([('MAP9','navy','284799'),('KIF1A','gold','db9925')])),
+     stage('numa',[('NuMA','research/dynein-dynactin-numa-figure-2b.webp','Dynein–dynactin–NuMA · Aslan, d’Amico, Cho et al., 2026')])]
+    def chapter(i,title,media,text):
+     p=RESEARCH[i]
+     return f'''<article class="part p{i}" id="{p['id']}"><div class="wrap spread"><div class="words"><div class="tag">0{i+1} &nbsp; / &nbsp; {p['area']}</div><h2>{title}</h2><div class="story">{text}</div>{cites(p)}{related(p)}</div>{media}</div></article>'''
+    tabs='';panels=''
+    for i,(s,view,topic,title,text) in enumerate(zip(RESEARCH[2]['sections'],motors,['Kinesin tails','MAPs','Cargo adaptors'],['One tail, two binding poses','A selective track for motors','Activating dynein at spindle poles'],[
+    'The KIF21B tail grips the microtubule through a short linker and a WD40 β-propeller. The propeller can lie flat or tilt away while the linker stays anchored.</p><p>Our cryo-electron tomography shows how full-length KIF21B can engage neighboring microtubules.',
+    'Five MAP9 repeats bridge adjacent protofilaments. The resulting track supports movement by the kinesin-3 motor KIF1A while restricting kinesin-1.</p><p>We combined structural work with motility measurements to understand how motors respond differently to the same protein on their track.',
+    'I contributed to two studies of how NuMA organizes the mitotic spindle. One showed how NuMA activates dynein–dynactin. The other revealed a separate way that NuMA reinforces spindle poles independently of dynein.'])):
+     key=s['id']
+     tabs+=f'''<button role="tab" aria-controls="{key}" id="tab{i}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}">{topic}<span>{s['protein']}</span></button>'''
+     panels+=f'''<section role="tabpanel" id="{key}" aria-labelledby="tab{i}" {'' if i==0 else 'hidden'}><div class="spread"><div class="words"><div class="tag">{s['protein']}</div><h3>{title}</h3><div class="story"><p>{text}</p></div>{cites(s)}</div>{view}</div>{related(s)}</section>'''
+    nav=''.join(f'<a class="p{i}" href="#{p["id"]}"><span>0{i+1}</span>{name}</a>' for i,(p,name) in enumerate(zip(RESEARCH,['Biogenesis','Dynamics','Transport','Networking'])))
+    dots=''.join(f'<img class="d{n}" src="/site-assets/d{n}.png" alt="">' for n in range(1,7))
+    body=f'''<div class="atlas"><header class="overture"><div class="wrap"><div class="opening"><div class="tag">Research</div><h1>The life of a<br><em>microtubule</em></h1><p>I study how cells assemble tubulin, change the properties of microtubules, and direct traffic along them.</p></div><div class="scene">{dots}<img class="shaft" src="/site-assets/bare.webp" alt="Soluble tubulin dimers and a hollow microtubule"></div></div></header>
+    <nav aria-label="Research topics" class="index"><div class="wrap">{nav}</div></nav>'''
+    body+=chapter(0,'How do cells assemble <em>tubulin?</em>',tbc,'''<p>Every microtubule starts with a pair of proteins. How does a cell bring α- and β-tubulin together, and how does it take them apart again?</p><p>We captured tubulin cofactors at successive stages of this cycle. Our cryo-EM structures show how a cage of cofactors holds β-tubulin and accommodates its α-tubulin partner.</p>''')
+    body+=chapter(1,'How do proteins read the <em>tubulin code?</em>',eml,'''<p>Removing a single tyrosine from the tail of α-tubulin changes the signal displayed on a microtubule’s surface.</p><p>I study how EML proteins recognize this signal and distinguish free tubulin from the assembled lattice. By pairing cryo-EM with measurements of growth and shortening, I ask how recognition changes microtubule dynamics.</p>''')
+    body+=f'''<article class="part p2" id="intracellular-transport"><div class="wrap"><div class="tag">03 &nbsp; / &nbsp; Intracellular transport</div><h2>How are microtubule motors <em>regulated?</em></h2><div class="switch" role="tablist" aria-label="Motor regulation">{tabs}</div>{panels}</div></article>'''
+    body+=chapter(3,'How do microtubules <em>branch?</em>',branch,'''<p>A cell can build a dense network by growing new microtubules from the sides of existing ones. Augmin connects the mother microtubule to the machinery that starts a new branch.</p><p>Our structures reveal how eight plant augmin subunits form a fork, how two complexes pair, and where NEDD1 binds inside the fork.</p>''')
+    body+='''<div class="endnote wrap"><a href="/publications/">All publications ↗</a><a href="#main">Back to top ↑</a></div></div>'''
+    return body
 
 
 def publications():
