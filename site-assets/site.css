@@ -422,7 +422,7 @@ dialog img{max-height:80vh}
 .molecule-view{position:relative}
 .molecule-view img{display:block;margin:0}
 .molecule-view a{position:absolute;height:7%;min-height:24px;border-radius:.3rem}
-.molecule-view a:is(:hover,:focus-visible){background:#24565013;outline:2px solid var(--accent)}
+
 .lab-stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem;padding-bottom:5rem}
 .lab-stories :is(img,iframe){display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:.5rem}
 .lab-stories figcaption{margin-top:1rem;color:var(--muted)}
@@ -440,8 +440,6 @@ dialog{margin:auto}
 .site-header{border-bottom:1px solid var(--border)}
 .molecule-view{isolation:isolate;overflow:hidden}
 .molecule-view a{z-index:2}
-.focus-ring{pointer-events:none;position:absolute;opacity:0;transform:translate(-50%,-50%);border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 2px white,0 0 0 3px #274d4677,0 0 0 100vmax #f7f6f17a}
-.molecule-view a:is(:hover,:focus-visible) ~ .focus-ring{opacity:1}
 .page-intro{position:relative;isolation:isolate;padding-block:clamp(2rem,4.3vw,4.5rem);padding-right:27%}
 .chapter{width:26%;height:85%;position:absolute;right:2%;top:7%;object-fit:contain;mix-blend-mode:multiply}
 .page-intro h1{font-size:clamp(3.4rem,6.2vw,6rem);text-wrap:balance}
@@ -487,3 +485,52 @@ dialog{margin:auto}
  .lab-stories figure:first-child img{aspect-ratio:1.6}
 }
 @media(max-width:800px){.chapter{height:3.8rem;top:1.65rem}.page-intro h1{min-height:3.9rem}.page-intro .lede{margin-top:.9rem}}
+.surface {display:none}
+.highlight{pointer-events:none;position:absolute;inset:0;opacity:0;background-size:100% 100%;mask-size:100% 100%;-webkit-mask-size:100% 100%;filter:saturate(1.45) contrast(1.12)}
+.molecule-view .zoom::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--paper);opacity:0;--labels:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%20850%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H1000V850H0ZM8%2026h242v44h-242ZM8%20770h238v45h-238ZM181%20286h148v43h-148ZM759%2024h182v43h-182ZM891%20306h92v43h-92ZM870%20172h100v42h-100Z%22/%3E%3C/svg%3E");-webkit-mask:var(--labels) center/100% 100%;mask:var(--labels) center/100% 100%}
+.molecule-view:has(a:is(:hover,:focus-visible)) .zoom::after{opacity:.58}
+.molecule-view a:is(:hover,:focus-visible)+.highlight{opacity:1}
+.molecule-view a{border:0;text-decoration:none}
+.molecule-view a:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+.molecule-view:has([data-protein="kif21b-research"]:is(:hover,:focus-visible)) [data-protein="kif21b-research"]+.highlight{opacity:1}
+@media(prefers-reduced-motion:no-preference){.highlight,.molecule-view .zoom::after{transition:opacity .18s}}
+.talk-photo{margin-top:1.4rem;border-radius:.4rem;overflow:hidden;aspect-ratio:1.98;position:relative}
+.talk-photo img{position:absolute;width:100%;max-width:none;height:auto}
+.talk-photo.sfsu{aspect-ratio:1.52}
+.sfsu img{width:118%;right:0;top:0}
+.ascb24 img{top:-170%}
+.ascb25 img{width:155%;top:-67%;left:-2%}
+.project-follow-up h4{font-size:1.1rem;color:var(--accent);margin-bottom:.55rem}
+.news-art{display:block}
+#map9-news-and-views .news-art img,#cryosparc-tubulin-assembly .news-art img{padding:0;background:white;object-fit:contain;aspect-ratio:1.91}
+#tubulin-cofactor-coverage .news-art img{aspect-ratio:1.91}
+.manuscript{width:100%;position:relative;display:block}
+.manuscript .pub-image{width:100%;margin:0;display:block}
+.manuscript:after{content:"⤢";position:absolute;right:.35rem;bottom:.35rem;background:#193d35;color:white;border-radius:50%;height:1.7rem;width:1.7rem;font:1.25rem/1.7rem sans-serif}
+.manuscript:is(:focus-visible,:hover){outline:2px solid var(--accent);outline-offset:2px}
+dialog{width:min(94vw,78rem);max-height:94dvh;padding:1rem;overflow:auto}
+dialog[open]{display:flex;flex-direction:column;gap:.65rem}
+.view-tools{display:flex;justify-content:flex-end;gap:1rem}
+.view-tools button{float:none;padding:.45rem .65rem;background:#e1eae4;border-radius:.3rem}
+.viewport{overflow:auto;min-height:0;max-height:70dvh}
+.viewport img{display:block;width:100%;height:auto;max-width:none;max-height:68dvh;object-fit:contain;cursor:zoom-in}
+.viewport.large img{width:max(170%,1100px);max-height:none;cursor:zoom-out}
+dialog p{padding:0;font-size:.94rem;line-height:1.35}
+body:has(dialog[open]){overflow:hidden}
+
+.timeline .talk-photo{width:100%;max-width:21rem;display:block;margin:.55rem 0 0;grid-column:2}
+.talk-photo img{left:0}
+.talk-photo.sfsu img{left:auto}
+.talk-photo:after{content:'⤢';position:absolute;bottom:.4rem;right:.4rem;background:#15362edd;color:white;border-radius:50%;width:1.55rem;line-height:1.55rem;font-size:1rem}
+@media(min-width:960px){
+ .timeline .timeline-item{grid-template-columns:18% minmax(0,1fr) 26%;gap:3%}
+ .timeline .talk-photo{grid-column:3;margin:0;align-self:center}
+}
+@media(max-width:800px){.timeline .talk-photo{grid-column:1;max-width:18rem}}
+.berkeley-labs{margin:clamp(2.5rem,5vw,4rem) 0}
+.lab-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.lab-pair figure+figure{margin:0;width:100%}
+.lab-stories .lab-pair figure img{aspect-ratio:946/706;object-fit:cover;object-position:center}
+.lab-pair figcaption{margin-top:.55rem}
+.lab-stories .berkeley-labs+figure{max-width:52rem;margin:auto}
+@media(max-width:680px){.lab-pair{grid-template-columns:1fr}}
