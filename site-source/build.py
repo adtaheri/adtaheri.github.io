@@ -254,8 +254,7 @@ def cites(p):
 def related(p):
  if not p.get('related_research'):return ''
  items=''.join(f'<li><a href="{url}">{name}</a> {desc}</li>' for name,url,desc in p['related_research'])
- if p['id']=='map9-research':return f'<aside class="more"><h4>MAP9 related research</h4><ul>{items}</ul></aside>'
- return f'<details class="more"><summary>{p["related_heading"]}</summary><ul>{items}</ul></details>'
+ return f'<aside class="more"><h4>{escape(p["related_heading"])}</h4><ul>{items}</ul></aside>'
 def stage(key,views,legend=''):
  controls='';panels=''
  for i,(title,file,caption,*still) in enumerate(views):
@@ -279,7 +278,7 @@ def research():
      stage('numa',[('NuMA','research/dynein-dynactin-numa-figure-2b.webp','Dynein–dynactin–NuMA · Aslan, d’Amico, Cho et al., 2026')])]
     def chapter(i,title,media,text):
      p=RESEARCH[i]
-     return f'''<article class="part p{i}" id="{p['id']}"><div class="wrap spread"><div class="words"><div class="tag">0{i+1} &nbsp; / &nbsp; {p['area']}</div><h2>{title}</h2><div class="story">{text}</div>{cites(p)}{related(p)}</div>{media}</div></article>'''
+     return f'''<article class="part p{i}" id="{p['id']}"><div class="wrap spread"><div class="words"><div class="tag">0{i+1} &nbsp; / &nbsp; {p['area']}</div><h2>{title}</h2><div class="story">{text}</div>{cites(p)}</div>{media}</div><div class="wrap">{related(p)}</div></article>'''
     tabs='';panels=''
     studies=list(zip(RESEARCH[2]['sections'],motors,['Kinesin tails','MAPs','Cargo adaptors'],['One tail, two binding poses','A selective track for motors','Activating dynein at spindle poles'],[
     'The KIF21B tail grips the microtubule through a short linker and a WD40 β-propeller. The propeller can lie flat or tilt away while the linker stays anchored.</p><p>Our cryo-electron tomography shows how full-length KIF21B can engage neighboring microtubules.',
