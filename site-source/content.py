@@ -94,27 +94,6 @@ RESEARCH = [
         ),
     },
     {
-        "id": "microtubule-branching", "area": "Microtubule nucleation", "title": "How microtubules branch",
-        "question": "How are microtubule networks organized?",
-        "intro": "Cells can rapidly expand a microtubule network by growing new branches from existing filaments. Augmin recruits the machinery that starts each branch.",
-        "detail": "Our cryo-EM structures show how eight plant augmin subunits form a fork, how two complexes associate, and where NEDD1 binds inside the fork. Together, these structures suggest how augmin anchors the branching machinery to a microtubule.",
-        "image": "research/augmin-figure-8a-clean.webp",
-        "alt": "Structural models comparing how plant augmin, with and without NEDD1, and kinetochore proteins NDC80–Nuf2 engage the microtubule lattice.",
-        "credit": ("Plant augmin on the microtubule · Ashaduzzaman, Taheri et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-66332-4"),
-        "papers": ["augmin"],
-        "related_heading": "Augmin related research",
-        "related_research": (
-            ("Travis et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-64650-1",
-             "showed how two microtubule-binding regions in augmin help set the angle of new branches."),
-            ("Travis et al. (Nature Communications, 2023)", "https://doi.org/10.1038/s41467-023-37519-4",
-             "assigned all eight subunits in a structural model of vertebrate augmin and identified another microtubule-binding site."),
-            ("Gabel et al. (Nature Communications, 2022)", "https://doi.org/10.1038/s41467-022-33227-7",
-             "mapped the V-shaped head and elongated tail of human augmin in a collaboration with David Barford."),
-            ("Petry et al. (Cell, 2013)", "https://doi.org/10.1016/j.cell.2012.12.044",
-             "directly visualized augmin-dependent microtubule branching in Xenopus egg extracts."),
-        ),
-    },
-    {
         "id": "tubulin-code", "area": "Microtubule dynamics", "title": "How proteins read the tubulin code",
         "question": "How do proteins recognize and remodel microtubules?",
         "intro": "Chemical modifications give otherwise similar microtubules distinct molecular signatures. How do proteins read these signals and change the way microtubules grow and shrink?",
@@ -181,6 +160,27 @@ RESEARCH = [
             },
         ],
     },
+    {
+        "id": "microtubule-branching", "area": "Microtubule networking", "title": "How microtubules branch",
+        "question": "How are microtubule networks organized?",
+        "intro": "Cells can rapidly expand a microtubule network by growing new branches from existing filaments. Augmin recruits the machinery that starts each branch.",
+        "detail": "Our cryo-EM structures show how eight plant augmin subunits form a fork, how two complexes associate, and where NEDD1 binds inside the fork. Together, these structures suggest how augmin anchors the branching machinery to a microtubule.",
+        "image": "research/augmin-figure-8a-clean.webp",
+        "alt": "Structural models comparing how plant augmin, with and without NEDD1, and kinetochore proteins NDC80–Nuf2 engage the microtubule lattice.",
+        "credit": ("Plant augmin on the microtubule · Ashaduzzaman, Taheri et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-66332-4"),
+        "papers": ["augmin"],
+        "related_heading": "Augmin related research",
+        "related_research": (
+            ("Travis et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-64650-1",
+             "showed how two microtubule-binding regions in augmin help set the angle of new branches."),
+            ("Travis et al. (Nature Communications, 2023)", "https://doi.org/10.1038/s41467-023-37519-4",
+             "assigned all eight subunits in a structural model of vertebrate augmin and identified another microtubule-binding site."),
+            ("Gabel et al. (Nature Communications, 2022)", "https://doi.org/10.1038/s41467-022-33227-7",
+             "mapped the V-shaped head and elongated tail of human augmin in a collaboration with David Barford."),
+            ("Petry et al. (Cell, 2013)", "https://doi.org/10.1016/j.cell.2012.12.044",
+             "directly visualized augmin-dependent microtubule branching in Xenopus egg extracts."),
+        ),
+    },
 ]
 
 TALKS = [
@@ -245,7 +245,7 @@ CORRESPONDING_AUTHORS = {
 NEWS = [
     {
         "id": "map9-news-and-views",
-        "feature_image": "map9-still.webp",
+        "feature_image": "maping.png",
         "date": "2026-11-27",
         "topic": "MAP9",
         "kind": "News & Views",
@@ -257,7 +257,7 @@ NEWS = [
     },
     {
         "id": "cryosparc-tubulin-assembly",
-        "feature_image": "TBC-TBCC.webp",
+        "feature_image": "cryosparc.png",
         "date": "2026-07-30",
         "topic": "Tubulin cofactors",
         "kind": "Research feature",

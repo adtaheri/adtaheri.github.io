@@ -92,6 +92,7 @@ def page(title, route, description, body, *, noindex=False):
     </div>
   </header>
   <main id="main">{body}</main>
+  <dialog aria-label="Figure viewer"><div class="view-tools"><button type="button" class="magnify" aria-pressed="false">Zoom in</button><button type="button" class="dismiss">Close ×</button></div><div class="viewport" tabindex="0"><img alt=""></div><p></p></dialog>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div><p class="footer-name">{NAME}</p><p>Structural biology · UC Berkeley</p></div>
@@ -147,7 +148,7 @@ def pub_row(key, compact=False):
     lead = names.index(NAME) in CO_FIRST_AUTHORS.get(key, (0,))
     thumbnail = ""
     if key in PAPER_IMAGES:
-        thumbnail = f'<img class="pub-image" src="/site-assets/{PAPER_IMAGES[key]}" loading="lazy" alt="">'
+        thumbnail = f'<button class="zoom manuscript" aria-label="Enlarge figure from {escape(p["title"])}"><img class="pub-image" src="/site-assets/{PAPER_IMAGES[key]}" loading="lazy" alt="{escape(p["title"])}"></button>'
 
     return f'''<li class="publication" id="{key}" data-publication-type="{p["type"]}" data-lead="{str(lead).lower()}">
       <div class="pub-meta">{thumbnail}<span class="pub-venue">{venue}</span>{category}</div>
@@ -202,15 +203,16 @@ def home():
     labels = [
         ("Soluble αβ-tubulin", "tubulin-biogenesis", 7, 16, 245),
         ("Tubulin cofactors", "tubulin-biogenesis", 7, 758, 240),
-        ("KIF21B · flat", "kif21b-research", 180, 275, 158),
-        ("KIF21B · tilted", "kif21b-research", 756, 12, 190),
+        ("KIF21B", "kif21b-research", 180, 275, 105),
+        ("KIF21B", "kif21b-research", 756, 12, 105),
         ("MAP9", "map9-research", 881, 292, 115),
         ("KIF1A", "kif1a", 861, 157, 130),
     ]
-    centers = [(12.6,14,5),(33.6,79.8,9.1),(37.8,26,6),(56.2,9,6),(74.5,38.5,10),(77.4,29.3,7)]
+    layers = ["soluble", "tbc", "flat", "tilted", "map9", "kif1a"]
     hotspots = "".join(
-        f'<a href="/portfolio/#{target}" aria-label="{name}" style="--x:{cx}%;--y:{cy}%;--r:{radius}%;left:{x/10}%;top:{y/8.5:.2f}%;width:{w/10}%"></a>'
-        for (name, target, x, y, w), (cx,cy,radius) in zip(labels,centers)
+        f'<a href="/portfolio/#{target}" data-protein="{target}" aria-label="{name}" style="left:{x/10}%;top:{y/8.5:.2f}%;width:{w/10}%"></a>'
+        f'<img class="surface" src="/site-assets/mask-{layer}.png" alt="">'
+        for (name,target,x,y,w),layer in zip(labels,layers)
     )
     return f'''
     <section class="hero wrap" aria-labelledby="home-title">
@@ -226,10 +228,10 @@ def home():
       </div>
       <figure class="hero-art">
         <div class="molecule-view">
-          <button class="zoom" aria-label="Enlarge molecular illustration"><img fetchpriority="high" width="1850" height="1573" src="/site-assets/hero.webp" alt="Two MAP9 molecules, flat and tilted KIF21B tails and KIF1A motors on a microtubule beside soluble tubulin and its cofactors"></button>
-          {hotspots}<span class="focus-ring" aria-hidden="true"></span>
+          <button class="zoom" aria-label="Enlarge molecular illustration"><img fetchpriority="high" width="1850" height="1573" src="/site-assets/hero-kif21b.webp" alt="Two MAP9 molecules, flat and tilted KIF21B tails and KIF1A motors on a microtubule beside soluble tubulin and its cofactors"></button>
+          {hotspots}
         </div>
-        <figcaption>Select a protein label to explore the research or the image to enlarge it.</figcaption>
+
       </figure>
     </section>
       <aside class="profile-card wrap">
@@ -238,7 +240,7 @@ def home():
           <div class="text-links">{link("/about/", "About me")}{link("/cv/", "CV")}{link("mailto:" + EMAIL, "Get in touch")}</div>
         </div>
       </aside>
-    <dialog aria-label="Enlarged structure"><button type="button">Close ×</button><img alt=""><p></p></dialog>'''
+'''
 
 
 def research_links(p):
@@ -250,6 +252,8 @@ def research_links(p):
     if "related_research" in p:
         entries = "".join(f'<li>{link(url, label)} {escape(summary)}</li>' for label, url, summary in p["related_research"])
         related_research = f'<details class="project-follow-up"><summary>{escape(p["related_heading"])}</summary><ul class="project-links">{entries}</ul></details>'
+    if p["id"] == "map9-research":
+        related_research = f'<section class="project-follow-up"><h4>{escape(p["related_heading"])}</h4><ul class="project-links">{entries}</ul></section>'
     return f'<ul class="project-links">{sources}</ul>{related_research}'
 
 
@@ -338,6 +342,15 @@ def about():
     <section class="wrap lab-stories" aria-label="In the lab">
       <figure><img loading="lazy" width="1280" height="720" src="/site-assets/davis-lab.webp" alt="Jawdat Al-Bassam and Aryan Taheri pipetting together at UC Davis">
         <figcaption><a href="{next(n['url'] for n in NEWS if n['id']=='tubulin-cofactor-coverage')}">Studying tubulin assembly with Jawdat Al-Bassam at UC Davis</a><br>Photo by Joaquin Benitez, UC Davis</figcaption></figure>
+      <section class="berkeley-labs" aria-labelledby="lab-life">
+        <h2 id="lab-life">Lab life at Berkeley</h2>
+        <div class="lab-pair">
+          <figure><img loading="lazy" src="/site-assets/nogales-halloween.webp" alt="Members of the Nogales lab in Halloween costumes outdoors at Berkeley">
+            <figcaption>Nogales lab Halloween · 2025</figcaption></figure>
+          <figure><img loading="lazy" src="/site-assets/yildiz-dinner.webp" alt="The Yildiz lab gathered around a dinner table">
+            <figcaption>Yildiz lab dinner · 2026</figcaption></figure>
+        </div>
+      </section>
       <figure><h2>Inside Cal-Cryo</h2><iframe loading="lazy" title="Aryan Taheri introduces Cal-Cryo" src="https://www.youtube-nocookie.com/embed/tw_7I6tPRuM?start=5" allowfullscreen></iframe>
         <figcaption><a href="https://www.youtube.com/watch?v=tw_7I6tPRuM&amp;t=5s">My introduction to Cal-Cryo at UC Berkeley</a></figcaption></figure>
     </section>'''
@@ -355,7 +368,7 @@ def news_entry(item):
     research = " · ".join(link("/publications/#" + key, PUBLICATIONS[key]["venue"]) for key in item["papers"])
     image = ""
     if "feature_image" in item:
-        image = f'<img src="/site-assets/{item["feature_image"]}" alt="">'
+        image = f'<a class="news-art" href="{item["url"]}" aria-label="{escape(item["title"])}"><img src="/site-assets/{item["feature_image"]}" alt=""></a>'
         label += f", {calendar_date.year}"
     return f'''<li id="{item["id"]}" class="news-item" data-news-topic="{escape(item["topic"], quote=True)}">
       {image}<time datetime="{published}">{label}</time>
@@ -416,10 +429,15 @@ def talk_list(heading="h2", compact=False):
             title = link("/talks/#" + anchor, talk["title"])
         links = "".join(link(url, label) for label, url in talk["links"])
         detail = "" if compact else f'<p>{escape(talk["summary"])}</p><div class="text-links">{links}</div>'
+        photos = {"sfsu-2026": ("sfsu","Presenting the microtubule life cycle at San Francisco State University"), "ascb-2024": ("ascb24","Presenting MAP9 at Cell Bio 2024"), "ascb-2025": ("ascb25","Presenting EML structures at Cell Bio 2025")}
+        photo = ""
+        if not compact and anchor in photos:
+            name, description = photos[anchor]
+            photo = f'<button type="button" class="zoom talk-photo {name}" aria-label="Enlarge photo: {description}"><img src="/site-assets/{name}.webp" alt="{description}" loading="lazy"></button>'
         items.append(f'''<li class="timeline-item" id="{anchor}">
         <div class="talk-meta"><time datetime="{talk["date"]}">{talk["display_date"]}</time>
         <span class="category">{talk["type"]}</span></div>
-        <div><{heading}>{title}</{heading}><p class="talk-event">{escape(talk["event"])}</p>{detail}</div>
+        <div><{heading}>{title}</{heading}><p class="talk-event">{escape(talk["event"])}</p>{detail}</div>{photo}
         </li>''')
     return "".join(items)
 

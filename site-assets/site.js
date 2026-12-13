@@ -123,23 +123,40 @@ if (paperCarousel) {
 
 const viewer = document.querySelector('dialog');
 if (viewer) {
-  viewer.querySelector('button').onclick = () => viewer.close();
+  const figure = viewer.querySelector('img');
+  const magnify = viewer.querySelector('.magnify');
+  const viewport = viewer.querySelector('.viewport');
+  function scaleFigure(large) {
+    viewport.classList.toggle('large', large);
+    magnify.setAttribute('aria-pressed',String(large));
+    magnify.textContent = large ? 'Fit figure' : 'Zoom in';
+    viewport.scrollTo(0,0);
+  }
+  magnify.onclick = () => scaleFigure(!viewport.classList.contains('large'));
+  figure.onclick = magnify.onclick;
+  viewer.querySelector('.dismiss').onclick = () => viewer.close();
+  viewer.addEventListener('click', e => { if (e.target===viewer) viewer.close(); });
   for (const button of document.querySelectorAll('.zoom')) {
     button.onclick = () => {
       const source = button.querySelector('img');
-      viewer.querySelector('img').src = source.currentSrc || source.src;
+      figure.src = source.currentSrc || source.src;
+      figure.alt = source.alt;
       viewer.querySelector('p').textContent = source.alt;
+      scaleFigure(false);
       viewer.showModal();
     };
   }
 }
-const ring = document.querySelector('.focus-ring');
-if (ring) for (const a of document.querySelectorAll('.molecule-view a')) {
-  const select = () => {
-    ring.style.left = a.style.getPropertyValue('--x');
-    ring.style.top = a.style.getPropertyValue('--y');
-    ring.style.width = parseFloat(a.style.getPropertyValue('--r')) * 2 + '%';
-  };
-  a.addEventListener('mouseenter', select);
-  a.addEventListener('focus', select);
+const hero = document.querySelector('.molecule-view');
+if (hero) {
+  const art = hero.querySelector('button img');
+  for (const mask of hero.querySelectorAll('.surface')) {
+    const target = document.createElement('span');
+    target.className='highlight';
+    target.setAttribute('aria-hidden','true');
+    target.style.maskImage = 'url("'+mask.src+'")';
+    target.style.webkitMaskImage = target.style.maskImage;
+    target.style.backgroundImage = 'url("'+art.src+'")';
+    mask.replaceWith(target);
+  }
 }
