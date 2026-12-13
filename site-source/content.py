@@ -78,8 +78,9 @@ PUBLICATIONS = {
 RESEARCH = [
     {
         "id": "tubulin-biogenesis", "area": "Tubulin biogenesis", "title": "How cells assemble tubulin",
-        "intro": "Microtubules are built from αβ-tubulin dimers. I use cryo-EM and biochemistry to study how tubulin cofactors assemble and disassemble those building blocks.",
-        "detail": "Our structures capture αβ-tubulin inside a complex of TBCD, TBCE, and the GTPase Arl2. Structures along the cofactor cycle show how additional factors act on the interface between the two tubulin subunits.",
+        "question": "How are microtubule building blocks assembled?",
+        "intro": "Before a microtubule can grow, α- and β-tubulin must pair up. How do cells assemble these building blocks and take them apart again?",
+        "detail": "We used cryo-EM and biochemical reconstitution to capture tubulin cofactors at successive stages of this cycle. The structures show how the cofactors bring the two subunits together and help explain how mutations linked to neurodevelopmental disorders can disrupt assembly.",
         "image": "research/tubulin-cofactor-cycle.gif", "alt": "Animation of tubulin assembly and disassembly by tubulin cofactors",
         "still": "research/cofactor-movie-poster.webp",
         "credit": ("Tubulin cofactor cycle · Taheri et al. (Science Advances, 2026)", "https://doi.org/10.1126/sciadv.aee2303"),
@@ -94,12 +95,13 @@ RESEARCH = [
     },
     {
         "id": "microtubule-branching", "area": "Microtubule nucleation", "title": "How microtubules branch",
-        "intro": "New microtubules can grow as branches from existing ones. Augmin helps organize this process by recruiting the machinery that starts new microtubules.",
-        "detail": "Our cryo-EM structures reveal how eight plant augmin subunits form a fork-shaped complex and how NEDD1 binds inside that fork. The structures suggest how augmin and NEDD1 help anchor the nucleation machinery to an existing microtubule.",
+        "question": "How are microtubule networks organized?",
+        "intro": "Cells can rapidly expand a microtubule network by growing new branches from existing filaments. Augmin recruits the machinery that starts each branch.",
+        "detail": "Our cryo-EM structures show how eight plant augmin subunits form a fork, how two complexes associate, and where NEDD1 binds inside the fork. Together, these structures suggest how augmin anchors the branching machinery to a microtubule.",
         "image": "research/augmin-figure-8a-clean.webp",
         "alt": "Structural models comparing how plant augmin, with and without NEDD1, and kinetochore proteins NDC80–Nuf2 engage the microtubule lattice.",
         "credit": ("Plant augmin on the microtubule · Ashaduzzaman, Taheri et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-66332-4"),
-        "papers": ["augmin"], "show_on_home": False,
+        "papers": ["augmin"],
         "related_heading": "Augmin related research",
         "related_research": (
             ("Travis et al. (Nature Communications, 2025)", "https://doi.org/10.1038/s41467-025-64650-1",
@@ -113,14 +115,16 @@ RESEARCH = [
         ),
     },
     {
-        "id": "tubulin-code", "area": "Microtubule regulation", "title": "How proteins read the tubulin code",
-        "intro": "Chemical modifications change the surface of a microtubule. I study how EML proteins recognize these changes and how that recognition affects microtubule dynamics.",
-        "detail": "My doctoral work combines cryo-EM and reconstituted microtubule dynamics to ask how EML proteins recognize the α-tubulin tail and distinguish between lattice states.",
+        "id": "tubulin-code", "area": "Microtubule dynamics", "title": "How proteins read the tubulin code",
+        "question": "How do proteins recognize and remodel microtubules?",
+        "intro": "Chemical modifications give otherwise similar microtubules distinct molecular signatures. How do proteins read these signals and change the way microtubules grow and shrink?",
+        "detail": "We combine cryo-EM with measurements of microtubule dynamics to investigate how EML proteins recognize the modified tail of α-tubulin and distinguish between soluble tubulin and the microtubule lattice.",
         "papers": [], "talk": ("Cell Bio 2025 talk summary", "/talks/#ascb-2025"),
     },
     {
         "id": "intracellular-transport", "area": "Intracellular transport", "title": "How microtubule motors are regulated",
-        "intro": "Microtubules are tracks for kinesin and dynein. I study how proteins on the lattice shape motor movement and how kinesin tails engage the track.",
+        "question": "How are molecular motors regulated?",
+        "intro": "Kinesin and dynein transport cargo along microtubules. We study how motor tails, proteins bound to the track, and cargo adaptors control where and how these motors move.",
         "sections": [
             {
                 "id": "kif21b-research",
@@ -241,6 +245,7 @@ CORRESPONDING_AUTHORS = {
 NEWS = [
     {
         "id": "map9-news-and-views",
+        "feature_image": "research/map9-figure-1ef.webp",
         "date": "2026-11-27",
         "topic": "MAP9",
         "kind": "News & Views",
@@ -252,6 +257,7 @@ NEWS = [
     },
     {
         "id": "cryosparc-tubulin-assembly",
+        "feature_image": "research/cofactor-cycle-figures-1c-1d.webp",
         "date": "2026-07-30",
         "topic": "Tubulin cofactors",
         "kind": "Research feature",
@@ -274,6 +280,7 @@ NEWS = [
     },
     {
         "id": "tubulin-cofactor-coverage",
+        "feature_image": "research/cofactor-biogenesis-figures-1b-3b-no-angles.webp",
         "date": "2026-05-08",
         "topic": "Tubulin cofactors",
         "kind": "University feature",
@@ -290,8 +297,8 @@ NEWS = [
             ("EurekAlert! · Video", "https://www.eurekalert.org/multimedia/1129353"),
             ("Medical Xpress", "https://medicalxpress.com/news/2026-05-children-rare-debilitating-brain-diseases.html"),
             ("News-Medical", "https://www.news-medical.net/news/20260508/Scientists-uncover-cellular-mechanism-behind-rare-childhood-brain-disorders.aspx"),
-            ("Mirage News · Rare Brain Diseases Linked to Protein Complex Mutations", "https://www.miragenews.com/rare-brain-diseases-linked-to-protein-complex-1670371/"),
-            ("Mirage News · Root Cause of Severe Child Brain Diseases Found", "https://www.miragenews.com/root-cause-of-severe-child-brain-diseases-found-1671124/"),
+            ("Mirage News · May 9", "https://www.miragenews.com/rare-brain-diseases-linked-to-protein-complex-1670371/"),
+            ("Mirage News · May 12", "https://www.miragenews.com/root-cause-of-severe-child-brain-diseases-found-1671124/"),
             ("Scientific Frontline", "https://www.sflorg.com/2026/05/mbio05102601.html"),
         ],
     },

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STYLE_VERSION = sha256((ROOT / "site-assets/site.css").read_bytes()).hexdigest()[:12]
 SCRIPT_VERSION = sha256((ROOT / "site-assets/site.js").read_bytes()).hexdigest()[:12]
 DOMAIN = "https://aryan-taheri.com"
-NAV = {"Home": "/", "Research": "/portfolio/", "Publications": "/publications/", "Talks": "/talks/", "News": "/news/", "CV": "/cv/"}
+NAV = {"Home": "/", "Research": "/portfolio/", "Publications": "/publications/", "Talks": "/talks/", "News": "/news/", "About": "/about/", "CV": "/cv/"}
 NAME = "Aryan Taheri"
 AUTHOR_LEGEND = '<p class="author-legend">† Co-first author (equal contribution) · * Corresponding author</p>'
 
@@ -110,6 +110,14 @@ def paper_link(paper):
     return f'https://doi.org/{paper["doi"]}'
 
 
+PAPER_IMAGES = {
+    **{item["paper"]: item["image"] for item in FEATURED_PAPERS},
+    "dynein-numa": "research/dynein-dynactin-numa-figure-2b.webp",
+    "lattice-spacing": "microtubule-lattice.webp",
+    "numa-spindle": "microtubule.webp",
+}
+
+
 def pub_row(key, compact=False):
     p = PUBLICATIONS[key]
     venue = f'{p["venue"]} · {p["year"]}'
@@ -118,9 +126,15 @@ def pub_row(key, compact=False):
         return f'''<li class="pub-brief"><span class="pub-venue">{venue}</span>
           <h3>{link(paper_link(p), p["title"])}</h3>{category}</li>'''
     authors = annotated_byline(key)
-    return f'''<li class="publication" id="{key}" data-publication-type="{p["type"]}">
-      <div class="pub-meta"><span class="pub-venue">{venue}</span>{category}</div>
-      <div><h2>{link(paper_link(p), p["title"])}</h2>
+    names = re.split(r", (?:and )?| and ", p["authors"])
+    lead = names.index(NAME) in CO_FIRST_AUTHORS.get(key, (0,))
+    thumbnail = ""
+    if key in PAPER_IMAGES:
+        thumbnail = f'<img class="pub-image" src="/site-assets/{PAPER_IMAGES[key]}" loading="lazy" alt="">'
+
+    return f'''<li class="publication" id="{key}" data-publication-type="{p["type"]}" data-lead="{str(lead).lower()}">
+      <div class="pub-meta">{thumbnail}<span class="pub-venue">{venue}</span>{category}</div>
+      <div><h3>{link(paper_link(p), p["title"])}</h3>
       <p class="authors">{authors}</p><p>{escape(p["summary"])}</p></div>
     </li>'''
 
@@ -146,26 +160,32 @@ def home_paper_carousel():
             <span class="sr-only" id="featured-paper-{index}" data-paper-title>{escape(paper["title"])}</span>
           </a>
         </div>''')
+    dots = "".join(
+        f'<button type="button" aria-label="Show {escape(PUBLICATIONS[item["paper"]]["title"], quote=True)}" aria-pressed="{str(i == 0).lower()}"></button>'
+        for i, item in enumerate(FEATURED_PAPERS)
+    )
     return f'''<section class="paper-carousel" data-paper-carousel aria-label="Featured publications"
              aria-roledescription="carousel">
         <button class="paper-carousel-toggle" type="button" data-paper-toggle hidden>Pause rotation</button>
         <div class="paper-deck" data-paper-deck>{"".join(slides)}</div>
+        <div class="paper-dots" hidden>{dots}</div>
       </section>'''
 
 
 def home():
     cards = "".join(f'''<article class="theme">
       <p class="eyebrow">{p["area"]}</p>
-      <h3>{link("/portfolio/#" + p["id"], p["title"])}</h3>
+      <h3>{link("/portfolio/#" + p["id"], p["question"])}</h3>
       <p>{p["intro"]}</p>
-    </article>''' for p in RESEARCH if p.get("show_on_home", True))
+    </article>''' for p in RESEARCH)
     recent = "".join(pub_row(key, compact=True) for key in ("map9", "kif21b", "cycle"))
     return f'''
     <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
-        <p class="eyebrow hero-role"><span></span> Structural biologist · UC Berkeley</p>
-        <h1 id="home-title">The molecular<br class="hero-break"> <em>microtubule</em> ecosystem</h1>
-        <p class="lede">I use cryo-EM, biochemistry, and single-molecule assays to understand how cells build microtubules, how proteins recognize different states of the lattice, and how those states shape intracellular transport.</p>
+        <p class="eyebrow hero-role"><span></span> Aryan Taheri · Structural biologist · UC Berkeley</p>
+        <h1 id="home-title">The molecular logic of<br class="hero-break"> <em>microtubule</em> regulation</h1>
+        <p class="lede">Microtubules organize cells, support intracellular transport, and guide cell division. I study how cells build these dynamic polymers, tune their properties, and regulate the motors that travel along them.</p>
+        <p class="approach">I combine cryo-electron microscopy, biochemical reconstitution, and single-molecule imaging to see how these processes work at the molecular level.</p>
         <div class="hero-actions">
           {link("/portfolio/", "Explore research", "button primary")}
           {link("/publications/", "View publications", "button secondary")}
@@ -173,6 +193,12 @@ def home():
       </div>
       {home_paper_carousel()}
     </section>
+      <aside class="profile-card wrap">
+        <img src="/site-assets/aryan-taheri.webp" width="700" height="875" loading="lazy" decoding="async" alt="Portrait of Aryan Taheri">
+        <div><h2>{NAME}</h2><p>PhD candidate in the Nogales and Yildiz labs at UC Berkeley. NSF Graduate Research Fellow.</p>
+          <div class="text-links">{link("/about/", "About me")}{link("/cv/", "CV")}{link("mailto:" + EMAIL, "Get in touch")}</div>
+        </div>
+      </aside>
     <section class="theme-band">
       <div class="wrap">
         <div class="section-heading"><h2>Research</h2>{link("/portfolio/", "All research", "quiet-link")}</div>
@@ -184,12 +210,7 @@ def home():
         <div class="section-heading"><h2>Selected publications</h2>{link("/publications/", "All publications", "quiet-link")}</div>
         <ul class="pub-list">{recent}</ul>
       </div>
-      <aside class="profile-card">
-        <img src="/site-assets/aryan-taheri.webp" width="700" height="875" loading="lazy" decoding="async" alt="Portrait of Aryan Taheri">
-        <div><h2>{NAME}</h2><p>PhD candidate in the Nogales and Yildiz labs at UC Berkeley. NSF Graduate Research Fellow.</p>
-          <div class="text-links">{link("/cv/", "CV")}{link("mailto:" + EMAIL, "Get in touch")}</div>
-        </div>
-      </aside>
+
     </section>'''
 
 
@@ -231,29 +252,54 @@ def research():
           {research_links(p)}</div>
         </article>''')
     return (
-        intro("", "Research", "I combine cryo-electron microscopy, biochemistry, and single-molecule assays to study how cells assemble tubulin, build microtubule networks, and regulate transport along them.")
+        intro("", "Research", "Microtubules share a remarkably conserved building block, yet they form networks with distinct architectures, dynamics, and functions. How do cells generate this diversity?")
+        + '<p class="wrap research-scope">I study microtubules throughout their life cycle, from the assembly of individual tubulin dimers to the movement of motors along the lattice.</p>'
+        + '<nav class="wrap research-nav" aria-label="Research topics">'
+        + "".join(link("#" + p["id"], p["area"]) for p in RESEARCH)
+        + "</nav>"
         + f'<div class="wrap projects">{"".join(sections)}</div>'
     )
 
 
 def publications():
+    years = {}
+    for key, paper in PUBLICATIONS.items():
+        years.setdefault(paper["year"], []).append(pub_row(key))
+    archive = "".join(
+        f'<section class="pub-year"><h2>{year}</h2><ol class="pub-list">{"".join(years[year])}</ol></section>'
+        for year in sorted(years, reverse=True)
+    )
     filters = "".join(
         f'<button type="button" data-filter="{kind}" aria-pressed="{str(kind == "All").lower()}">{label}</button>'
-        for kind, label in (("All", "All"), ("Article", "Articles"), ("Preprint", "Preprints"), ("Commentary", "Commentary"))
+        for kind, label in (("All", "All"), ("Article", "Articles"), ("Preprint", "Preprints"), ("Commentary", "Commentary"), ("Lead", "First and co-first author"))
     )
     return (
         intro("", "Publications", "Research articles, preprints, and commentary on tubulin, microtubules, and molecular motors.",
               f'<div class="text-links">{profile_links(("Google Scholar", "ORCID"))}</div>')
         + f'''<div class="wrap body-width section-end">
           <div class="publication-controls" data-publication-filter hidden>
-            <div class="filters" role="group" aria-label="Filter by publication type">{filters}</div>
+            <div class="filters" role="group" aria-label="Filter publications">{filters}</div>
             <p class="result-count" data-publication-count role="status">{len(PUBLICATIONS)} publications</p>
           </div>
           {AUTHOR_LEGEND}
-          <ol class="pub-list">{"".join(pub_row(key) for key in PUBLICATIONS)}</ol>
+          {archive}
         </div>'''
     )
 
+
+
+def about():
+    return f'''<section class="wrap about">
+      <img src="/site-assets/aryan-taheri.webp" width="700" height="875" alt="Portrait of Aryan Taheri">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>Aryan Taheri</h1>
+        <p>I’m a PhD candidate in Molecular and Cell Biology at UC Berkeley, where I work with Eva Nogales and Ahmet Yildiz as an NSF Graduate Research Fellow.</p>
+        <p>My interest in the cytoskeleton began at UC Davis, where I worked with Jawdat Al-Bassam to understand how cells assemble tubulin, the building block of microtubules.</p>
+        <p>At Berkeley, I began asking how proteins change the way microtubules grow and shrink, and how they control the motors that travel along them. I’m particularly interested in how molecular interactions give rise to the organization of the cytoskeleton inside cells.</p>
+        <div class="text-links">{link("/portfolio/", "Research")}{link("/cv/", "CV")}{link("mailto:" + EMAIL, "Get in touch")}</div>
+      </div>
+    </section>'''
 
 
 def news_entry(item):
@@ -263,11 +309,15 @@ def news_entry(item):
     label = f"{calendar_date:%B} {calendar_date.day}" if full_date else f"{calendar_date:%B}"
     more = ""
     if item.get("more"):
-        links = "".join(f'<li>{link(url, label)}</li>' for label, url in item["more"])
-        more = f'<details class="news-sources"><summary>More sources</summary><ul>{links}</ul></details>'
+        links = " · ".join(link(url, label) for label, url in item["more"])
+        more = f'<p class="news-sources">Also covered by {links}</p>'
     research = " · ".join(link("/publications/#" + key, PUBLICATIONS[key]["venue"]) for key in item["papers"])
+    image = ""
+    if "feature_image" in item:
+        image = f'<img src="/site-assets/{item["feature_image"]}" alt="">'
+        label += f", {calendar_date.year}"
     return f'''<li id="{item["id"]}" class="news-item" data-news-topic="{escape(item["topic"], quote=True)}">
-      <time datetime="{published}">{label}</time>
+      {image}<time datetime="{published}">{label}</time>
       <article>
         <p class="news-meta"><strong>{escape(item["outlet"])}</strong> · {escape(item["kind"])} · {escape(item["topic"])}</p>
         <h3>{link(item["url"], item["title"])}</h3>
@@ -279,7 +329,11 @@ def news_entry(item):
 
 def news():
     years = {}
+    featured = []
     for item in sorted(NEWS, key=lambda item: item["date"], reverse=True):
+        if "feature_image" in item:
+            featured.append(news_entry(item))
+            continue
         years.setdefault(item["date"][:4], []).append(item)
     sections = []
     year_links = []
@@ -291,7 +345,7 @@ def news():
         </section>''')
 
     topics = "".join(f'<option>{escape(topic)}</option>' for topic in sorted({item["topic"] for item in NEWS}))
-    return (intro("", "News &amp; coverage", "Press coverage, journal commentary, and research announcements.")
+    return (intro("", "Research highlights &amp; coverage", "Press coverage, journal commentary, and research announcements.")
             + f'''<div class="wrap body-width section-end">
           <div class="news-toolbar">
             <nav class="news-jump" aria-label="Jump to a year">
@@ -303,6 +357,11 @@ def news():
               <span class="news-result-count" role="status" data-news-count></span>
             </div>
           </div>
+          <section class="featured-news" data-news-year>
+            <h2>Featured coverage</h2>
+            <ul class="news-entries" role="list">{"".join(featured)}</ul>
+          </section>
+          <h2 id="additional-news">Additional coverage</h2>
           {"".join(sections)}
         </div>''')
 
@@ -409,11 +468,12 @@ if __name__ == "__main__":
         ("Publications", "publications/index.html", "Selected peer-reviewed articles, preprints, and commentary by Aryan Taheri.", publications),
         ("Talks", "talks/index.html", "Selected invited seminars and conference talks by Aryan Taheri.", talks),
         ("News", "news/index.html", "Coverage and commentary on research by Aryan Taheri and collaborators.", news),
+        ("About", "about/index.html", "Aryan Taheri’s research and training at UC Davis and UC Berkeley.", about),
         ("CV", "cv/index.html", "Academic CV for Aryan Taheri, PhD candidate and NSF Graduate Research Fellow at UC Berkeley.", cv),
     ]
     for title, path, description, render in renderers:
         write(path, page(title, NAV[title], description, render()))
-    for path, target in {"about/index.html": "/", "about.html": "/", "research/index.html": "/portfolio/", "cv-json/index.html": "/cv/"}.items():
+    for path, target in {"about.html": "/about/", "research/index.html": "/portfolio/", "cv-json/index.html": "/cv/"}.items():
         redirect(path, target)
     write("404.html", page("Page not found", "/404.html", "The requested page could not be found.",
                           intro("", "Page not found", "The page may have moved.", link("/", "Back to home", "button primary")), noindex=True))
