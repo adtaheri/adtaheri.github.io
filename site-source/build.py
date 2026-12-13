@@ -113,8 +113,9 @@ def paper_link(paper):
 PAPER_IMAGES = {
     **{item["paper"]: item["image"] for item in FEATURED_PAPERS},
     "dynein-numa": "research/dynein-dynactin-numa-figure-2b.webp",
-    "lattice-spacing": "microtubule-lattice.webp",
-    "numa-spindle": "microtubule.webp",
+    "lattice-spacing": "research/lattice-spacing-6c.webp",
+    "numa-spindle": "research/numa-spindle.webp",
+    "paclitaxel": "research/paclitaxel-fig1.webp",
 }
 
 
@@ -183,7 +184,7 @@ def home():
     <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow hero-role"><span></span> Aryan Taheri · Structural biologist · UC Berkeley</p>
-        <h1 id="home-title">The molecular logic of<br class="hero-break"> <em>microtubule</em> regulation</h1>
+        <h1 id="home-title">The molecular logic&nbsp;of <em>microtubule</em> regulation</h1>
         <p class="lede">Microtubules organize cells, support intracellular transport, and guide cell division. I study how cells build these dynamic polymers, tune their properties, and regulate the motors that travel along them.</p>
         <p class="approach">I combine cryo-electron microscopy, biochemical reconstitution, and single-molecule imaging to see how these processes work at the molecular level.</p>
         <div class="hero-actions">
