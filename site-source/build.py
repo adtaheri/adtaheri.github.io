@@ -218,7 +218,7 @@ def home():
     <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow hero-role"><span></span> Aryan Taheri · Structural biologist · UC Berkeley</p>
-        <h1 id="home-title">The molecular logic&nbsp;of <em>microtubule</em> regulation</h1>
+        <h1 id="home-title">The molecular basis&nbsp;of <em>microtubule</em> regulation</h1>
         <p class="lede">I study how cells build and remodel microtubules, and how molecular motors navigate the tracks they form.</p>
         <p class="approach">I combine cryo-EM, biochemical reconstitution, and single-molecule imaging to connect molecular structure with mechanism.</p>
         <div class="hero-actions">
@@ -262,6 +262,15 @@ def stage(key,views,legend=''):
   controls+=f'<button type="button" aria-pressed="{str(on).lower()}" data-choice="{i}">{title}</button>'
   image=f'<img src="/site-assets/{file}" alt="{escape(caption)}">'
   if still:image=f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{still[0]}">{image}</picture>'
+  if key=='map' and i==2:
+   panels+=f'<figure data-slide="2" hidden><video controls playsinline muted preload="none" poster="/site-assets/map9-poster.webp" aria-label="{caption}" src="/site-assets/{file}"></video><figcaption>{caption}</figcaption></figure>'
+   continue
+  if key=='map' and i==1:
+   pairs=[('Ile424','His171','3.61'),('Val428','Pro172','3.63'),('Glu431','Leu173','3.59'),('Lys435','Pro172','3.60')]
+   caption='<div class="contact-list"><div><b>MAP9</b><b>KIF1A</b><b>Distance</b></div>'+''.join(f'<button type="button" data-view="pair-{n}" aria-pressed="{str(n==0).lower()}"><span>{a}</span><span>{b}</span><span>{r} Å</span></button>' for n,(a,b,r) in enumerate(pairs))+'</div>Closest heavy atoms in the model · each pair shown in its own view'
+  if key=='branch' and i==1:
+   chains=zip('BCEFGHI',['AUG2','AUG3','AUG5','AUG6','AUG7','AUG8','NEDD1'],'38858a 5573bc a86799 75ac7a 9a83ca b75a47 e9a328'.split())
+   caption+=' · <a href="https://www.rcsb.org/structure/9PZM">PDB 9PZM</a><div class="legend">'+''.join(f'<button type="button" data-view="fork-{k}" aria-pressed="false"><i style="background:#{col}"></i>{name}</button>' for k,name,col in chains)+'</div>'
   panels+=f'''<figure data-slide="{i}" {'' if on else 'hidden'}><button class="zoom" aria-label="Enlarge {escape(title)}">{image}<span aria-hidden="true">⤢</span></button><figcaption>{caption}</figcaption></figure>'''
  if len(views)<2:controls=''
  return f'''<div class="exhibit {key}"><div class="canvas">{panels}</div><div class="chooser">{controls}</div>{legend}</div>'''
@@ -271,10 +280,10 @@ def research():
     tub=legend([('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])
     tbc=stage('tbc',[('Morph','tbc-morph.webp','Human and yeast cofactor complexes · illustrative morph','aligned-tbcc.webp'),('β capture','aligned-beta.webp','Human TBC-DEG bound to β-tubulin'),('Dimer','aligned-dimer.webp','Yeast TBC-DEG holding an αβ-tubulin dimer'),('TBCC','aligned-tbcc.webp','TBCC engages the yeast cofactor complex')],legend([('TBCD','red','a54c5d'),('TBCE','gold','dfaa41'),('Arl2','teal','399c98'),('TBCC','coral','df806b')]))
     eml=stage('code',[('Lattice','lattice.webp','A section of the GDP microtubule lattice','lattice-still.webp'),('Tyrosinated','tyr.svg','Schematic · tyrosine at the end of the α-tubulin tail'),('Detyrosinated','detyr.svg','Schematic · removing tyrosine exposes glutamate')],tub)
-    branch=stage('branch',[('Augmin','augmin.webp','Dimer of the lower region of plant augmin','augmin-still.webp'),('Branch site','branch.svg','Schematic of branching nucleation · not to scale'),('Binding models','research/augmin-figure-8a-clean.webp','Plant augmin binding models · Ashaduzzaman, Taheri et al., 2025')])
+    branch=stage('branch',[('Augmin','augmin.webp','Dimer of the lower region of plant augmin','augmin-still.webp'),('NEDD1 fork','fork-0.webp','Plant augmin fork bound to the WD domain of NEDD1'),('Binding models','research/augmin-figure-8a-clean.webp','Plant augmin binding models · Ashaduzzaman, Taheri et al., 2025')])
     motors=[
      stage('kinesin',[('Morph','kif-morph.webp','KIF21B tail · interpolated between two cryo-EM structures','KIF21B-flat.webp'),('Flat','KIF21B-flat.webp','Flat conformation of the KIF21B tail'),('Tilted','KIF21B-tilted.webp','Tilted conformation of the KIF21B tail')],legend([('KIF21B','violet','9673b7'),('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])),
-     stage('map',[('Track','transport.webp','MAP9 and KIF1A · composite model with five repeats per MAP9 molecule'),('Interface','interface.webp','KIF1A at the MAP9–microtubule interface'),('Rotation','map9.gif','Five MAP9 repeats span neighboring protofilaments','map9-still.webp')],legend([('MAP9','navy','284799'),('KIF1A','gold','db9925')])),
+     stage('map',[('Track','transport.webp','MAP9 and KIF1A · composite model with five repeats per MAP9 molecule'),('Interface','pair-0.webp','MAP9 Ile424 and KIF1A His171 · 3.61 Å'),('Walkthrough','map9-walkthrough.mp4','MAP9 spans five neighboring protofilaments. Repeats 1–2 are from cryo-EM and 3–5 are modeled.')],legend([('MAP9','navy','284799'),('KIF1A','gold','db9925')])),
      stage('numa',[('NuMA','research/dynein-dynactin-numa-figure-2b.webp','Dynein–dynactin–NuMA · Aslan, d’Amico, Cho et al., 2026')])]
     def chapter(i,title,media,text):
      p=RESEARCH[i]
@@ -291,7 +300,7 @@ def research():
      panels+=f'''<section role="tabpanel" id="{key}" aria-labelledby="tab{i}" {'' if i==0 else 'hidden'}><div class="spread"><div class="words"><div class="tag">{s['protein']}</div><h3>{title}</h3><div class="story"><p>{text}</p></div>{cites(s)}</div>{view}</div>{related(s)}</section>'''
     nav=''.join(f'<a class="p{i}" href="#{p["id"]}"><span>0{i+1}</span>{name}</a>' for i,(p,name) in enumerate(zip(RESEARCH,['Biogenesis','Dynamics','Transport','Networking'])))
     dots=''.join(f'<img class="d{n}" src="/site-assets/d{n}.png" alt="">' for n in range(1,7))
-    body=f'''<div class="atlas"><header class="overture"><div class="wrap"><div class="opening"><div class="tag">Research</div><h1>The life of a<br><em>microtubule</em></h1><p>I study how cells assemble tubulin, change the properties of microtubules, and direct traffic along them.</p></div><div class="scene">{dots}<img class="shaft" src="/site-assets/bare.webp" alt="Soluble tubulin dimers and a hollow microtubule"></div></div></header>
+    body=f'''<div class="atlas"><header class="overture"><div class="wrap"><div class="opening"><div class="tag">Research</div><h1>The life cycle of a<br><em>microtubule</em></h1><p>I study how cells assemble tubulin, change the properties of microtubules, and direct traffic along them.</p></div><div class="scene">{dots}<img class="shaft" src="/site-assets/bare.webp" alt="Soluble tubulin dimers and a hollow microtubule"></div></div></header>
     <nav aria-label="Research topics" class="index"><div class="wrap">{nav}</div></nav>'''
     body+=chapter(0,'How do cells assemble <em>tubulin?</em>',tbc,'''<p>Every microtubule starts with a pair of proteins. How does a cell bring α- and β-tubulin together, and how does it take them apart again?</p><p>We captured tubulin cofactors at successive stages of this cycle. Our cryo-EM structures show how a cage of cofactors holds β-tubulin and accommodates its α-tubulin partner.</p>''')
     body+=chapter(1,'How do proteins read the <em>tubulin code?</em>',eml,'''<p>Removing a single tyrosine from the tail of α-tubulin changes the signal displayed on a microtubule’s surface.</p><p>I study how EML proteins recognize this signal and distinguish free tubulin from the assembled lattice. By pairing cryo-EM with measurements of growth and shortening, I ask how recognition changes microtubule dynamics.</p>''')
