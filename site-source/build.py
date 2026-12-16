@@ -262,12 +262,9 @@ def stage(key,views,legend=''):
   controls+=f'<button type="button" aria-pressed="{str(on).lower()}" data-choice="{i}">{title}</button>'
   image=f'<img src="/site-assets/{file}" alt="{escape(caption)}">'
   if still:image=f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{still[0]}">{image}</picture>'
-  if key=='map' and i==2:
-   panels+=f'<figure data-slide="2" hidden><video controls playsinline muted preload="none" poster="/site-assets/map9-poster.webp" aria-label="{caption}" src="/site-assets/{file}"></video><figcaption>{caption}</figcaption></figure>'
-   continue
   if key=='map' and i==1:
-   pairs=[('Ile424','His171','3.61'),('Val428','Pro172','3.63'),('Glu431','Leu173','3.59'),('Lys435','Pro172','3.60')]
-   caption='<div class="contact-list"><div><b>MAP9</b><b>KIF1A</b><b>Distance</b></div>'+''.join(f'<button type="button" data-view="pair-{n}" aria-pressed="{str(n==0).lower()}"><span>{a}</span><span>{b}</span><span>{r} Å</span></button>' for n,(a,b,r) in enumerate(pairs))+'</div>Closest heavy atoms in the model · each pair shown in its own view'
+   panels+=f'<figure data-slide="1" hidden><video controls playsinline muted loop preload="none" poster="/site-assets/map9-poster.webp?v=greek" aria-label="{caption}" src="/site-assets/{file}"></video><figcaption>{caption}</figcaption></figure>'
+   continue
   if key=='branch' and i==1:
    chains=zip('BCEFGHI',['AUG2','AUG3','AUG5','AUG6','AUG7','AUG8','NEDD1'],'38858a 5573bc a86799 75ac7a 9a83ca b75a47 e9a328'.split())
    caption+=' · <a href="https://www.rcsb.org/structure/9PZM">PDB 9PZM</a><div class="legend">'+''.join(f'<button type="button" data-view="fork-{k}" aria-pressed="false"><i style="background:#{col}"></i>{name}</button>' for k,name,col in chains)+'</div>'
@@ -280,10 +277,10 @@ def research():
     tub=legend([('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])
     tbc=stage('tbc',[('Morph','tbc-morph.webp','Human and yeast cofactor complexes · illustrative morph','aligned-tbcc.webp'),('β capture','aligned-beta.webp','Human TBC-DEG bound to β-tubulin'),('Dimer','aligned-dimer.webp','Yeast TBC-DEG holding an αβ-tubulin dimer'),('TBCC','aligned-tbcc.webp','TBCC engages the yeast cofactor complex')],legend([('TBCD','red','a54c5d'),('TBCE','gold','dfaa41'),('Arl2','teal','399c98'),('TBCC','coral','df806b')]))
     eml=stage('code',[('Lattice','lattice.webp','A section of the GDP microtubule lattice','lattice-still.webp'),('Tyrosinated','tyr.svg','Schematic · tyrosine at the end of the α-tubulin tail'),('Detyrosinated','detyr.svg','Schematic · removing tyrosine exposes glutamate')],tub)
-    branch=stage('branch',[('Augmin','augmin.webp','Dimer of the lower region of plant augmin','augmin-still.webp'),('NEDD1 fork','fork-0.webp','Plant augmin fork bound to the WD domain of NEDD1'),('Binding models','research/augmin-figure-8a-clean.webp','Plant augmin binding models · Ashaduzzaman, Taheri et al., 2025')])
+    branch=stage('branch',[('Augmin','augmin.webp','Dimer of the lower region of plant augmin','augmin-still.webp'),('NEDD1 fork','fork-0.webp?v=up','Plant augmin fork bound to the WD domain of NEDD1'),('Binding models','research/augmin-figure-8a-clean.webp','Plant augmin binding models · Ashaduzzaman, Taheri et al., 2025')])
     motors=[
      stage('kinesin',[('Morph','kif-morph.webp','KIF21B tail · interpolated between two cryo-EM structures','KIF21B-flat.webp'),('Flat','KIF21B-flat.webp','Flat conformation of the KIF21B tail'),('Tilted','KIF21B-tilted.webp','Tilted conformation of the KIF21B tail')],legend([('KIF21B','violet','9673b7'),('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])),
-     stage('map',[('Track','transport.webp','MAP9 and KIF1A · composite model with five repeats per MAP9 molecule'),('Interface','pair-0.webp','MAP9 Ile424 and KIF1A His171 · 3.61 Å'),('Walkthrough','map9-walkthrough.mp4','MAP9 spans five neighboring protofilaments. Repeats 1–2 are from cryo-EM and 3–5 are modeled.')],legend([('MAP9','navy','284799'),('KIF1A','gold','db9925')])),
+     stage('map',[('Track','transport.webp','MAP9 and KIF1A · composite model with five repeats per MAP9 molecule'),('Walkthrough','map9-walkthrough.mp4?v=sticks-blue','Five MAP9 repeats span five protofilaments. The final views show R1 and R2 contacting β-tubulin Phe389 and Glu412. R3–R5 are illustrated using R2 geometry.'),('Interface','loop8.webp','KIF1A loop 8 (gold) and MAP9 R1 (blue)')],legend([('MAP9','navy','284799'),('KIF1A','gold','db9925')])),
      stage('numa',[('NuMA','research/dynein-dynactin-numa-figure-2b.webp','Dynein–dynactin–NuMA · Aslan, d’Amico, Cho et al., 2026')])]
     def chapter(i,title,media,text):
      p=RESEARCH[i]

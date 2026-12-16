@@ -166,12 +166,19 @@ if (document.querySelector('.atlas')) {
  const chapters=[...document.querySelectorAll('.atlas .part')];
  const jump=[...document.querySelectorAll('.index a')];
  const panel=b=>document.getElementById(b.getAttribute('aria-controls'));
+ function syncWalkthrough(container){
+  const video=container.querySelector('video');
+  if(!video)return;
+  if(video.closest('[hidden]')){video.pause();return}
+  video.muted=true;
+  video.play().catch(()=>{video.controls=true});
+ }
  function select(index,user=false){
   tabs.forEach((b,i)=>{
    b.setAttribute('aria-selected',i===index);
    b.tabIndex=i===index?0:-1;
    panel(b).hidden=i!==index;
-   if(i!==index)panel(b).querySelector('video')?.pause();
+   syncWalkthrough(panel(b));
   });
   if(user)history.replaceState(null,'','#'+panel(tabs[index]).id);
  }
@@ -302,12 +309,13 @@ if (document.querySelector('.atlas')) {
    b.onclick=()=>{locked=locked===b.dataset.hue?null:b.dataset.hue;keys.forEach(k=>k.setAttribute('aria-pressed',k.dataset.hue===locked));highlight(locked)};
   });
   controls.forEach((button,i)=>button.onclick=()=>{
-   group.querySelector('video')?.pause();
+
    locked=null;highlight(null);current=i;
    if(keys.length===4)keys[3].hidden=i===1||i===2;
    keys.forEach(b=>b.setAttribute('aria-pressed',false));
    controls.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
    figures.forEach((f,n)=>f.hidden=n!==i);
+   syncWalkthrough(group);
    if(keys.length)group.querySelector('.legend').hidden=(group.classList.contains('code')&&i>0)||(group.classList.contains('map')&&i>0);
   });
  }
@@ -334,10 +342,9 @@ for(const fig of document.querySelectorAll('figure:has([data-view])')){
  const img=fig.querySelector('img'), original=img.alt;
  const buttons=fig.querySelectorAll('[data-view]');
  for(const b of buttons)b.onclick=()=>{
-  const reset=b.dataset.view.startsWith('fork') && b.getAttribute('aria-pressed')==='true';
+  const reset=b.getAttribute('aria-pressed')==='true';
   buttons.forEach(el=>el.setAttribute('aria-pressed',el===b&&!reset));
-  img.src='/site-assets/'+(reset?'fork-0':b.dataset.view)+'.webp';
-  img.alt=reset?original:b.dataset.view.startsWith('fork')?original+' · '+b.textContent+' highlighted':
-   'MAP9 '+b.children[0].textContent+' and KIF1A '+b.children[1].textContent+' · '+b.children[2].textContent;
+  img.src='/site-assets/'+(reset?'fork-0':b.dataset.view)+'.webp?v=up';
+  img.alt=reset?original:original+' · '+b.textContent+' highlighted';
  };
 }
