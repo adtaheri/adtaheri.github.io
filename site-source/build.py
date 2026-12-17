@@ -261,7 +261,9 @@ def stage(key,views,legend=''):
   on=i==0
   controls+=f'<button type="button" aria-pressed="{str(on).lower()}" data-choice="{i}">{title}</button>'
   image=f'<img src="/site-assets/{file}" alt="{escape(caption)}">'
-  if still:image=f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{still[0]}">{image}</picture>'
+  if still and key in ('tbc','code','kinesin'):
+   image=f'<picture><img decoding="async" data-frames="/site-assets/{file}" src="/site-assets/{still[0]}" alt="{escape(caption)}"></picture>'
+  elif still:image=f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="/site-assets/{still[0]}">{image}</picture>'
   if key=='map' and i==1:
    panels+=f'<figure data-slide="1" hidden><video controls playsinline muted loop preload="none" poster="/site-assets/map9-poster.webp?v=greek" aria-label="{caption}" src="/site-assets/{file}"></video><figcaption>{caption}</figcaption></figure>'
    continue
