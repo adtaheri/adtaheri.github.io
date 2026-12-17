@@ -167,11 +167,22 @@ if (document.querySelector('.atlas')) {
  const jump=[...document.querySelectorAll('.index a')];
  const panel=b=>document.getElementById(b.getAttribute('aria-controls'));
  function syncWalkthrough(container){
-  const video=container.querySelector('video');
-  if(!video)return;
-  if(video.closest('[hidden]')){video.pause();return}
-  video.muted=true;
-  video.play().catch(()=>{video.controls=true});
+  for(const video of container.querySelectorAll('video')){
+   if(video.closest('figure').closest('[hidden]')){
+    video.pause();
+    if(!video.loop && video.readyState)video.currentTime=0;
+    continue;
+   }
+   video.hidden=false;
+   video.muted=true;
+   if(!video.loop){
+    const fig=video.closest('figure'),still=fig.querySelector('.zoom'),replay=fig.querySelector('.replay');
+    still.hidden=replay.hidden=true;
+    video.onended=()=>{video.hidden=true;still.hidden=replay.hidden=false};
+    replay.onclick=()=>{video.currentTime=0;syncWalkthrough(fig)};
+   }
+   video.play().catch(()=>{video.controls=true});
+  }
  }
  function select(index,user=false){
   tabs.forEach((b,i)=>{

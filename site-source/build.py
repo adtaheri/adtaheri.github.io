@@ -265,6 +265,9 @@ def stage(key,views,legend=''):
   if key=='map' and i==1:
    panels+=f'<figure data-slide="1" hidden><video controls playsinline muted loop preload="none" poster="/site-assets/map9-poster.webp?v=greek" aria-label="{caption}" src="/site-assets/{file}"></video><figcaption>{caption}</figcaption></figure>'
    continue
+  if key=='map' and i==2:
+   panels+=f'''<figure data-slide="2" hidden><video controls playsinline muted preload="none" poster="/site-assets/kif1a-start.webp" aria-label="Zoom from MAP9 and KIF1A on the microtubule to the loop 8 interface" src="/site-assets/kif1a-interface.mp4"></video><button class="zoom" aria-label="Enlarge KIF1A interface" hidden>{image}<span aria-hidden="true">⤢</span></button><button type="button" class="replay" hidden>↻ Replay zoom</button><figcaption>{caption}</figcaption></figure>'''
+   continue
   if key=='branch' and i==1:
    chains=zip('BCEFGHI',['AUG2','AUG3','AUG5','AUG6','AUG7','AUG8','NEDD1'],'38858a 5573bc a86799 75ac7a 9a83ca b75a47 e9a328'.split())
    caption+=' · <a href="https://www.rcsb.org/structure/9PZM">PDB 9PZM</a><div class="legend">'+''.join(f'<button type="button" data-view="fork-{k}" aria-pressed="false"><i style="background:#{col}"></i>{name}</button>' for k,name,col in chains)+'</div>'
@@ -280,7 +283,7 @@ def research():
     branch=stage('branch',[('Augmin','augmin.webp','Dimer of the lower region of plant augmin','augmin-still.webp'),('NEDD1 fork','fork-0.webp?v=up','Plant augmin fork bound to the WD domain of NEDD1'),('Binding models','research/augmin-figure-8a-clean.webp','Plant augmin binding models · Ashaduzzaman, Taheri et al., 2025')])
     motors=[
      stage('kinesin',[('Morph','kif-morph.webp','KIF21B tail · interpolated between two cryo-EM structures','KIF21B-flat.webp'),('Flat','KIF21B-flat.webp','Flat conformation of the KIF21B tail'),('Tilted','KIF21B-tilted.webp','Tilted conformation of the KIF21B tail')],legend([('KIF21B','violet','9673b7'),('α-tubulin','green','73af85'),('β-tubulin','blue','81bedf')])),
-     stage('map',[('Track','transport.webp','MAP9 and KIF1A · composite model with five repeats per MAP9 molecule'),('Walkthrough','map9-walkthrough.mp4?v=sticks-blue','Five MAP9 repeats span five protofilaments. The final views show R1 and R2 contacting β-tubulin Phe389 and Glu412. R3–R5 are illustrated using R2 geometry.'),('Interface','loop8.webp','KIF1A loop 8 (gold) and MAP9 R1 (blue)')],legend([('MAP9','navy','284799'),('KIF1A','gold','db9925')])),
+     stage('map',[('Track','transport.webp','MAP9 and KIF1A · composite model with five repeats per MAP9 molecule'),('Walkthrough','map9-walkthrough.mp4?v=sticks-blue','Five MAP9 repeats span five protofilaments. The final views show R1 and R2 contacting β-tubulin Phe389 and Glu412. R3–R5 are illustrated using R2 geometry.'),('KIF1A interface','loop8.webp','KIF1A loop 8 (gold) and MAP9 R1 (blue)')],legend([('MAP9','navy','284799'),('KIF1A','gold','db9925')])),
      stage('numa',[('NuMA','research/dynein-dynactin-numa-figure-2b.webp','Dynein–dynactin–NuMA · Aslan, d’Amico, Cho et al., 2026')])]
     def chapter(i,title,media,text):
      p=RESEARCH[i]
