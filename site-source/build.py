@@ -307,9 +307,9 @@ def research():
       <a class="details" href="#tubulin-code">Explore microtubule dynamics →</a></div>
       <div class="molecular">
         <div><video muted loop playsinline preload="none" poster="/site-assets/life-four-start.webp" src="/site-assets/life-four.mp4?v=tbce-sync" aria-label="Illustrative cycles of TBCD, TBCE and Arl2. Two complexes on the left exchange dimers as TBCC binds and releases. Two on the right release alpha-tubulin and retain beta-tubulin."></video></div>
-        <div class="show"><video muted loop playsinline preload="metadata" poster="/site-assets/life-growth.webp" src="/site-assets/life-dynamics.mp4" aria-label="Illustration of microtubule growth, catastrophe, shrinkage and rescue"></video></div>
-        <div><img src="/site-assets/life-traffic.webp" alt="KIF1A in gold and MAP9 in blue on the microtubule lattice"></div>
-        <div><img src="/site-assets/life-network.webp" alt="Schematic branch with augmin and NEDD1"></div>
+        <div class="show"><video autoplay muted loop playsinline preload="auto" poster="/site-assets/life-growth.webp" src="/site-assets/life-dynamics.mp4" aria-label="Illustration of microtubule growth, catastrophe, shrinkage and rescue"></video></div>
+        <div><video muted loop playsinline preload="none" src="/site-assets/life-transport.mp4" poster="/site-assets/life-traffic.webp" aria-label="KIF1A in gold and MAP9 in blue on the microtubule lattice"></video></div>
+        <div><video muted loop playsinline preload="none" src="/site-assets/life-network.mp4" poster="/site-assets/life-network.webp" aria-label="Schematic branch with augmin and NEDD1"></video></div>
       </div>"""
     body=f'''<div class="atlas"><header class="overture"><div class="wrap"><div class="opening"><div class="tag">Research</div><h1>The life cycle of a<br><em>microtubule</em></h1><p>I study how cells assemble tubulin, change the properties of microtubules, and direct traffic along them.</p>{scenes}</div></header>
     <nav aria-label="Research topics" class="index"><div class="wrap">{nav}</div></nav>'''

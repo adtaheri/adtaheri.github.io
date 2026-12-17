@@ -675,9 +675,9 @@ body:has(dialog[open]){overflow:hidden}
 .molecular{position:absolute;right:calc(50% - 50vw);width:min(56vw,54rem);aspect-ratio:1800/1120;pointer-events:none}
 .molecular>div{position:absolute;inset:0;opacity:0;transition:opacity .4s}
 .molecular img{position:absolute;width:100%;height:auto;inset:0}
-.molecular>div:nth-child(2) video{mask-image:linear-gradient(to right,transparent,#000 4%)}
+.molecular>div:not(:first-child) video{mask-image:linear-gradient(to right,transparent,#000 4%)}
 .molecular video{position:absolute;inset:0;width:100%;mask-image:linear-gradient(to right,transparent,#000 8% 96%,transparent),linear-gradient(to bottom,transparent,#000 6% 94%,transparent);mask-composite:intersect}
-.atlas .overture:has(.molecular>div:nth-child(-n+2).show){background:#123533}
+.atlas .overture:has(.molecular>div.show){background:#123533}
 .overture .caption span{min-width:0}
 .overture .details{font-size:.88rem;color:#b6daca;display:inline-block;margin-top:1rem}
 .overture .details[hidden]{display:none}
@@ -687,7 +687,7 @@ body:has(dialog[open]){overflow:hidden}
 .atlas .overture .caption button:focus-visible{outline:2px solid white}
 .atlas .overture .caption .pause{border:0;font-size:.83rem;letter-spacing:.08em}
 .overture .caption span{line-height:1.35}
-.molecular>div:last-child{mask-image:linear-gradient(to right,transparent,#000 18%)}
+
 @media(min-width:1550px){.molecular{right:-10rem;mask-image:linear-gradient(to left,transparent,#000 10%)}}
 @media(max-width:950px){.opening p{font-size:.97rem}.overture .caption{gap:.3rem;font-size:.77rem}}
 @media(max-width:850px){

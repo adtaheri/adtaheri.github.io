@@ -224,7 +224,7 @@ if (document.querySelector('.atlas')) {
  {
 
 const links=[...document.querySelectorAll('.index a')],panels=[...document.querySelectorAll('.molecular>div')],buttons=document.querySelectorAll('.overture .caption button'),names=['Dimer exchange (left) · β-tubulin capture (right)','Microtubule growth','MAP9 and KIF1A · composite','Augmin branch · schematic']
-let current=1,paused=matchMedia('(prefers-reduced-motion:reduce)').matches
+let current=1,paused=false
 const movies=[...document.querySelectorAll('.molecular video')],caption=document.querySelector('.overture .caption span')
 function phase(){
  if(current===1){
@@ -240,7 +240,7 @@ function sync(){
 movies[1].onplaying=sync
 const opening=document.querySelector('.overture')
 function visible(){return opening.getBoundingClientRect().bottom>1}
-let inView=false
+let inView=visible()
 new IntersectionObserver(([entry])=>{
  inView=entry.intersectionRatio>=.25
  motion()
@@ -251,23 +251,32 @@ function show(i){
  panels.forEach((p,n)=>{p.classList.toggle('show',n===current);p.setAttribute('aria-hidden',n!==current)})
  markTopic(current)
  caption.textContent=names[current]
- buttons[2].style.visibility=current<2?'visible':'hidden'
  const detail=document.querySelector('.overture .details')
- detail.hidden=current>1
  detail.href=links[current].href
- detail.textContent=current===0?'Explore tubulin biogenesis →':'Explore microtubule dynamics →'
+ detail.textContent=['Explore tubulin biogenesis','Explore microtubule dynamics','Explore intracellular transport','Explore microtubule networking'][current]+' →'
  phase();motion()
 }
-links.forEach((a,i)=>{a.onpointerenter=e=>{if(e.pointerType==='mouse')show(i)};a.onfocus=()=>show(i)})
-links.slice(0,2).forEach((link,n)=>link.onclick=e=>{
- if(!visible()||e.ctrlKey||e.metaKey||e.shiftKey)return
- e.preventDefault();paused=false;movies[n].currentTime=0;show(n)
+function preview(i){
+ if(!visible())return
+ if(i!==current){paused=false;movies[i].currentTime=0}
+ show(i)
+}
+links.forEach((link,i)=>{
+ link.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')preview(i)})
+ link.addEventListener('focus',()=>{if(link.matches(':focus-visible'))preview(i)})
 })
 buttons[0].onclick=()=>show(current-1)
 buttons[1].onclick=()=>show(current+1)
 function motion(){
- movies.forEach((v,n)=>{if(n!==current||paused||!inView)v.pause();else v.play().catch(()=>{})})
+ movies.forEach((v,n)=>{
+  if(n!==current||paused||!inView||document.hidden){v.pause();return}
+  v.muted=true
+  v.play().catch(error=>{
+   if(n===current && error.name==='NotAllowedError'){paused=true;motion()}
+  })
+ })
  buttons[2].textContent='';buttons[2].classList.toggle('play',paused);buttons[2].setAttribute('aria-label',(paused?'Play':'Pause')+' molecular motion')}
+document.addEventListener('visibilitychange',motion)
 buttons[2].onclick=()=>{paused=!paused;motion()}
 show(1)
 
