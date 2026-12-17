@@ -210,12 +210,64 @@ if (document.querySelector('.atlas')) {
   }
  });
  addEventListener('hashchange',route);addEventListener('load',route);route();
- function scrollIndex(){
-  let current=0;
-  chapters.forEach((part,i)=>{if(part.getBoundingClientRect().top<innerHeight*.35)current=i});
-  jump.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ {
+
+const links=[...document.querySelectorAll('.index a')],panels=[...document.querySelectorAll('.molecular>div')],buttons=document.querySelectorAll('.overture .caption button'),names=['Tubulin cofactor complex','Microtubule growth','MAP9 and KIF1A · composite','Augmin branch · schematic']
+let current=1,paused=matchMedia('(prefers-reduced-motion:reduce)').matches
+const movies=[...document.querySelectorAll('.molecular video')],movie=movies[0],caption=document.querySelector('.overture .caption span')
+const stages=['TBCD–TBCE–Arl2 holds αβ-tubulin','TBCC binds','αβ-tubulin joins the pool','TBCC dissociates','Another αβ dimer binds']
+function phase(){
+ if(current===1){
+  const t=movies[1].currentTime
+  const label=t<9?'Microtubule growth':t<9.35?'Catastrophe':t<11.75?'Microtubule shrinkage':'Rescue'
+  if(caption.textContent!==label)caption.textContent=label
  }
- addEventListener('scroll',scrollIndex,{passive:true});scrollIndex();
+ if(current===0)caption.textContent=stages[[.72,3.54,6.6,9.1].filter(x=>movie.currentTime>=x).length]
+}
+movies.forEach(v=>v.onseeked=v.ontimeupdate=phase)
+function sync(){
+ if(!movies[1].paused && current===1){phase();requestAnimationFrame(sync)}
+}
+movies[1].onplaying=sync
+const opening=document.querySelector('.overture')
+function visible(){return opening.getBoundingClientRect().bottom>1}
+function show(i){
+ if(!visible())return
+ current=(i+4)%4
+ panels.forEach((p,n)=>{p.classList.toggle('show',n===current);p.setAttribute('aria-hidden',n!==current)})
+ links.forEach((l,n)=>{if(n===current)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})
+ caption.textContent=names[current]
+ buttons[2].style.visibility=current<2?'visible':'hidden'
+ const detail=document.querySelector('.overture .details')
+ detail.hidden=current>1
+ detail.href=links[current].href
+ detail.textContent=current===0?'Explore tubulin biogenesis →':'Explore microtubule dynamics →'
+ phase();motion()
+}
+links.forEach((a,i)=>{a.onpointerenter=e=>{if(e.pointerType==='mouse')show(i)};a.onfocus=()=>show(i)})
+links.slice(0,2).forEach((link,n)=>link.onclick=e=>{
+ if(!visible()||e.ctrlKey||e.metaKey||e.shiftKey)return
+ e.preventDefault();paused=false;movies[n].currentTime=0;show(n)
+})
+buttons[0].onclick=()=>show(current-1)
+buttons[1].onclick=()=>show(current+1)
+function motion(){
+ movies.forEach((v,n)=>{if(n!==current||paused||!visible())v.pause();else v.play().catch(()=>{})})
+ buttons[2].textContent='';buttons[2].classList.toggle('play',paused);buttons[2].setAttribute('aria-label',(paused?'Play':'Pause')+' molecular motion')}
+buttons[2].onclick=()=>{paused=!paused;motion()}
+show(1)
+let wasVisible=visible()
+function scrollIndex(){
+ const active=visible()
+ if(wasVisible!==active){wasVisible=active;motion()}
+ let idx=active?current:0
+ if(!active)chapters.forEach((part,i)=>{if(part.getBoundingClientRect().top<innerHeight*.35)idx=i})
+ links.forEach((a,i)=>{if(i===idx)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+addEventListener('scroll',scrollIndex,{passive:true});scrollIndex()
+
+
+ }
  const observer=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('enter');observer.unobserve(item.target)}}));
  chapters.forEach(c=>observer.observe(c));
  for (const group of document.querySelectorAll('.exhibit')){

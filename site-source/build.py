@@ -299,8 +299,17 @@ def research():
      tabs+=f'''<button role="tab" aria-controls="{key}" id="tab{i}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}">{topic}<span>{s['protein']}</span></button>'''
      panels+=f'''<section role="tabpanel" id="{key}" aria-labelledby="tab{i}" {'' if i==0 else 'hidden'}><div class="spread"><div class="words"><div class="tag">{s['protein']}</div><h3>{title}</h3><div class="story"><p>{text}</p></div>{cites(s)}</div>{view}</div>{related(s)}</section>'''
     nav=''.join(f'<a class="p{i}" href="#{p["id"]}"><span>0{i+1}</span>{name}</a>' for i,(p,name) in enumerate(zip(RESEARCH,['Biogenesis','Dynamics','Transport','Networking'])))
-    dots=''.join(f'<img class="d{n}" src="/site-assets/d{n}.png" alt="">' for n in range(1,7))
-    body=f'''<div class="atlas"><header class="overture"><div class="wrap"><div class="opening"><div class="tag">Research</div><h1>The life cycle of a<br><em>microtubule</em></h1><p>I study how cells assemble tubulin, change the properties of microtubules, and direct traffic along them.</p></div><div class="scene">{dots}<img class="shaft" src="/site-assets/bare.webp" alt="Soluble tubulin dimers and a hollow microtubule"></div></div></header>
+    scenes = """<div class="caption">
+      <button type="button" aria-label="Previous view">←</button><button type="button" aria-label="Next view">→</button>
+      <span>Microtubule growth</span><button type="button" class="pause" aria-label="Pause molecular motion">Ⅱ</button></div>
+      <a class="details" href="#tubulin-code">Explore microtubule dynamics →</a></div>
+      <div class="molecular">
+        <div><video muted loop playsinline preload="none" poster="/site-assets/life-start.webp" src="/site-assets/life-biogenesis.mp4" aria-label="Illustrative cycle of TBCC binding, tubulin release and recapture by TBCD, TBCE and Arl2"></video></div>
+        <div class="show"><video muted loop playsinline preload="metadata" poster="/site-assets/life-growth.webp" src="/site-assets/life-dynamics.mp4" aria-label="Illustration of microtubule growth, catastrophe, shrinkage and rescue"></video></div>
+        <div><img src="/site-assets/life-traffic.webp" alt="KIF1A in gold and MAP9 in blue on the microtubule lattice"></div>
+        <div><img src="/site-assets/life-network.webp" alt="Schematic branch with augmin and NEDD1"></div>
+      </div>"""
+    body=f'''<div class="atlas"><header class="overture"><div class="wrap"><div class="opening"><div class="tag">Research</div><h1>The life cycle of a<br><em>microtubule</em></h1><p>I study how cells assemble tubulin, change the properties of microtubules, and direct traffic along them.</p>{scenes}</div></header>
     <nav aria-label="Research topics" class="index"><div class="wrap">{nav}</div></nav>'''
     body+=chapter(0,'How do cells assemble <em>tubulin?</em>',tbc,'''<p>Every microtubule starts with a pair of proteins. How does a cell bring α- and β-tubulin together, and how does it take them apart again?</p><p>We captured tubulin cofactors at successive stages of this cycle. Our cryo-EM structures show how a cage of cofactors holds β-tubulin and accommodates its α-tubulin partner.</p>''')
     body+=chapter(1,'How do proteins read the <em>tubulin code?</em>',eml,'''<p>Removing a single tyrosine from the tail of α-tubulin changes the signal displayed on a microtubule’s surface.</p><p>I study how EML proteins recognize this signal and distinguish free tubulin from the assembled lattice. By pairing cryo-EM with measurements of growth and shortening, I ask how recognition changes microtubule dynamics.</p>''')
