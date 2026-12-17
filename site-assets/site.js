@@ -166,6 +166,17 @@ if (document.querySelector('.atlas')) {
  const chapters=[...document.querySelectorAll('.atlas .part')];
  const jump=[...document.querySelectorAll('.index a')];
  const panel=b=>document.getElementById(b.getAttribute('aria-controls'));
+ // Wait for scrolling to settle before decoding large molecular frame sheets.
+ let scrolling=false,settleTimer
+ const resumeVisible=new Set()
+ addEventListener('scroll',()=>{
+  scrolling=true
+  clearTimeout(settleTimer)
+  settleTimer=setTimeout(()=>{
+   scrolling=false
+   resumeVisible.forEach(resume=>resume())
+  },140)
+ },{passive:true})
  function syncWalkthrough(container){
   for(const video of container.querySelectorAll('video')){
    if(video.closest('figure').closest('[hidden]')){
@@ -229,11 +240,16 @@ function sync(){
 movies[1].onplaying=sync
 const opening=document.querySelector('.overture')
 function visible(){return opening.getBoundingClientRect().bottom>1}
+let inView=false
+new IntersectionObserver(([entry])=>{
+ inView=entry.intersectionRatio>=.25
+ motion()
+},{threshold:[0,.25]}).observe(opening.querySelector('.molecular'))
 function show(i){
  if(!visible())return
  current=(i+4)%4
  panels.forEach((p,n)=>{p.classList.toggle('show',n===current);p.setAttribute('aria-hidden',n!==current)})
- links.forEach((l,n)=>{if(n===current)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')})
+ markTopic(current)
  caption.textContent=names[current]
  buttons[2].style.visibility=current<2?'visible':'hidden'
  const detail=document.querySelector('.overture .details')
@@ -250,17 +266,24 @@ links.slice(0,2).forEach((link,n)=>link.onclick=e=>{
 buttons[0].onclick=()=>show(current-1)
 buttons[1].onclick=()=>show(current+1)
 function motion(){
- movies.forEach((v,n)=>{if(n!==current||paused||!visible())v.pause();else v.play().catch(()=>{})})
+ movies.forEach((v,n)=>{if(n!==current||paused||!inView)v.pause();else v.play().catch(()=>{})})
  buttons[2].textContent='';buttons[2].classList.toggle('play',paused);buttons[2].setAttribute('aria-label',(paused?'Play':'Pause')+' molecular motion')}
 buttons[2].onclick=()=>{paused=!paused;motion()}
 show(1)
-let wasVisible=visible()
+
+function markTopic(idx){
+ links.forEach((link,i)=>{
+  if((i===idx)===link.hasAttribute('aria-current'))return
+  if(i===idx)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ })
+}
 function scrollIndex(){
  const active=visible()
- if(wasVisible!==active){wasVisible=active;motion()}
+
  let idx=active?current:0
  if(!active)chapters.forEach((part,i)=>{if(part.getBoundingClientRect().top<innerHeight*.35)idx=i})
- links.forEach((a,i)=>{if(i===idx)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+ markTopic(idx)
 }
 addEventListener('scroll',scrollIndex,{passive:true});scrollIndex()
 
@@ -276,7 +299,7 @@ addEventListener('scroll',scrollIndex,{passive:true});scrollIndex()
   const layers=figures.map((fig,index)=>{
    if(!keys.length || group.classList.contains('code') && index>0 || group.classList.contains('map') && index>0) return null;
    const img=fig.querySelector('img'),button=fig.querySelector('.zoom');
-   const root=img.src.slice(0,-5),clip=!!img.closest('picture');
+   const root=(img.dataset.frames||img.src).slice(0,-5),clip=!!img.closest('picture');
    const cols=group.classList.contains('tbc')?7:5,last=cols===7?44:24;
    const ids=new Image(),frames=clip?new Image():img;
    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -288,7 +311,7 @@ addEventListener('scroll',scrollIndex,{passive:true});scrollIndex()
    let paused=reduced.matches;
    function render(){
     clearTimeout(timeout);
-    if(!ready || !visible)return;
+    if(!ready || !visible || document.hidden || (scrolling && channel<0))return;
     if(!clip && channel<0){canvas.remove();img.style.opacity='';return}
     const pos=channel===3?last:Math.min(step,2*last-step);
     const args=clip?[(pos%cols)*canvas.width,Math.floor(pos/cols)*canvas.height,canvas.width,canvas.height,0,0,canvas.width,canvas.height]:[0,0];
@@ -337,8 +360,9 @@ addEventListener('scroll',scrollIndex,{passive:true});scrollIndex()
     reduced.onchange=()=>setPause(reduced.matches);setPause(paused);
    }
    let started=false;
-   new IntersectionObserver(records=>{
-    visible=records[records.length-1].isIntersecting;
+   function resume(){
+    if(scrolling || !visible || document.hidden)return;
+
     if(visible&&!started){
      started=true;
      ids.src=root.endsWith('/tbc-morph')?root.replace(/tbc-morph$/, 'tbc-four-ids.webp'):root+'-ids.webp';
@@ -350,7 +374,15 @@ addEventListener('scroll',scrollIndex,{passive:true});scrollIndex()
      }).catch(()=>{started=false});
     }
     render();
-   },{rootMargin:'200px'}).observe(fig);
+   }
+   new IntersectionObserver(records=>{
+    visible=records[records.length-1].isIntersecting;
+    if(visible){resumeVisible.add(resume);resume()}
+    else{resumeVisible.delete(resume);clearTimeout(timeout)}
+   }).observe(fig);
+   document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)clearTimeout(timeout);else resume()
+   });
    return hue=>{
     channel=keys.findIndex(k=>k.dataset.hue===hue);
     const hold=fig.querySelector('.hold');
@@ -380,6 +412,17 @@ addEventListener('scroll',scrollIndex,{passive:true});scrollIndex()
    if(keys.length)group.querySelector('.legend').hidden=(group.classList.contains('code')&&i>0)||(group.classList.contains('map')&&i>0);
   });
  }
+}
+// Pause a walkthrough when it scrolls out of view. Respect explicit pauses.
+for(const video of document.querySelectorAll('.exhibit video')){
+ let autoPaused=false;
+ new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting && !video.paused){
+   autoPaused=true;video.pause();
+  }else if(entry.isIntersecting && autoPaused && !video.closest('[hidden]')){
+   autoPaused=false;video.play().catch(()=>{});
+  }
+ }).observe(video);
 }
 for(const pic of document.querySelectorAll('.branch picture,.map picture')){
  const im=pic.querySelector('img'),source=pic.querySelector('source');

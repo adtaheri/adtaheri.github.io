@@ -557,7 +557,7 @@ body:has(dialog[open]){overflow:hidden}
 .p1{--tone:#216e66;--wash:#e3eee8}
 .p2{--tone:#694985;--wash:#eee9f0}
 .p3{--tone:#915719;--wash:#f1ebdc}
-.index{background:#f7f6f1f7;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--rule);backdrop-filter:blur(15px)}
+.index{background:#f7f6f1;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--rule)}
 .index .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .index a{color:#4e6057;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.8rem;min-height:4.35rem;font-weight:600;position:relative}
 .index span{color:var(--tone);font:italic 1.5rem var(--serif)}
