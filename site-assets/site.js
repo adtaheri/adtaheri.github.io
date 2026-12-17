@@ -212,17 +212,15 @@ if (document.querySelector('.atlas')) {
  addEventListener('hashchange',route);addEventListener('load',route);route();
  {
 
-const links=[...document.querySelectorAll('.index a')],panels=[...document.querySelectorAll('.molecular>div')],buttons=document.querySelectorAll('.overture .caption button'),names=['Tubulin cofactor complex','Microtubule growth','MAP9 and KIF1A · composite','Augmin branch · schematic']
+const links=[...document.querySelectorAll('.index a')],panels=[...document.querySelectorAll('.molecular>div')],buttons=document.querySelectorAll('.overture .caption button'),names=['Dimer exchange (left) · β-tubulin capture (right)','Microtubule growth','MAP9 and KIF1A · composite','Augmin branch · schematic']
 let current=1,paused=matchMedia('(prefers-reduced-motion:reduce)').matches
-const movies=[...document.querySelectorAll('.molecular video')],movie=movies[0],caption=document.querySelector('.overture .caption span')
-const stages=['TBCD–TBCE–Arl2 holds αβ-tubulin','TBCC binds','αβ-tubulin joins the pool','TBCC dissociates','Another αβ dimer binds']
+const movies=[...document.querySelectorAll('.molecular video')],caption=document.querySelector('.overture .caption span')
 function phase(){
  if(current===1){
   const t=movies[1].currentTime
   const label=t<9?'Microtubule growth':t<9.35?'Catastrophe':t<11.75?'Microtubule shrinkage':'Rescue'
   if(caption.textContent!==label)caption.textContent=label
  }
- if(current===0)caption.textContent=stages[[.72,3.54,6.6,9.1].filter(x=>movie.currentTime>=x).length]
 }
 movies.forEach(v=>v.onseeked=v.ontimeupdate=phase)
 function sync(){
